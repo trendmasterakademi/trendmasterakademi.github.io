@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title id="meta-title">Trend Master Akademi | Global B2B Technical SWAT & Web3 Engineering</title>
-    <meta id="meta-desc" name="description" content="Visual executive one-pager: Emergency code rescue, Web3 & smart contracts, abandoned codebase takeover, white-label engineering for agencies globally." />
+    <title id="meta-title">Trend Master Akademi | White-Label Engineering, Web3, Web Master, FinTech & App Master</title>
+    <meta id="meta-desc" name="description" content="Executive one-pager: Agency White-Label & Code Rescue, Blockchain Web3 Forensics, Custom Web Master, FinTech Algorithms & App Master Mobile/AI Studio." />
     <meta name="author" content="Mehmet Şahin | Trend Master Akademi" />
     
     <link rel="canonical" href="https://trendmasterakademi.com/catalog/" />
     <!-- Open Graph for WhatsApp & Social Media Preview Cards -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://trendmasterakademi.com/catalog/" />
-    <meta id="og-title" property="og:title" content="Trend Master Akademi — Global Technical SWAT & Web3 Engineering" />
-    <meta id="og-desc" property="og:description" content="On-demand senior engineering desk: Fullstack, Web3/Crypto, Emergency Code Rescue, White-Label Agency Support. 100% IP Ownership." />
+    <meta id="og-title" property="og:title" content="Trend Master Akademi — 4+1 Engineering Studio & White-Label Desk" />
+    <meta id="og-desc" property="og:description" content="Agency White-Label & Code Rescue, Blockchain Web3 Forensics, Web Master, FinTech & App Master Mobile/AI Studio. 100% IP Ownership & Mutual NDA." />
     <meta property="og:image" content="https://trendmasterakademi.com/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://trendmasterakademi.com/og-image.jpg" />
@@ -258,7 +258,14 @@
       .service-card.card-red { border-left: 3px solid var(--accent-red); }
       .service-card.card-cyan { border-left: 3px solid var(--accent-cyan); }
       .service-card.card-blue { border-left: 3px solid var(--accent-blue); }
+      .service-card.card-emerald { border-left: 3px solid var(--accent-emerald); }
       .service-card.card-purple { border-left: 3px solid var(--accent-purple); }
+      .service-card.card-flagship {
+        grid-column: 1 / -1;
+        border-left: 3px solid var(--accent-red);
+        border-color: rgba(239, 68, 68, 0.35);
+        background: linear-gradient(135deg, rgba(178, 31, 43, 0.14) 0%, var(--bg-card) 58%);
+      }
 
       .card-header-top {
         display: flex;
@@ -295,6 +302,7 @@
       .pill-red { background: var(--accent-red-bg); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.3); }
       .pill-cyan { background: var(--accent-cyan-bg); color: #67E8F9; border: 1px solid rgba(6, 182, 212, 0.3); }
       .pill-blue { background: var(--accent-blue-bg); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.3); }
+      .pill-emerald { background: var(--accent-emerald-bg); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.35); }
       .pill-purple { background: var(--accent-purple-bg); color: #C4B5FD; border: 1px solid rgba(139, 92, 246, 0.3); }
 
       .card-desc {
@@ -592,12 +600,13 @@
         }
 
         .services-grid {
-          margin-bottom: 10px !important;
-          gap: 9px !important;
+          margin-bottom: 8px !important;
+          gap: 7px !important;
         }
 
         .service-card {
-          padding: 10px 12px !important;
+          padding: 8px 11px !important;
+          gap: 5px !important;
         }
 
         .trust-grid {
@@ -640,10 +649,14 @@
 
     <!-- Utility Bar with Instant Interactive Language Switcher -->
     <div class="utility-bar">
-      <div style="display: flex; gap: 8px;">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
         <a href="/" class="util-btn">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
           <span data-i18n="btn_home">Visit Website</span>
+        </a>
+        <a id="card-link" href="/kartvizit/#en" class="util-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span data-i18n="btn_card">Business Card</span>
         </a>
         <button onclick="window.print()" class="util-btn">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
@@ -671,12 +684,12 @@
       <header class="header-row">
         <div class="brand-box">
           <img src="/logo-dark.svg" alt="Trend Master Akademi" class="brand-logo" />
-          <div class="brand-badge" data-i18n="brand_badge">GLOBAL B2B TECHNICAL SWAT · WEB3 & ENGINEERING</div>
+          <div class="brand-badge" data-i18n="brand_badge">WHITE-LABEL ENGINEERING · 4+1 CORE STUDIO</div>
         </div>
         <div class="header-right">
           <span class="badge-desk">
             <span class="status-pulse"></span>
-            <span data-i18n="desk_status">ACTIVE DESK · US · EU · UAE · ASIA</span>
+            <span data-i18n="desk_status">ACTIVE DESK · TR · EU · US · UAE</span>
           </span>
         </div>
       </header>
@@ -684,13 +697,13 @@
       <!-- Visual Hero Statement -->
       <section class="hero-banner">
         <div class="hero-left">
-          <h1 class="hero-title" data-i18n="hero_title">Emergency Code Rescue, Web3 & White-Label Senior Engineering</h1>
+          <h1 class="hero-title" data-i18n="hero_title">White-Label Engineering, Code Rescue & Flagship Product Studio</h1>
           <p class="hero-subtitle" data-i18n="hero_sub">
-            When your production or smart contract crashes, an agency deadline is choking your pipeline, or a dev abandoned your codebase — we resolve the bottleneck under strict Mutual NDA.
+            Silent senior engineering desk for agencies and enterprises: live outage rescue, abandoned repo takeover, Web3 forensics, 100% custom web, FinTech engines, and 60 FPS mobile apps — under binding Mutual NDA.
           </p>
         </div>
         <div class="geo-strip">
-          <span data-i18n="geo_badge">GLOBAL DESK<br>09:00 - 24:00 (UTC+3)</span>
+          <span data-i18n="geo_badge">GLOBAL DESK<br>09:00 – 24:00 (UTC+3)</span>
         </div>
       </section>
 
@@ -698,83 +711,102 @@
       <div class="section-heading">
         <div class="section-title">
           <span>⚡</span>
-          <span data-i18n="sec_capabilities">4 CORE FAST-TRACK CAPABILITIES</span>
+          <span data-i18n="sec_capabilities">OUR 4+1 CORE ENGINEERING DESKS</span>
         </div>
         <span style="font-family:'IBM Plex Mono'; font-size:9.5px; color:#64748B;" data-i18n="sec_tag">DIRECT ARCHITECT EXECUTION</span>
       </div>
 
-      <!-- 4 Visual Service Cards (Clean & Graphic-Driven) -->
+      <!-- 4+1 Visual Service Cards (4 Core Desks + Full-Width App Master Flagship) -->
       <section class="services-grid">
         
-        <!-- Card 1: Incident SWAT -->
+        <!-- Card 1: Agency Emergency Desk & Code Rescue -->
         <article class="service-card card-red">
           <div class="card-header-top">
             <div class="card-title-group">
-              <span class="card-icon">🚨</span>
-              <h2 class="card-title" data-i18n="c1_title">Incident SWAT & Emergency Hotfix</h2>
+              <span class="card-icon">🛡️</span>
+              <h2 class="card-title" data-i18n="c1_title">Agency Emergency Desk & Code Rescue</h2>
             </div>
-            <span class="tag-pill pill-red" data-i18n="c1_badge">SEV-0 CRITICAL</span>
+            <span class="tag-pill pill-red" data-i18n="c1_badge">WHITE-LABEL · SWAT</span>
           </div>
-          <p class="card-desc" data-i18n="c1_desc">Rapid diagnostic triage and live hotfixing for mission-critical apps, APIs, and servers.</p>
+          <p class="card-desc" data-i18n="c1_desc">Invisible senior engineering muscle for agencies: live HTTP 500 hotfixes, stranded repo takeover, and zero-contact white-label delivery.</p>
           <div class="chips-row">
-            <span class="chip" data-i18n="c1_chip1">HTTP 500 Crashes</span>
-            <span class="chip" data-i18n="c1_chip2">Payment Webhooks (Stripe)</span>
-            <span class="chip" data-i18n="c1_chip3">DB Deadlocks</span>
-            <span class="chip" data-i18n="c1_chip4">Zero-Downtime Sandbox</span>
+            <span class="chip" data-i18n="c1_chip1">100% White-Label & Zero Bypass</span>
+            <span class="chip" data-i18n="c1_chip2">Live 500 & DB Deadlocks</span>
+            <span class="chip" data-i18n="c1_chip3">Abandoned Repo Takeover</span>
+            <span class="chip" data-i18n="c1_chip4">AI Code Cleanup (tmai)</span>
           </div>
         </article>
 
-        <!-- Card 2: Web3 / Blockchain -->
+        <!-- Card 2: Blockchain Research & Web3 Forensics -->
         <article class="service-card card-cyan">
           <div class="card-header-top">
             <div class="card-title-group">
               <span class="card-icon">⛓️</span>
-              <h2 class="card-title" data-i18n="c2_title">Web3, Smart Contracts & Crypto Rails</h2>
+              <h2 class="card-title" data-i18n="c2_title">Blockchain Research & Web3 Forensics</h2>
             </div>
             <span class="tag-pill pill-cyan" data-i18n="c2_badge">BLOCKCHAIN WEB3</span>
           </div>
-          <p class="card-desc" data-i18n="c2_desc">Production blockchain engineering, dApp integrations, smart contract audits, and trading bots.</p>
+          <p class="card-desc" data-i18n="c2_desc">Cross-chain on-chain fund tracing, exchange freeze evidence packs, smart contract security audits, and production dApp engineering.</p>
           <div class="chips-row">
-            <span class="chip" data-i18n="c2_chip1">Solidity / EVM Contracts</span>
-            <span class="chip" data-i18n="c2_chip2">dApp Frontend (Viem/Wagmi)</span>
-            <span class="chip" data-i18n="c2_chip3">Crypto Payments</span>
-            <span class="chip" data-i18n="c2_chip4">Quant Trading Bots</span>
+            <span class="chip" data-i18n="c2_chip1">EVM / Solana / Tron Tracing</span>
+            <span class="chip" data-i18n="c2_chip2">Solidity Security Audits</span>
+            <span class="chip" data-i18n="c2_chip3">dApp & Viem / Wagmi</span>
+            <span class="chip" data-i18n="c2_chip4">Forensic Evidence Packs</span>
           </div>
         </article>
 
-        <!-- Card 3: Codebase Takeover -->
+        <!-- Card 3: Web Master -->
         <article class="service-card card-blue">
           <div class="card-header-top">
             <div class="card-title-group">
-              <span class="card-icon">🔄</span>
-              <h2 class="card-title" data-i18n="c3_title">Abandoned Codebase Takeover</h2>
+              <span class="card-icon">🌐</span>
+              <h2 class="card-title" data-i18n="c3_title">Web Master · 100% Custom-Coded Web</h2>
             </div>
-            <span class="tag-pill pill-blue" data-i18n="c3_badge">CODE AUDIT</span>
+            <span class="tag-pill pill-blue" data-i18n="c3_badge">WEB MASTER</span>
           </div>
-          <p class="card-desc" data-i18n="c3_desc">Taking over abandoned or broken software repos, cleaning spaghetti code, and shipping live.</p>
+          <p class="card-desc" data-i18n="c3_desc">Zero-template, hand-engineered corporate websites and SaaS frontends built for Core Web Vitals 100/100 and optical polish.</p>
           <div class="chips-row">
-            <span class="chip" data-i18n="c3_chip1">48h Architecture Audit</span>
-            <span class="chip" data-i18n="c3_chip2">Spaghetti Refactoring</span>
-            <span class="chip" data-i18n="c3_chip3">Missing API Endpoints</span>
-            <span class="chip" data-i18n="c3_chip4">Clean Handover</span>
+            <span class="chip" data-i18n="c3_chip1">React 19 / Next.js · Zero Templates</span>
+            <span class="chip" data-i18n="c3_chip2">WebGL & Optical Interfaces</span>
+            <span class="chip" data-i18n="c3_chip3">Technical SEO & GEO Engine</span>
+            <span class="chip" data-i18n="c3_chip4">100% IP & Source Transfer</span>
           </div>
         </article>
 
-        <!-- Card 4: White-Label Agency Desk -->
-        <article class="service-card card-purple">
+        <!-- Card 4: FinTech -->
+        <article class="service-card card-emerald">
           <div class="card-header-top">
             <div class="card-title-group">
-              <span class="card-icon">🛡️</span>
-              <h2 class="card-title" data-i18n="c4_title">100% White-Label Engineering & AI</h2>
+              <span class="card-icon">📈</span>
+              <h2 class="card-title" data-i18n="c4_title">FinTech · Algorithmic Systems & Payments</h2>
             </div>
-            <span class="tag-pill pill-purple" data-i18n="c4_badge">WEBMASTER & SAAS</span>
+            <span class="tag-pill pill-emerald" data-i18n="c4_badge">FINTECH & ALGO</span>
           </div>
-          <p class="card-desc" data-i18n="c4_desc">Silent senior technical backing for global agencies. You manage the client; we handle the code.</p>
+          <p class="card-desc" data-i18n="c4_desc">20+ years of market mastery powering MQL5/Python execution engines, exchange WebSocket bridges, and double-entry payment cores.</p>
           <div class="chips-row">
-            <span class="chip" data-i18n="c4_chip1">Strict Mutual NDA</span>
-            <span class="chip" data-i18n="c4_chip2">Zero Client Poaching</span>
-            <span class="chip" data-i18n="c4_chip3">OpenAI / LLM Agents</span>
-            <span class="chip" data-i18n="c4_chip4">Fullstack SaaS (Next.js)</span>
+            <span class="chip" data-i18n="c4_chip1">MQL5 / MT5 & Python Engines</span>
+            <span class="chip" data-i18n="c4_chip2">Exchange API & Risk Guards</span>
+            <span class="chip" data-i18n="c4_chip3">Double-Entry Ledger Wallets</span>
+            <span class="chip" data-i18n="c4_chip4">Stripe / iyzico / PayTR 3DS</span>
+          </div>
+        </article>
+
+        <!-- Card 5 (Full-Width Flagship): App Master -->
+        <article class="service-card card-flagship">
+          <div class="card-header-top">
+            <div class="card-title-group">
+              <span class="card-icon">📱</span>
+              <h2 class="card-title" data-i18n="c5_title">App Master — Mobile, AI-Native & Super-App Engineering Studio</h2>
+            </div>
+            <span class="tag-pill pill-red" data-i18n="c5_badge">FLAGSHIP STUDIO</span>
+          </div>
+          <p class="card-desc" data-i18n="c5_desc">60 FPS native iOS (Swift), Android (Kotlin), and Flutter products with RevenueCat / StoreKit 2 paywalls, voice/vision AI agents, and App Store / Play rejection rescue.</p>
+          <div class="chips-row">
+            <span class="chip" data-i18n="c5_chip1">iOS Swift · Kotlin · Flutter 60 FPS</span>
+            <span class="chip" data-i18n="c5_chip2">RevenueCat & StoreKit 2 Paywall</span>
+            <span class="chip" data-i18n="c5_chip3">Voice & Vision AI Agents</span>
+            <span class="chip" data-i18n="c5_chip4">Store Rejection & Code Rescue</span>
+            <span class="chip" data-i18n="c5_chip5">100% Keystore & Store Ownership</span>
           </div>
         </article>
 
@@ -793,21 +825,21 @@
           <span class="trust-icon">📝</span>
           <div class="trust-text-group">
             <span class="trust-main" data-i18n="t2_main">Binding Mutual NDA</span>
-            <span class="trust-sub" data-i18n="t2_sub">Legal protection first</span>
+            <span class="trust-sub" data-i18n="t2_sub">Zero client contact</span>
           </div>
         </div>
         <div class="trust-box">
           <span class="trust-icon">⚡</span>
           <div class="trust-text-group">
-            <span class="trust-main" data-i18n="t3_main">30-Min Rapid Triage</span>
-            <span class="trust-sub" data-i18n="t3_sub">Direct Lead Architect</span>
+            <span class="trust-main" data-i18n="t3_main">15-Min First Response</span>
+            <span class="trust-sub" data-i18n="t3_sub">SEV-0 · 09:00–24:00</span>
           </div>
         </div>
         <div class="trust-box">
           <span class="trust-icon">🌍</span>
           <div class="trust-text-group">
-            <span class="trust-main" data-i18n="t4_main">Global Timezones</span>
-            <span class="trust-sub" data-i18n="t4_sub">US · EU · UAE · ASIA</span>
+            <span class="trust-main" data-i18n="t4_main">Global Partnership</span>
+            <span class="trust-sub" data-i18n="t4_sub">TR · EU · US · UAE</span>
           </div>
         </div>
       </section>
@@ -816,17 +848,16 @@
       <section class="stack-strip">
         <span class="stack-label" data-i18n="stack_label">PROVEN STACK:</span>
         <div class="stack-badges">
-          <span class="stack-item">Next.js</span>
-          <span class="stack-item">React</span>
+          <span class="stack-item">Next.js / React</span>
           <span class="stack-item">TypeScript</span>
           <span class="stack-item">Python / FastAPI</span>
           <span class="stack-item">Node.js</span>
           <span class="stack-item">PostgreSQL</span>
-          <span class="stack-item">Docker</span>
+          <span class="stack-item">Swift / Kotlin</span>
+          <span class="stack-item">Flutter</span>
           <span class="stack-item web3">Solidity / EVM</span>
-          <span class="stack-item web3">Web3.js / Viem</span>
-          <span class="stack-item web3">Crypto Rails</span>
-          <span class="stack-item">OpenAI / LLMs</span>
+          <span class="stack-item web3">MQL5 / MT5</span>
+          <span class="stack-item">OpenAI / LLM</span>
         </div>
       </section>
 
@@ -835,10 +866,10 @@
         <div class="action-left">
           <div class="action-headline">
             <span>💬</span>
-            <span data-i18n="cta_headline">Got a Project Stuck, Web3 Crisis, or Need Dev Muscle?</span>
+            <span data-i18n="cta_headline">Need a White-Label Partner, Crisis Rescue, or Flagship Product Team?</span>
           </div>
           <div class="action-desc" data-i18n="cta_desc">
-            Send your repository or smart contract on WhatsApp. We provide a rapid 30-minute technical diagnosis.
+            Share your scope or technical bottleneck on WhatsApp. Speak directly with the Lead Architect under Mutual NDA.
           </div>
           <div class="action-meta">
             <span><span data-i18n="meta_architect">Lead Architect</span>: <strong>Mehmet Şahin</strong></span>
@@ -848,7 +879,7 @@
         </div>
 
         <div class="action-right">
-          <a id="wa-btn-link" href="https://wa.me/905343713573?text=Hi%20Mehmet%2C%20I%20saw%20your%20TMA%20catalog%20in%20the%20global%20group.%20I%20have%20a%20project%20/%20technical%20bottleneck%20I%27d%20like%20to%20discuss." target="_blank" rel="noopener noreferrer" class="btn-wa-glow">
+          <a id="wa-btn-link" href="https://wa.me/905343713573?text=Hi%20Mehmet%2C%20I%20reviewed%20the%20Trend%20Master%20Akademi%20executive%20catalog.%20I%27d%20like%20to%20discuss%20a%20project%20or%20white-label%20engineering%20partnership." target="_blank" rel="noopener noreferrer" class="btn-wa-glow">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.696c1.029.569 2.059.873 3.037.873h.005c3.181 0 5.767-2.586 5.768-5.766 0-1.54-.599-2.988-1.688-4.077-1.089-1.089-2.537-1.688-4.077-1.688zm9.585 5.765c-.002 5.305-4.316 9.619-9.619 9.619-1.637 0-3.198-.415-4.577-1.203l-5.42 1.419 1.446-5.281c-.868-1.428-1.328-3.076-1.327-4.773.003-5.305 4.318-9.619 9.622-9.619 2.57 0 4.987 1.001 6.804 2.818 1.817 1.817 2.818 4.234 2.818 6.804z"/></svg>
             <span data-i18n="cta_btn">Chat Directly on WhatsApp</span>
           </a>
@@ -864,126 +895,148 @@
     <script>
       const i18n = {
         en: {
-          meta_title: "Trend Master Akademi | Global B2B Technical SWAT & Web3 Engineering",
-          meta_desc: "Visual executive one-pager: Emergency code rescue, Web3 & smart contracts, abandoned codebase takeover, white-label engineering for agencies globally.",
+          meta_title: "Trend Master Akademi | White-Label Engineering, Web3, Web Master, FinTech & App Master",
+          meta_desc: "Executive one-pager: Agency White-Label & Code Rescue, Blockchain Web3 Forensics, Custom Web Master, FinTech Algorithms & App Master Mobile/AI Studio.",
           btn_home: "Visit Website",
+          btn_card: "Business Card",
+          card_href: "/kartvizit/#en",
           btn_pdf: "Save 1-Page PDF",
-          brand_badge: "GLOBAL B2B TECHNICAL SWAT · WEB3 & ENGINEERING",
-          desk_status: "ACTIVE DESK · US · EU · UAE · ASIA",
-          hero_title: "Emergency Code Rescue, Web3 & White-Label Senior Engineering",
-          hero_sub: "When your production or smart contract crashes, an agency deadline is choking your pipeline, or a dev abandoned your codebase — we resolve the bottleneck under strict Mutual NDA.",
-          geo_badge: "GLOBAL DESK<br>09:00 - 24:00 (UTC+3)",
-          sec_capabilities: "4 CORE FAST-TRACK CAPABILITIES",
+          brand_badge: "WHITE-LABEL ENGINEERING · 4+1 CORE STUDIO",
+          desk_status: "ACTIVE DESK · TR · EU · US · UAE",
+          hero_title: "White-Label Engineering, Code Rescue & Flagship Product Studio",
+          hero_sub: "Silent senior engineering desk for agencies and enterprises: live outage rescue, abandoned repo takeover, Web3 forensics, 100% custom web, FinTech engines, and 60 FPS mobile apps — under binding Mutual NDA.",
+          geo_badge: "GLOBAL DESK<br>09:00 – 24:00 (UTC+3)",
+          sec_capabilities: "OUR 4+1 CORE ENGINEERING DESKS",
           sec_tag: "DIRECT ARCHITECT EXECUTION",
           
-          c1_title: "Incident SWAT & Emergency Hotfix",
-          c1_badge: "SEV-0 CRITICAL",
-          c1_desc: "Rapid diagnostic triage and live hotfixing for mission-critical apps, APIs, and servers.",
-          c1_chip1: "HTTP 500 Crashes",
-          c1_chip2: "Payment Webhooks (Stripe)",
-          c1_chip3: "DB Deadlocks",
-          c1_chip4: "Zero-Downtime Sandbox",
+          c1_title: "Agency Emergency Desk & Code Rescue",
+          c1_badge: "WHITE-LABEL · SWAT",
+          c1_desc: "Invisible senior engineering muscle for agencies: live HTTP 500 hotfixes, stranded repo takeover, and zero-contact white-label delivery.",
+          c1_chip1: "100% White-Label & Zero Bypass",
+          c1_chip2: "Live 500 & DB Deadlocks",
+          c1_chip3: "Abandoned Repo Takeover",
+          c1_chip4: "AI Code Cleanup (tmai)",
 
-          c2_title: "Web3, Smart Contracts & Crypto Rails",
+          c2_title: "Blockchain Research & Web3 Forensics",
           c2_badge: "BLOCKCHAIN WEB3",
-          c2_desc: "Production blockchain engineering, dApp integrations, smart contract audits, and trading bots.",
-          c2_chip1: "Solidity / EVM Contracts",
-          c2_chip2: "dApp Frontend (Viem/Wagmi)",
-          c2_chip3: "Crypto Payments",
-          c2_chip4: "Quant Trading Bots",
+          c2_desc: "Cross-chain on-chain fund tracing, exchange freeze evidence packs, smart contract security audits, and production dApp engineering.",
+          c2_chip1: "EVM / Solana / Tron Tracing",
+          c2_chip2: "Solidity Security Audits",
+          c2_chip3: "dApp & Viem / Wagmi",
+          c2_chip4: "Forensic Evidence Packs",
 
-          c3_title: "Abandoned Codebase Takeover",
-          c3_badge: "CODE AUDIT",
-          c3_desc: "Taking over abandoned or broken software repos, cleaning spaghetti code, and shipping live.",
-          c3_chip1: "48h Architecture Audit",
-          c3_chip2: "Spaghetti Refactoring",
-          c3_chip3: "Missing API Endpoints",
-          c3_chip4: "Clean Handover",
+          c3_title: "Web Master · 100% Custom-Coded Web",
+          c3_badge: "WEB MASTER",
+          c3_desc: "Zero-template, hand-engineered corporate websites and SaaS frontends built for Core Web Vitals 100/100 and optical polish.",
+          c3_chip1: "React 19 / Next.js · Zero Templates",
+          c3_chip2: "WebGL & Optical Interfaces",
+          c3_chip3: "Technical SEO & GEO Engine",
+          c3_chip4: "100% IP & Source Transfer",
 
-          c4_title: "100% White-Label Engineering & AI",
-          c4_badge: "WEBMASTER & SAAS",
-          c4_desc: "Silent senior technical backing for global agencies. You manage the client; we handle the code.",
-          c4_chip1: "Strict Mutual NDA",
-          c4_chip2: "Zero Client Poaching",
-          c4_chip3: "OpenAI / LLM Agents",
-          c4_chip4: "Fullstack SaaS (Next.js)",
+          c4_title: "FinTech · Algorithmic Systems & Payments",
+          c4_badge: "FINTECH & ALGO",
+          c4_desc: "20+ years of market mastery powering MQL5/Python execution engines, exchange WebSocket bridges, and double-entry payment cores.",
+          c4_chip1: "MQL5 / MT5 & Python Engines",
+          c4_chip2: "Exchange API & Risk Guards",
+          c4_chip3: "Double-Entry Ledger Wallets",
+          c4_chip4: "Stripe / iyzico / PayTR 3DS",
+
+          c5_title: "App Master — Mobile, AI-Native & Super-App Engineering Studio",
+          c5_badge: "FLAGSHIP STUDIO",
+          c5_desc: "60 FPS native iOS (Swift), Android (Kotlin), and Flutter products with RevenueCat / StoreKit 2 paywalls, voice/vision AI agents, and App Store / Play rejection rescue.",
+          c5_chip1: "iOS Swift · Kotlin · Flutter 60 FPS",
+          c5_chip2: "RevenueCat & StoreKit 2 Paywall",
+          c5_chip3: "Voice & Vision AI Agents",
+          c5_chip4: "Store Rejection & Code Rescue",
+          c5_chip5: "100% Keystore & Store Ownership",
 
           t1_main: "100% IP Ownership",
           t1_sub: "Zero vendor lock-in",
           t2_main: "Binding Mutual NDA",
-          t2_sub: "Legal protection first",
-          t3_main: "30-Min Rapid Triage",
-          t3_sub: "Direct Lead Architect",
-          t4_main: "Global Timezones",
-          t4_sub: "US · EU · UAE · ASIA",
+          t2_sub: "Zero client contact",
+          t3_main: "15-Min First Response",
+          t3_sub: "SEV-0 · 09:00–24:00",
+          t4_main: "Global Partnership",
+          t4_sub: "TR · EU · US · UAE",
 
           stack_label: "PROVEN STACK:",
-          cta_headline: "Got a Project Stuck, Web3 Crisis, or Need Dev Muscle?",
-          cta_desc: "Send your repository or smart contract on WhatsApp. We provide a rapid 30-minute technical diagnosis.",
+          cta_headline: "Need a White-Label Partner, Crisis Rescue, or Flagship Product Team?",
+          cta_desc: "Share your scope or technical bottleneck on WhatsApp. Speak directly with the Lead Architect under Mutual NDA.",
           meta_architect: "Lead Architect",
           cta_btn: "Chat Directly on WhatsApp",
-          wa_text: "Hi Mehmet, I saw your TMA catalog in the global group. I have a project / technical bottleneck I'd like to discuss."
+          wa_text: "Hi Mehmet, I reviewed the Trend Master Akademi executive catalog. I'd like to discuss a project or white-label engineering partnership."
         },
         tr: {
-          meta_title: "Trend Master Akademi | Global B2B Teknik SWAT & Web3 Mühendislik",
-          meta_desc: "Görsel yönetici kataloğu: Acil kod kurtarma, Web3 ve akıllı kontratlar, yarım kalan proje devralma ve ajanslar için white-label mühendislik.",
+          meta_title: "Trend Master Akademi | White-Label Mühendislik, Web3, Web Master, FinTech & App Master",
+          meta_desc: "Görsel yönetici kataloğu: Ajansların İmdat Butonu & White-Label kod kurtarma, Blockchain Web3 adli analiz, Web Master, FinTech ve App Master mobil uygulama stüdyosu.",
           btn_home: "Ana Sayfa",
+          btn_card: "Kartvizit",
+          card_href: "/kartvizit/",
           btn_pdf: "Tek Sayfa PDF Kaydet",
-          brand_badge: "GLOBAL B2B TEKNİK SWAT · WEB3 & MÜHENDİSLİK",
-          desk_status: "AKTİF MASA · ABD · AB · BAE · ASYA",
-          hero_title: "Acil Kod Kurtarma, Web3 & Kıdemli Mühendislik Gücü",
-          hero_sub: "Canlı sistem veya akıllı kontrat çöktüğünde, ajans teslim tarihi sıkıştırdığında veya önceki yazılımcı spagetti kod bırakıp gittiğinde — resmi gizlilik sözleşmesi (NDA) altında krizi çözüyoruz.",
-          geo_badge: "GLOBAL MASA<br>09:00 - 24:00 (UTC+3)",
-          sec_capabilities: "4 TEMEL HIZLI MÜDAHALE ALANIMIZ",
+          brand_badge: "WHITE-LABEL MÜHENDİSLİK · 4+1 ÇEKİRDEK STÜDYO",
+          desk_status: "AKTİF MASA · TR · AB · ABD · BAE",
+          hero_title: "White-Label Mühendislik, Kod Kurtarma & Amiral Gemisi Ürün Stüdyosu",
+          hero_sub: "Ajanslar için görünmez kıdemli geliştirici masası: canlı kesinti kurtarma, yarım kalan repo devralma, Web3 adli izleme, %100 özel kodlu web, FinTech algoritmaları ve 60 FPS mobil uygulamalar — resmi Karşılıklı NDA altında.",
+          geo_badge: "GLOBAL MASA<br>09:00 – 24:00 (UTC+3)",
+          sec_capabilities: "4+1 ÇEKİRDEK MÜHENDİSLİK MASAMIZ",
           sec_tag: "DOĞRUDAN BAŞ MİMAR İLE İCRAAT",
 
-          c1_title: "Incident SWAT & Acil Hotfix",
-          c1_badge: "SEV-0 KRİTİK",
-          c1_desc: "Kritik web uygulamaları, API'lar ve sunucu arızalarında canlı hat onarımı ve hızlı triyaj.",
-          c1_chip1: "HTTP 500 Çökmesi",
-          c1_chip2: "Ödeme Webhook'ları (Stripe/iyzico)",
-          c1_chip3: "DB Kilitlenmesi",
-          c1_chip4: "İzole Sandbox Analizi",
+          c1_title: "Ajansların İmdat Butonu & Kod Kurtarma",
+          c1_badge: "WHITE-LABEL · SWAT",
+          c1_desc: "Ajanslar için görünmez kıdemli ekip: canlı HTTP 500 hotfix, yarım kalan repo devralma ve sıfır temaslı white-label üretim.",
+          c1_chip1: "%100 White-Label & Sıfır Bypass",
+          c1_chip2: "Canlı 500 & DB Deadlock",
+          c1_chip3: "Yarım Kalan Repo Devralma",
+          c1_chip4: "AI Kod Temizliği (tmai)",
 
-          c2_title: "Web3, Akıllı Kontrat & Kripto Sistemleri",
+          c2_title: "Blockchain Araştırma & Web3 Adli Analiz",
           c2_badge: "BLOCKCHAIN WEB3",
-          c2_desc: "Blockchain mühendisliği, dApp entegrasyonu, akıllı kontrat denetimi ve quant botları.",
-          c2_chip1: "Solidity / EVM Kontrat",
-          c2_chip2: "dApp Ön Yüz (Viem/Wagmi)",
-          c2_chip3: "Kripto Ödeme Ağ Geçitleri",
-          c2_chip4: "Alım-Satım Botları",
+          c2_desc: "Zincirler arası on-chain fon izleme, borsa dondurma dosyaları, akıllı kontrat güvenlik denetimi ve dApp mühendisliği.",
+          c2_chip1: "EVM / Solana / Tron Fon İzleme",
+          c2_chip2: "Solidity Güvenlik Denetimi",
+          c2_chip3: "dApp & Viem / Wagmi",
+          c2_chip4: "Adli Delil Paketi",
 
-          c3_title: "Yarım Kalan Proje Devralma",
-          c3_badge: "KOD ANALİZ",
-          c3_desc: "Terk edilmiş repoları devralma, spagetti kodları refactor edip anahtar teslim yayına alma.",
-          c3_chip1: "48 Saatte Mimari Denetim",
-          c3_chip2: "Spagetti Kod Temizliği",
-          c3_chip3: "Eksik Backend Uç Noktaları",
-          c3_chip4: "Eksiksiz Devir Teslim",
+          c3_title: "Web Master · %100 Özel Kodlu Web",
+          c3_badge: "WEB MASTER",
+          c3_desc: "Hazır tema veya şablon kullanmadan sıfırdan yüksek dönüşümlü, Core Web Vitals 100/100 kurumsal web ve SaaS arayüzleri.",
+          c3_chip1: "React 19 / Next.js · Sıfır Şablon",
+          c3_chip2: "WebGL & Optik Arayüz",
+          c3_chip3: "Teknik SEO & GEO Motoru",
+          c3_chip4: "FSEK Tam Telif Devri",
 
-          c4_title: "%100 White-Label Mühendislik & AI",
-          c4_badge: "WEBMASTER & SAAS",
-          c4_desc: "Ajanslar için görünmez kıdemli mühendislik. Müşteri sizin, kodlama bizim.",
-          c4_chip1: "Resmi Karşılıklı NDA",
-          c4_chip2: "Müşteriyle Sıfır Temas",
-          c4_chip3: "OpenAI / LLM Agent",
-          c4_chip4: "Fullstack SaaS (Next.js)",
+          c4_title: "FinTech · Algoritmik Sistemler & Ödeme",
+          c4_badge: "FINTECH & ALGO",
+          c4_desc: "20+ yıllık piyasa tecrübesiyle MQL5/Python emir motorları, borsa WebSocket köprüleri ve sıfır çift çekimli ödeme mimarileri.",
+          c4_chip1: "MQL5 / MT5 & Python Bot",
+          c4_chip2: "Borsa API & Risk Kalkanı",
+          c4_chip3: "Çift Kayıtlı (Ledger) Cüzdan",
+          c4_chip4: "Stripe / iyzico / PayTR 3DS",
+
+          c5_title: "App Master — Mobil, AI-Native & Super-App Mühendislik Stüdyosu",
+          c5_badge: "AMİRAL GEMİSİ STÜDYO",
+          c5_desc: "iOS (Swift), Android (Kotlin) ve Flutter ile 60 FPS native mobil uygulamalar; RevenueCat / StoreKit 2 gelir motoru, sesli/görsel AI ajanları ve App Store / Google Play red kurtarma masası.",
+          c5_chip1: "iOS Swift · Kotlin · Flutter 60 FPS",
+          c5_chip2: "RevenueCat & StoreKit 2 Paywall",
+          c5_chip3: "AI Ses & Görsel Ajanlar",
+          c5_chip4: "Mağaza Red & Kod Kurtarma",
+          c5_chip5: "%100 Keystore & Hesap Mülkiyeti",
 
           t1_main: "%100 Kod Mülkiyeti",
           t1_sub: "Lisanslama tuzağı yok",
           t2_main: "Karşılıklı Yasal NDA",
-          t2_sub: "Önce yasal koruma",
-          t3_main: "30 Dakikada Triyaj",
-          t3_sub: "Doğrudan Baş Mimar",
-          t4_main: "Global Saat Dilimi",
-          t4_sub: "ABD · AB · Körfez",
+          t2_sub: "Sıfır müşteri teması",
+          t3_main: "15 Dakikada İlk Yanıt",
+          t3_sub: "SEV-0 · 09:00–24:00",
+          t4_main: "Global İş Birliği",
+          t4_sub: "TR · AB · ABD · BAE",
 
           stack_label: "YETKİNLİKLER:",
-          cta_headline: "Yarım Kalan Bir Projeniz, Web3 Kriziniz veya Teknik Tıkanıklığınız mı Var?",
-          cta_desc: "Reponuzu veya akıllı kontratınızı WhatsApp'tan paylaşın; hemen 30 dakika içinde doğrudan teknik aksiyon planı sunalım.",
+          cta_headline: "White-Label İş Birliği, Acil Kod Kurtarma veya Yeni Ürün Mühendisliği mi Lazım?",
+          cta_desc: "Kapsamınızı veya teknik krizinizi WhatsApp'tan paylaşın; gizlilik sözleşmesi altında doğrudan Baş Mimar ile yol haritasını netleştirelim.",
           meta_architect: "Baş Mimar",
           cta_btn: "WhatsApp'tan Hemen Yazın",
-          wa_text: "Merhaba Mehmet Bey, WhatsApp kataloğunuzu inceledim. Görüşmek istediğim bir yazılım / Web3 konusu var."
+          wa_text: "Merhaba Mehmet Bey, TMA yönetici kataloğunuzu inceledim. Projemiz / white-label iş birliği hakkında görüşmek istiyorum."
         }
       };
 
@@ -1024,6 +1077,9 @@
           const metaDesc = document.getElementById('meta-desc');
           if (metaDesc && dict.meta_desc) metaDesc.setAttribute('content', dict.meta_desc);
 
+          const cardLink = document.getElementById('card-link');
+          if (cardLink && dict.card_href) cardLink.href = dict.card_href;
+
           // Update WhatsApp link with localized pre-filled text
           const waLink = document.getElementById('wa-btn-link');
           if (waLink && dict.wa_text) {
@@ -1034,25 +1090,10 @@
         }, 60);
       }
 
-      // Auto-detect on load
+      // Auto-detect on load (/catalog/ defaults to EN unless #tr hash explicitly requested)
       (function initLanguage() {
         const hash = window.location.hash.replace('#', '').toLowerCase();
-        const stored = localStorage.getItem('tma_catalog_lang');
-        const pathname = window.location.pathname;
-
-        let target = 'en';
-        if (hash === 'tr' || hash === 'en') {
-          target = hash;
-        } else if (stored === 'tr' || stored === 'en') {
-          target = stored;
-        } else if (pathname.includes('/katalog')) {
-          target = 'tr';
-        } else {
-          const navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-          if (navLang.startsWith('tr')) {
-            target = 'tr';
-          }
-        }
+        const target = (hash === 'tr' || hash === 'en') ? hash : 'en';
         setLanguage(target);
       })();
     </script>
