@@ -433,15 +433,17 @@
       if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
     } catch(e) {} })();
     </script>
-    <script type="module" crossorigin src="/assets/index-DJHZJglR.js"></script>
+    <script type="module" crossorigin src="/assets/index-BhkxA6GQ.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-CoN0oTOz.js">
     <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-C1v_40JW.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-B3FgrlH7.css">
-    <link rel="modulepreload" crossorigin href="/assets/TeshisDetay-CY0CB8cL.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Dwokbsy5.css">
+    <link rel="modulepreload" crossorigin href="/assets/TeshisDetay-U6Hv_MZ4.js">
   <link rel="modulepreload" crossorigin href="/assets/arrow-left-CQGRBNFt.js">
-  <link rel="modulepreload" crossorigin href="/assets/indexSummary-BXjKJMmw.js">
-  <link rel="modulepreload" crossorigin href="/assets/pageTitle-CwHxgLCZ.js">
+  <link rel="modulepreload" crossorigin href="/assets/copy-BFpho6jx.js">
+  <link rel="modulepreload" crossorigin href="/assets/indexSummary-CJ9An2GU.js">
+  <link rel="modulepreload" crossorigin href="/assets/pageTitle-CJHqoCiF.js">
+  <link rel="modulepreload" crossorigin href="/assets/diagnosticSeoRegistry-dwp5qNzB.js">
   <link rel="modulepreload" crossorigin href="/assets/ayni-stok-iki-musteriye-satildi-A-VpUEQ-.js">
   </head>
   <body class="bg-[var(--paper)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
@@ -499,12 +501,11 @@
       <p class="text-sm font-mono text-[var(--accent)]">Urgency: Critical · revenue loss · Category: Orders &amp; Payments</p>
       
     <aside class="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border border-[var(--accent)] space-y-3 my-4">
-      <div class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">EMPLOYER DECISION BOX · DIRECT ARCHITECT ACCESS</div>
-      <p class="text-sm sm:text-base text-[var(--ink)] leading-relaxed">Feel free to forward this diagnostic guide to your developer at no cost. If your team cannot isolate and fix the root cause quickly—or your previous developer is unreachable—our senior studio can intervene on your live system under bilateral NDA and close it permanently.</p>
+      <div class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">QUICK NOTE FOR EMPLOYERS &amp; PROJECT OWNERS · TMA STUDIO</div>
+      <p class="text-sm sm:text-base text-[var(--ink)] leading-relaxed">You can forward this diagnostic guide to your own developer or agency at no cost. If your team cannot permanently resolve the issue within 2 hours, you cannot reach your developer, or live revenue loss continues, let us intervene directly under a bilateral NDA.</p>
       <div class="flex flex-wrap items-center gap-3 pt-1">
-        <a href="https://wa.me/905343713573?text=Hello%20TMA%20Studio%2C%20I'm%20reaching%20out%20from%20your%20Same%20Inventory%20Sold%20to%20Multiple%20Customers%20(%2301)%20diagnostic%20page%20regarding%20a%20software%20engineering%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-primary">WhatsApp: Request Direct Intervention →</a>
-        <a href="tel:+905343713573" class="btn-secondary">+90 534 371 35 73</a>
-        <a href="/en/abandoned-codebase-rescue/" class="text-xs font-mono text-[var(--accent)] hover:underline">Abandoned Codebase Rescue →</a>
+        <a href="https://wa.me/905343713573?text=Hello%20TMA%20Studio%2C%20our%20store%20is%20selling%20the%20last%20item%20in%20stock%20to%20two%20customers%20simultaneously%20(negative%20inventory).%20I%20would%20like%20a%20technical%20review%20and%20fix." target="_blank" rel="noopener noreferrer" class="btn-primary">Message WhatsApp Crisis &amp; Triage Desk →</a>
+        <a href="tel:+905343713573" class="btn-secondary">Complimentary Initial Review · +90 534 371 35 73</a>
       </div>
     </aside>
   
@@ -555,6 +556,17 @@
     
       </section>
       
+      <section class="p-5 sm:p-6 rounded-2xl bg-[var(--paper)] border border-[var(--rule)] space-y-4">
+        <h2 class="text-xl font-bold text-[var(--ink)]">3 Diagnostic Questions to Send Your Developer</h2>
+        <ol class="list-decimal list-inside space-y-2.5 text-sm text-[var(--ink)] leading-relaxed">
+          <li class="p-3 rounded-xl bg-[var(--surface)] border border-[var(--rule)]">A — Race condition: Does stock decrement run atomically with SELECT ... FOR UPDATE or UPDATE stock = stock - 1 WHERE stock &gt;= 1, or does it read-then-write in application memory?</li>
+          <li class="p-3 rounded-xl bg-[var(--surface)] border border-[var(--rule)]">B — Missing idempotency: Is there a unique idempotency key constraint blocking duplicate checkout or webhook calls from decrementing stock twice?</li>
+          <li class="p-3 rounded-xl bg-[var(--surface)] border border-[var(--rule)]">C — Sync lag: Are storefront caches or external channels serving stale inventory counts instead of validating live stock inside the checkout transaction?</li>
+        </ol>
+        <p class="text-sm text-[var(--ink-2)] leading-relaxed">If your current developer or agency cannot answer these three questions with concrete log evidence, they may be troubleshooting by trial and error. At that point you can bring in the TMA Studio code rescue desk. <a href="/en/abandoned-codebase-rescue/" class="text-[var(--accent)] font-semibold hover:underline">TMA Studio Code Rescue Desk →</a></p>
+      </section>
+    
+      
       
       <section class="space-y-2">
         <h2 class="text-xl font-bold text-[var(--ink)]">Who resolves it</h2>
@@ -566,12 +578,11 @@
       </section>
       
     <aside class="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border border-[var(--accent)] space-y-3 my-4">
-      <div class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">EMPLOYER DECISION BOX · DIRECT ARCHITECT ACCESS</div>
-      <p class="text-sm sm:text-base text-[var(--ink)] leading-relaxed">Feel free to forward this diagnostic guide to your developer at no cost. If your team cannot isolate and fix the root cause quickly—or your previous developer is unreachable—our senior studio can intervene on your live system under bilateral NDA and close it permanently.</p>
+      <div class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">QUICK NOTE FOR EMPLOYERS &amp; PROJECT OWNERS · TMA STUDIO</div>
+      <p class="text-sm sm:text-base text-[var(--ink)] leading-relaxed">You can forward this diagnostic guide to your own developer or agency at no cost. If your team cannot permanently resolve the issue within 2 hours, you cannot reach your developer, or live revenue loss continues, let us intervene directly under a bilateral NDA.</p>
       <div class="flex flex-wrap items-center gap-3 pt-1">
-        <a href="https://wa.me/905343713573?text=Hello%20TMA%20Studio%2C%20I'm%20reaching%20out%20from%20your%20Same%20Inventory%20Sold%20to%20Multiple%20Customers%20(%2301)%20diagnostic%20page%20regarding%20a%20software%20engineering%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-primary">WhatsApp: Request Direct Intervention →</a>
-        <a href="tel:+905343713573" class="btn-secondary">+90 534 371 35 73</a>
-        <a href="/en/abandoned-codebase-rescue/" class="text-xs font-mono text-[var(--accent)] hover:underline">Abandoned Codebase Rescue →</a>
+        <a href="https://wa.me/905343713573?text=Hello%20TMA%20Studio%2C%20our%20store%20is%20selling%20the%20last%20item%20in%20stock%20to%20two%20customers%20simultaneously%20(negative%20inventory).%20I%20would%20like%20a%20technical%20review%20and%20fix." target="_blank" rel="noopener noreferrer" class="btn-primary">Message WhatsApp Crisis &amp; Triage Desk →</a>
+        <a href="tel:+905343713573" class="btn-secondary">Complimentary Initial Review · +90 534 371 35 73</a>
       </div>
     </aside>
   
@@ -579,8 +590,8 @@
     <section class="p-5 rounded-xl bg-[var(--paper)] border border-[var(--rule)] space-y-2">
       <h2 class="text-base font-bold text-[var(--ink)]">TMA Studio engineering desks specializing in this root cause</h2>
       <ul class="space-y-1.5 text-sm">
-        <li><a href="/en/fintech-algorithmic-systems/" class="text-[var(--accent)] font-semibold hover:underline">→ FinTech &amp; Idempotent Payment Architecture</a> — <span class="text-[var(--ink-2)]">Idempotent payment webhooks, double-entry ledgers, and reliable settlement engineering.</span></li>
-        <li><a href="/en/abandoned-codebase-rescue/" class="text-[var(--accent)] font-semibold hover:underline">→ Abandoned Codebase Rescue &amp; Project Takeover</a> — <span class="text-[var(--ink-2)]">Developer left or codebase stalled? We take over and finish production builds under NDA.</span></li>
+        <li><a href="/en/b2b-dealer-portal-custom-web/" class="text-[var(--accent)] font-semibold hover:underline">→ B2B Dealer Portals &amp; Custom Web Engineering</a> — <span class="text-[var(--ink-2)]">Custom-coded web platforms with atomic stock control, ERP sync, and idempotent checkout.</span></li>
+        <li><a href="/en/abandoned-codebase-rescue/" class="text-[var(--accent)] font-semibold hover:underline">→ Abandoned Codebase Rescue &amp; Project Takeover</a> — <span class="text-[var(--ink-2)]">Developer unreachable or legacy codebase stalled? Read-only triage and fixed-milestone takeover under NDA.</span></li>
       </ul>
     </section>
   

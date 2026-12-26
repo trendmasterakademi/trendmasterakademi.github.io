@@ -465,15 +465,17 @@
       if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
     } catch(e) {} })();
     </script>
-    <script type="module" crossorigin src="/assets/index-DJHZJglR.js"></script>
+    <script type="module" crossorigin src="/assets/index-BhkxA6GQ.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-CoN0oTOz.js">
     <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-C1v_40JW.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-B3FgrlH7.css">
-    <link rel="modulepreload" crossorigin href="/assets/TeshisDetay-CY0CB8cL.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Dwokbsy5.css">
+    <link rel="modulepreload" crossorigin href="/assets/TeshisDetay-U6Hv_MZ4.js">
   <link rel="modulepreload" crossorigin href="/assets/arrow-left-CQGRBNFt.js">
-  <link rel="modulepreload" crossorigin href="/assets/indexSummary-BXjKJMmw.js">
-  <link rel="modulepreload" crossorigin href="/assets/pageTitle-CwHxgLCZ.js">
+  <link rel="modulepreload" crossorigin href="/assets/copy-BFpho6jx.js">
+  <link rel="modulepreload" crossorigin href="/assets/indexSummary-CJ9An2GU.js">
+  <link rel="modulepreload" crossorigin href="/assets/pageTitle-CJHqoCiF.js">
+  <link rel="modulepreload" crossorigin href="/assets/diagnosticSeoRegistry-dwp5qNzB.js">
   <link rel="modulepreload" crossorigin href="/assets/paytr-token-ve-bildirim-hatasi-HmLBVgKA.js">
   </head>
   <body class="bg-[var(--paper)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
@@ -531,12 +533,11 @@
       <p class="text-sm font-mono text-[var(--accent)]">Urgency: Critical · checkout halted · Category: Orders &amp; Payments</p>
       
     <aside class="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border border-[var(--accent)] space-y-3 my-4">
-      <div class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">EMPLOYER DECISION BOX · DIRECT ARCHITECT ACCESS</div>
-      <p class="text-sm sm:text-base text-[var(--ink)] leading-relaxed">Feel free to forward this diagnostic guide to your developer at no cost. If your team cannot isolate and fix the root cause quickly—or your previous developer is unreachable—our senior studio can intervene on your live system under bilateral NDA and close it permanently.</p>
+      <div class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">QUICK NOTE FOR EMPLOYERS &amp; PROJECT OWNERS · TMA STUDIO</div>
+      <p class="text-sm sm:text-base text-[var(--ink)] leading-relaxed">You can forward this diagnostic guide to your own developer or agency at no cost. If your team cannot permanently resolve the issue within 2 hours, you cannot reach your developer, or live revenue loss continues, let us intervene directly under a bilateral NDA.</p>
       <div class="flex flex-wrap items-center gap-3 pt-1">
-        <a href="https://wa.me/905343713573?text=Hello%20TMA%20Studio%2C%20I'm%20reaching%20out%20from%20your%20PayTR%20Token%20Error%20and%20'In%20Progress'%20(%2321)%20diagnostic%20page%20regarding%20a%20software%20engineering%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-primary">WhatsApp: Request Direct Intervention →</a>
-        <a href="tel:+905343713573" class="btn-secondary">+90 534 371 35 73</a>
-        <a href="/en/abandoned-codebase-rescue/" class="text-xs font-mono text-[var(--accent)] hover:underline">Abandoned Codebase Rescue →</a>
+        <a href="https://wa.me/905343713573?text=Hello%20TMA%20Studio%2C%20we%20are%20experiencing%20PayTR%20token%20and%20callback%20notification%20errors%20and%20orders%20are%20not%20completing.%20We%20need%20rapid%20technical%20intervention." target="_blank" rel="noopener noreferrer" class="btn-primary">Message WhatsApp Crisis &amp; Triage Desk →</a>
+        <a href="tel:+905343713573" class="btn-secondary">Complimentary Initial Review · +90 534 371 35 73</a>
       </div>
     </aside>
   
@@ -587,6 +588,17 @@
       </div>
     
       </section>
+      
+      <section class="p-5 sm:p-6 rounded-2xl bg-[var(--paper)] border border-[var(--rule)] space-y-4">
+        <h2 class="text-xl font-bold text-[var(--ink)]">3 Diagnostic Questions to Send Your Developer</h2>
+        <ol class="list-decimal list-inside space-y-2.5 text-sm text-[var(--ink)] leading-relaxed">
+          <li class="p-3 rounded-xl bg-[var(--surface)] border border-[var(--rule)]">A — Token/HMAC mismatch: Are merchant_id, user_ip, merchant_oid, email, payment_amount, and user_basket concatenated in exact PayTR order before HMAC-SHA256 signing?</li>
+          <li class="p-3 rounded-xl bg-[var(--surface)] border border-[var(--rule)]">B — Missing plain OK reply: Does the callback endpoint return a bare &quot;OK&quot; body with HTTP 200 and zero extra HTML, whitespace, or redirects?</li>
+          <li class="p-3 rounded-xl bg-[var(--surface)] border border-[var(--rule)]">C — Duplicate callback handling: When PayTR retries a notification for the same merchant_oid, does the handler detect an already-processed order and return &quot;OK&quot; idempotently?</li>
+        </ol>
+        <p class="text-sm text-[var(--ink-2)] leading-relaxed">If your current developer or agency cannot answer these three questions with concrete log evidence, they may be troubleshooting by trial and error. At that point you can bring in the TMA Studio code rescue desk. <a href="/en/abandoned-codebase-rescue/" class="text-[var(--accent)] font-semibold hover:underline">TMA Studio Code Rescue Desk →</a></p>
+      </section>
+    
       <section class="space-y-3"><h2 class="text-xl font-bold text-[var(--ink)]">Check it yourself in the first 10 minutes</h2><ol class="list-decimal list-inside space-y-2 text-[var(--ink-3)] text-sm"><li>In the PayTR merchant panel, check the status of the affected payment on the Transactions page. 'In Progress' means the payment was taken and the notification was never completed.</li><li>If the payment frame does not open, repeat the token request in your integration environment with debug_on=1 and read the reason field of the response.</li><li>Check that the notification URL points to the right address and does not redirect.</li><li>In the server access logs, look at requests to the notification URL and the replies sent. If the same merchant_oid arrives every minute, the reply is not 'OK'.</li><li>Check orders for two records, two stock reductions or two confirmation emails with the same merchant_oid.</li></ol></section>
       <section class="space-y-2"><h2 class="text-xl font-bold text-[var(--ink)]">When to hand it over</h2><p class="text-[var(--ink-3)] leading-relaxed">Hand it over if the signature calculation or the notification reply has to change in code, or if 'In Progress' payments must be matched to orders in bulk. Trial and error in live payment code creates new duplicate transactions.</p></section>
       <section class="space-y-2">
@@ -599,12 +611,11 @@
       </section>
       
     <aside class="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border border-[var(--accent)] space-y-3 my-4">
-      <div class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">EMPLOYER DECISION BOX · DIRECT ARCHITECT ACCESS</div>
-      <p class="text-sm sm:text-base text-[var(--ink)] leading-relaxed">Feel free to forward this diagnostic guide to your developer at no cost. If your team cannot isolate and fix the root cause quickly—or your previous developer is unreachable—our senior studio can intervene on your live system under bilateral NDA and close it permanently.</p>
+      <div class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">QUICK NOTE FOR EMPLOYERS &amp; PROJECT OWNERS · TMA STUDIO</div>
+      <p class="text-sm sm:text-base text-[var(--ink)] leading-relaxed">You can forward this diagnostic guide to your own developer or agency at no cost. If your team cannot permanently resolve the issue within 2 hours, you cannot reach your developer, or live revenue loss continues, let us intervene directly under a bilateral NDA.</p>
       <div class="flex flex-wrap items-center gap-3 pt-1">
-        <a href="https://wa.me/905343713573?text=Hello%20TMA%20Studio%2C%20I'm%20reaching%20out%20from%20your%20PayTR%20Token%20Error%20and%20'In%20Progress'%20(%2321)%20diagnostic%20page%20regarding%20a%20software%20engineering%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-primary">WhatsApp: Request Direct Intervention →</a>
-        <a href="tel:+905343713573" class="btn-secondary">+90 534 371 35 73</a>
-        <a href="/en/abandoned-codebase-rescue/" class="text-xs font-mono text-[var(--accent)] hover:underline">Abandoned Codebase Rescue →</a>
+        <a href="https://wa.me/905343713573?text=Hello%20TMA%20Studio%2C%20we%20are%20experiencing%20PayTR%20token%20and%20callback%20notification%20errors%20and%20orders%20are%20not%20completing.%20We%20need%20rapid%20technical%20intervention." target="_blank" rel="noopener noreferrer" class="btn-primary">Message WhatsApp Crisis &amp; Triage Desk →</a>
+        <a href="tel:+905343713573" class="btn-secondary">Complimentary Initial Review · +90 534 371 35 73</a>
       </div>
     </aside>
   
@@ -612,8 +623,8 @@
     <section class="p-5 rounded-xl bg-[var(--paper)] border border-[var(--rule)] space-y-2">
       <h2 class="text-base font-bold text-[var(--ink)]">TMA Studio engineering desks specializing in this root cause</h2>
       <ul class="space-y-1.5 text-sm">
-        <li><a href="/en/fintech-algorithmic-systems/" class="text-[var(--accent)] font-semibold hover:underline">→ FinTech &amp; Idempotent Payment Architecture</a> — <span class="text-[var(--ink-2)]">Idempotent payment webhooks, double-entry ledgers, and reliable settlement engineering.</span></li>
-        <li><a href="/en/ai-code-takeover/" class="text-[var(--accent)] font-semibold hover:underline">→ AI Code Takeover &amp; Production Hardening</a> — <span class="text-[var(--ink-2)]">Security, auth, database RLS, and webhook hardening for Cursor, Lovable, and Bolt apps.</span></li>
+        <li><a href="/en/b2b-dealer-portal-custom-web/" class="text-[var(--accent)] font-semibold hover:underline">→ B2B Dealer Portals &amp; Custom Web Engineering</a> — <span class="text-[var(--ink-2)]">Custom-coded web platforms with atomic stock control, ERP sync, and idempotent checkout.</span></li>
+        <li><a href="/en/ai-code-takeover/" class="text-[var(--accent)] font-semibold hover:underline">→ AI Code Takeover &amp; Production Hardening</a> — <span class="text-[var(--ink-2)]">Hardening auth, database RLS, payment callbacks, and cloud launch for Cursor, Lovable, and Bolt builds.</span></li>
       </ul>
     </section>
   
