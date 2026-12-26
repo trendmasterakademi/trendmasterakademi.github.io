@@ -1,12 +1,12 @@
-# Trend Master Akademi
+# Trend Master Akademi Studio & Labs
 
-> Dijital ajanslar, SaaS girişimleri ve teknoloji şirketleri için Kıdemli Yazılım Mühendisliği Masası: Ajansların İmdat Butonu (B2B White-Label & Kriz SWAT), Blockchain Araştırma — Web3 Adli Laboratuvarı, Web Master %100 Özel Kodlu Modern Web Stüdyosu, FinTech Algoritmik Sistemler ve App Master Mobil & AI Uygulama Stüdyosu.
+> Eğitim kurumu değil; yarım kalan yazılım projelerini devralan, sıfırdan özel kodlu web, B2B bayi portalı, mobil uygulama (iOS/Android) ve MQL5/FinTech sistemleri inşa eden kıdemli yazılım mühendisliği stüdyosu.
 
 ## Kurumsal Kimlik & İletişim Bilgileri (NAP)
-- Resmi Ünvan / Kurucu: Mehmet Şahin (Kurucu & Baş Yazılım Mimarı (Lead Architect))
+- Resmi Ünvan / Kurucu: Mehmet Şahin — Trend Master Akademi (Kurucu & Baş Yazılım Mimarı (Lead Architect))
 - Vergi Kimlik No: 7930336132
 - Genel Merkez: Akdeniz Mah. Şehit Fethibey Cad. Heris Tower No: 55 İç Kapı No: 091, Konak/İzmir TR
-- Koordinatlar: 38.4237, 27.135
+- Koordinatlar: 38.4237, 27.1428
 - Doğrudan İletişim: +90 534 371 35 73 (+905343713573)
 - E-Posta: info@trendmasterakademi.com
 - Resmi Web Sitesi: https://trendmasterakademi.com/
@@ -14,14 +14,22 @@
 - Hizmet Modeli: %100 White-Label, İki Taraflı Islak/Dijital NDA Güvencesi, SEV-0 Dakikayla Tanımlı SLA Taahhüdü.
 
 ## Kurucu & Baş Yazılım Mimarı
-- [Mehmet Şahin](https://trendmasterakademi.com/about/): Kurucu & Baş Yazılım Mimarı (Lead Architect). 21 yıllık finansal piyasa ve algoritmik sistemler deneyimi, kıdemli yazılım mimarı ve B2B kriz kurtarma uzmanı.
+- [Mehmet Şahin](https://trendmasterakademi.com/hakkimizda/) · [Kuruluş Hikâyemiz](https://trendmasterakademi.com/hikayemiz/): Kurucu & Baş Yazılım Mimarı (Lead Architect). 21 yıllık finansal piyasa ve algoritmik sistemler deneyimi, kıdemli yazılım mimarı ve B2B kriz kurtarma uzmanı. (VKN: 7930336132, NACE: 621000)
 
-## Beş Ana Mühendislik ve Çözüm Hub'ı
-- [Ajansların İmdat Butonu & Kod Kurtarma](https://trendmasterakademi.com/agency/): Teknik olarak tıkanan veya geliştiricisi ayrılan projelerin devralınması, canlı prodüksiyon hotfix (500 hataları, deadlock çözümü), spagetti kod rehabilitasyonu ve ajansların arka planında görünmez B2B White-Label mühendislik masası.
-- [Blockchain Araştırma — Web3 Adli Laboratuvarı](https://trendmasterakademi.com/blockchain-inceleme/): On-chain adli iz sürme, çalınan/kaybolan kripto varlık takibi, borsa dondurma dosyası hazırlama, cüzdan kümeleme ve Solidity/Rust akıllı kontrat güvenlik denetimi.
-- [Web Master — Modern Tasarım & %100 Özel Kod](https://trendmasterakademi.com/web-master/): Şablon ve hazır tema bağımlılığı olmadan, React/Next.js/Tailwind ile sıfırdan piksel hassasiyetinde özel kodlu kurumsal web siteleri, SaaS panelleri ve e-ticaret altyapıları.
-- [FinTech — Algoritmik Sistemler & Borsa API](https://trendmasterakademi.com/fintech/): MQL5 Expert Advisor (EA), Python algoritmik işlem botları, borsa WebSocket/FIX API entegrasyonları, çift kayıtlı defter (Double-Entry Ledger) ve ödeme orkestrasyonu.
-- [App Master — Mobil & AI-Native Stüdyosu](https://trendmasterakademi.com/app-master/): iOS (Swift), Android (Kotlin) ve Flutter ile 60 FPS akıcı mobil uygulamalar, yerleşik AI ajanları, RevenueCat abonelik hunisi ve App Store Guideline red kurtarma masası.
+## Yüksek Niyetli İşveren Çözüm Sayfaları (TR & /en/)
+- [Yarım Kalan Yazılım Projesi Tamamlama & Kod Kurtarma](https://trendmasterakademi.com/yarim-kalan-yazilim-kurtarma/) ([EN](https://trendmasterakademi.com/en/abandoned-codebase-rescue/)): Yazılımcı ayrıldıktan veya spagetti kod kilitlendikten sonra 1 saatlik repo triyajı, yazılı kurtarılabilirlik raporu ve sabit bedelli milestone devralma.
+- [Yapay Zekâ Kodu Kurtarma (Cursor, Lovable, Bolt)](https://trendmasterakademi.com/yapay-zeka-kod-kurtarma/) ([EN](https://trendmasterakademi.com/en/ai-code-takeover/)): Vibe-coding MVP projelerinin auth, RLS, ödeme webhook, veritabanı kilidi ve canlıya alma sıkılaştırması.
+- [MQL5 Algoritmik Bot & Expert Advisor Geliştirme](https://trendmasterakademi.com/mql5-algoritmik-bot-gelistirme/) ([EN](https://trendmasterakademi.com/en/mql5-expert-advisor-development/)): 21+ yıllık piyasa tecrübesiyle MetaTrader 5 EA, TradingView strateji dönüşümü, yeniden başlatma pozisyon kurtarma, drawdown sigortası ve %100 .mq5 kaynak kod devri.
+- [App Store & Google Play Red Çözümü](https://trendmasterakademi.com/app-store-google-play-red-cozumu/) ([EN](https://trendmasterakademi.com/en/app-store-rejection-rescue/)): Apple Guideline 2.1, 3.1.1 (IAP/RevenueCat), 4.2, 5.1.1 ve Google Play politika redleri için doğrudan teknik kurtarma.
+- [Ajanslar İçin White-Label Yazılım Partneri](https://trendmasterakademi.com/ajanslar-icin-white-label-yazilim/) ([EN](https://trendmasterakademi.com/en/agency-white-label/)): Dijital ajansların arka planında %100 gizli, çift taraflı NDA güvenceli kıdemli yazılım mühendisliği masası.
+- [B2B Bayi Portalı & Özel Web Yazılım](https://trendmasterakademi.com/b2b-bayi-portali-ve-ozel-web-yazilim/) ([EN](https://trendmasterakademi.com/en/b2b-dealer-portal-custom-web/)): Hazır şablonsuz, ERP entegreli B2B bayi sipariş sistemleri, React/Next.js kurumsal web platformları.
+- [İzmir Özel Yazılım & Mobil Uygulama Stüdyosu](https://trendmasterakademi.com/izmir-ozel-yazilim-ve-mobil-uygulama/) ([EN](https://trendmasterakademi.com/en/izmir-custom-software-studio/)): Heris Tower Konak/İzmir merkezli yüz yüze ve hibrit kıdemli mühendislik keşif masası.
+
+## Ana Mühendislik Hub'ları & Uzman Laboratuvarlar
+- [Web Master — Modern Tasarım & %100 Özel Kod](https://trendmasterakademi.com/web-master/) ([EN](https://trendmasterakademi.com/en/custom-web-development/))
+- [FinTech — Algoritmik Sistemler & Borsa API](https://trendmasterakademi.com/fintech/) ([EN](https://trendmasterakademi.com/en/fintech-algorithmic-systems/))
+- [App Master — Mobil & AI-Native Stüdyosu](https://trendmasterakademi.com/app-master/) ([EN](https://trendmasterakademi.com/en/mobile-app-studio/))
+- [Blockchain İnceleme — Web3 Adli Laboratuvarı](https://trendmasterakademi.com/blockchain-inceleme/) ([EN](https://trendmasterakademi.com/en/blockchain-investigation/))
 
 ## Kriz Triyajı, Teşhis ve SWAT Araçları
 - [Crash Test 500 (60 Saniye)](https://trendmasterakademi.com/crash-test/): Canlı sistem çökme anında ilk 60 saniyede yapılması ve kesinlikle yapılmaması gereken acil müdahale adımları.

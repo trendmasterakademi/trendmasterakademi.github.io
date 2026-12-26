@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com https://static.cloudflareinsights.com 'sha256-UFzTLJuDNG60Wh5g+vIEQiRyniQ7UkUVdlooHLAJ4/g=' 'sha256-5Oi72KUZ3LaSR2N9JWbDZVUqXP38QIpVD1g9wfJx/HA=' 'sha256-tX5hPSqAErTkjNHUtDCHI/qBVEbmghMihhwQsp3GpEg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.com.tr https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.com.tr https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; manifest-src 'self'; worker-src 'self' blob:">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#E9EBEE" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Pre-render Design Tokens -->
+    <style id="pre-render-tokens">
+      :root {
+        color-scheme: light;
+        --paper:        #E9EBEE;
+        --surface:      #F6F7F9;
+        --rule:         #CFD5DC;
+        --rule-strong:  #A9B2BD;
+        --rule-input:   #6E7784;
+
+        --ink:          #14181F;
+        --ink-2:        #49535F;
+        --ink-3:        #626B77;
+
+        --accent:       #B21F2B;
+        --accent-ink:   #8E1A23;
+        --accent-wash:  #F6E7E8;
+        --on-accent:    #FFFFFF;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #1D764B;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --paper:        #15181E;
+          --surface:      #1C2027;
+          --rule:         #2B313A;
+          --rule-strong:  #3D444F;
+          --rule-input:   #616B77;
+
+          --ink:          #E7EAEF;
+          --ink-2:        #AEB6C2;
+          --ink-3:        #8A93A1;
+
+          --accent:       #E4636C;
+          --accent-ink:   #F08D94;
+          --accent-wash:  #2A1619;
+          --on-accent:    #15181E;
+
+          --term-bg:      #0E1116;
+          --term-ink:     #C7CEDA;
+          --term-dim:     #6F7B8C;
+          --term-accent:  #E4636C;
+          --term-diff-add:#338E61;
+          --sev-ok:       #2E9E66;
+        }
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --paper:        #15181E;
+        --surface:      #1C2027;
+        --rule:         #2B313A;
+        --rule-strong:  #3D444F;
+        --rule-input:   #616B77;
+
+        --ink:          #E7EAEF;
+        --ink-2:        #AEB6C2;
+        --ink-3:        #8A93A1;
+
+        --accent:       #E4636C;
+        --accent-ink:   #F08D94;
+        --accent-wash:  #2A1619;
+        --on-accent:    #15181E;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #2E9E66;
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --paper:        #E9EBEE;
+        --surface:      #F6F7F9;
+        --rule:         #CFD5DC;
+        --rule-strong:  #A9B2BD;
+        --rule-input:   #6E7784;
+
+        --ink:          #14181F;
+        --ink-2:        #49535F;
+        --ink-3:        #626B77;
+
+        --accent:       #B21F2B;
+        --accent-ink:   #8E1A23;
+        --accent-wash:  #F6E7E8;
+        --on-accent:    #FFFFFF;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #1D764B;
+      }
+
+      .logo-light { display: block; }
+      .logo-dark { display: none; }
+      :root[data-theme="dark"] .logo-light { display: none; }
+      :root[data-theme="dark"] .logo-dark { display: block; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .logo-light { display: none; }
+        :root:not([data-theme="light"]) .logo-dark { display: block; }
+      }
+    </style>
+    
+    <!-- Google Consent Mode v2 & Google Ads / GA4 Initialization -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      // Strict Consent Mode v2 default denied globally (TR, EEA/UK/CH & RoW — KVKK/GDPR uyumlu)
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'url_passthrough': true
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-98446GTE0E', { send_page_view: true });
+      gtag('config', 'AW-18563572378');
+
+      // Custom Event Dispatcher & Google Ads "Kişi" Conversion Snippet (AW-18563572378/KZdACJ3MubQdEJrF5pNF)
+      window.__lastWaClickTs = 0;
+      window.trackEvent = function(name, params) {
+        if (typeof gtag === 'function') {
+          if (name === 'whatsapp_clicked') {
+            var now = Date.now();
+            if (now - window.__lastWaClickTs < 400) return;
+            window.__lastWaClickTs = now;
+          }
+          gtag('event', name, params || {});
+          if (name === 'generate_lead' || name === 'form_submit_success') {
+            gtag('event', 'conversion', {
+              'send_to': 'AW-18563572378/KZdACJ3MubQdEJrF5pNF',
+              'value': 1.0,
+              'currency': 'TRY'
+            });
+          }
+        }
+      };
+
+      // Helper to fire Lead + Contact conversion events
+      window.__fireLeadConversion = function(method) {
+        var payload = { method: method, page_path: location.pathname };
+        window.trackEvent('generate_lead', payload);
+        window.trackEvent('contact', payload);
+        if (method === 'whatsapp') {
+          window.trackEvent('whatsapp_clicked', { page_path: location.pathname });
+        } else if (method === 'phone') {
+          window.trackEvent('phone_clicked', { page_path: location.pathname });
+        }
+      };
+
+      // Global Lead Conversion Listener (<a> links: WhatsApp / Phone / Mailto)
+      document.addEventListener('click', function(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('wa.me/') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+          window.__fireLeadConversion('whatsapp');
+        } else if (href.indexOf('tel:') === 0) {
+          window.__fireLeadConversion('phone');
+        } else if (href.indexOf('mailto:') === 0) {
+          window.__fireLeadConversion('email');
+        }
+      }, { passive: true });
+
+      // Intercept window.open for <button> WhatsApp CTAs (AppMaster Simulator & Scope Builder)
+      (function() {
+        var origOpen = window.open;
+        if (typeof origOpen === 'function') {
+          window.open = function(url) {
+            try {
+              var u = String(url || '');
+              if (u.indexOf('wa.me/') !== -1 || u.indexOf('api.whatsapp.com') !== -1) {
+                window.__fireLeadConversion('whatsapp');
+              } else if (u.indexOf('tel:') === 0) {
+                window.__fireLeadConversion('phone');
+              }
+            } catch(err) {}
+            return origOpen.apply(this, arguments);
+          };
+        }
+      })();
+
+      // Consent Activation & Clarity Delayed Bootstrap
+      window.enableAnalyticsConsent = function() {
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            'analytics_storage': 'granted',
+            'ad_storage': 'granted',
+            'ad_user_data': 'granted',
+            'ad_personalization': 'granted'
+          });
+        }
+        if (!window.__clarity_initialized) {
+          window.__clarity_initialized = true;
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "qm7350711g");
+        }
+      };
+
+      // Consent Revocation (KVKK / GDPR Explicit Rejection)
+      window.revokeAnalyticsConsent = function() {
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            'analytics_storage': 'denied',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+          });
+        }
+      };
+
+      // Check existing consent on load
+      try {
+        var existingConsent = localStorage.getItem('tma_cookie_consent');
+        if (existingConsent === 'accepted') {
+          window.enableAnalyticsConsent();
+        } else if (existingConsent === 'rejected') {
+          window.revokeAnalyticsConsent();
+        }
+      } catch(e) {}
+
+      try {
+        if (!localStorage.getItem('tma_cookie_consent')) document.documentElement.setAttribute('data-cerez-bandi', 'acik');
+      } catch(e) {}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-98446GTE0E"></script>
+
+    <!-- Fonts: self-hosted WOFF2 bundled via @fontsource (zero 3rd-party font leak, zero CSP unsafe-hashes) -->
+    
+    <!-- GitHub Pages SPA Redirect Handling -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) { 
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    
+    <title>AI-Generated Code Takeover (Cursor, Lovable, Bolt) | Trend Master Akademi</title>
+    <meta name="description" content="Stalled taking a Cursor, Lovable, or Bolt AI-built MVP to production? Fixed-scope hardening for auth, payment webhooks, database RLS locks, and clean cloud or store launch." />
+    <meta name="author" content="Trend Master Akademi" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://trendmasterakademi.com/en/ai-code-takeover/" />
+
+    <!-- Multilingual Hreflang Tags -->
+    <link rel="alternate" hreflang="tr" href="https://trendmasterakademi.com/yapay-zeka-kod-kurtarma/" />
+    <link rel="alternate" hreflang="x-default" href="https://trendmasterakademi.com/yapay-zeka-kod-kurtarma/" />
+    <link rel="alternate" hreflang="en" href="https://trendmasterakademi.com/en/ai-code-takeover/" />
+
+    <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://trendmasterakademi.com/en/ai-code-takeover/" />
+    <meta property="og:title" content="AI-Generated Code Takeover (Cursor, Lovable, Bolt) | Trend Master Akademi" />
+    <meta property="og:description" content="Stalled taking a Cursor, Lovable, or Bolt AI-built MVP to production? Fixed-scope hardening for auth, payment webhooks, database RLS locks, and clean cloud or store launch." />
+    <meta property="og:image" content="https://trendmasterakademi.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Trend Master Akademi — Custom Software Engineering, Code Rescue, B2B Web, Mobile Apps &amp; MQL5/FinTech Studio (Izmir)" />
+    <meta property="og:site_name" content="Trend Master Akademi" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="keywords" content="Ajanslara Yazılım Desteği, White Label Yazılım, Yazılım Çözüm Ortağı, Ajans Yazılım İş Ortaklığı, Dış Kaynak Yazılım Geliştirme, White Label Web Geliştirme, Ajanslara Teknik Destek, Ajanslara Özel Yazılım Hizmeti, Dış Kaynak Yazılım Ekibi, White Label Yazılım Ajansı, Ajanslara Web Yazılım Desteği, Yazılım Proje Devralma, B2B Yazılım SWAT, Acil Kod Kurtarma, Yarım Kalan Proje Devralma, SaaS Mimarisi, Next.js React Geliştirici, FastAPI Backend, Stripe Webhook Entegrasyonu, Ajans Teknik Çözüm Ortağı, Trend Master Akademi" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://trendmasterakademi.com/en/ai-code-takeover/" />
+    <meta name="twitter:title" content="AI-Generated Code Takeover (Cursor, Lovable, Bolt) | Trend Master Akademi" />
+    <meta name="twitter:description" content="Stalled taking a Cursor, Lovable, or Bolt AI-built MVP to production? Fixed-scope hardening for auth, payment webhooks, database RLS locks, and clean cloud or store launch." />
+    <meta name="twitter:image" content="https://trendmasterakademi.com/og-image.jpg" />
+
+    <!-- Schema.org JSON-LD Structured Data (Per-page generated) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "ProfessionalService",
+        "Organization"
+      ],
+      "@id": "https://trendmasterakademi.com/#organization",
+      "name": "Trend Master Akademi Studio & Labs",
+      "alternateName": [
+        "Trend Master Akademi",
+        "TMA Studio & Labs"
+      ],
+      "legalName": "Mehmet Şahin — Trend Master Akademi",
+      "taxID": "7930336132",
+      "isicV4": "6201",
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "NACE",
+        "value": "621000"
+      },
+      "url": "https://trendmasterakademi.com",
+      "logo": "https://trendmasterakademi.com/logo-dark.png",
+      "description": "Eğitim kurumu değil; yarım kalan yazılım projelerini devralan, sıfırdan özel kodlu web, B2B bayi portalı, mobil uygulama (iOS/Android) ve MQL5/FinTech sistemleri inşa eden kıdemli yazılım mühendisliği stüdyosu.",
+      "founder": {
+        "@type": "Person",
+        "@id": "https://trendmasterakademi.com/#founder",
+        "name": "Mehmet Şahin",
+        "jobTitle": "Kurucu & Baş Yazılım Mimarı (Lead Systems Architect)",
+        "image": "https://trendmasterakademi.com/images/mehmet-sahin-480.jpg",
+        "url": "https://trendmasterakademi.com/hikayemiz/"
+      },
+      "telephone": "+905343713573",
+      "email": "info@trendmasterakademi.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Akdeniz Mah. Şehit Fethibey Cad. Heris Tower No: 55 İç Kapı No: 091",
+        "addressLocality": "Konak",
+        "addressRegion": "İzmir",
+        "postalCode": "35210",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.4237,
+        "longitude": 27.1428
+      },
+      "priceRange": "$$",
+      "openingHours": "Mo-Su 09:00-24:00",
+      "sameAs": [
+        "https://www.linkedin.com/in/trendmasterakademi/",
+        "https://github.com/trendmasterakademi"
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "İzmir"
+        },
+        {
+          "@type": "Country",
+          "name": "Türkiye"
+        },
+        {
+          "@type": "Place",
+          "name": "Europe & Global Remote"
+        }
+      ],
+      "knowsAbout": [
+        "Ajanslara Yazılım Desteği",
+        "White Label Yazılım",
+        "Yazılım Çözüm Ortağı",
+        "Ajans Yazılım İş Ortaklığı",
+        "Dış Kaynak Yazılım Geliştirme",
+        "White Label Web Geliştirme",
+        "Ajanslara Teknik Destek",
+        "Ajanslara Özel Yazılım Hizmeti",
+        "Dış Kaynak Yazılım Ekibi",
+        "White Label Yazılım Ajansı",
+        "Ajanslara Web Yazılım Desteği",
+        "Yazılım Proje Devralma"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "B2B SWAT & Mühendislik Hizmetleri",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Acil Kod Kurtarma & Canlı Sistem Hotfix (Incident SWAT)",
+              "description": "HTTP 500 hataları, veritabanı kilitlenmeleri ve ödeme API kopmalarında acil müdahale."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Yarım Kalan Proje Devralma (Abandoned Codebase Takeover)",
+              "description": "Önceki geliştiriciden kalan dokümantasyonsuz ve spagetti kod tabanlarının onarılması ve yayına alınması."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "B2B %100 White-Label Mühendislik & Kapasite Takviyesi",
+              "description": "Ajansların arka planında görünmez teknik ekip olarak resmi NDA altında proje teslimi."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "SaaS & Özel Web Uygulaması Mimarisi",
+              "description": "React, Next.js, Python/FastAPI ve Node.js ile sıfırdan ölçeklenebilir web ve bulut sistemleri."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Yapay Zeka, LLM & Akıllı Otomasyon Entegrasyonları",
+              "description": "OpenAI, LLM, RAG ve akıllı agent iş akışlarının şirket içi süreçlere entegrasyonu."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Blockchain Araştırma — Web3 Adli Analiz & Akıllı Kontrat Denetimi",
+              "description": "On-chain fon takibi, cüzdan kümeleme, borsa dondurma dosyası ve Solidity/Rust akıllı kontrat güvenlik denetimi."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "FinTech Algoritmik Sistemler, Borsa API & Ödeme Mimarisi",
+              "description": "MQL5/Python algoritmik işlem motorları, borsa WebSocket/FIX köprüleri, çift kayıtlı cüzdan (Double-Entry Ledger) ve ödeme orkestrasyonu."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "App Master — Mobil, AI-Native & Super-App Mühendislik Stüdyosu",
+              "description": "iOS (Swift), Android (Kotlin) ve Flutter ile 60 FPS mobil uygulamalar, AI ajanları, RevenueCat abonelik hunisi ve App Store red kurtarma masası."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ajanslara Yazılım Desteği & Dış Kaynak Teknik İş Ortaklığı",
+              "description": "Dijital ajanslara özel white-label web geliştirme, dış kaynak yazılım ekibi ve proje devralma desteği."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://trendmasterakademi.com/#website",
+      "url": "https://trendmasterakademi.com",
+      "name": "Trend Master Akademi",
+      "publisher": {
+        "@id": "https://trendmasterakademi.com/#organization"
+      },
+      "inLanguage": [
+        "tr-TR",
+        "en-US"
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "AI-Generated Code Takeover & Production Hardening",
+      "serviceType": "Cursor, Lovable, and Bolt Production Stabilization",
+      "description": "Stalled taking a Cursor, Lovable, or Bolt AI-built MVP to production? Fixed-scope hardening for auth, payment webhooks, database RLS locks, and clean cloud or store launch.",
+      "provider": {
+        "@id": "https://trendmasterakademi.com/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do you throw away my Cursor/Lovable/Bolt codebase and rewrite from scratch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually no. We preserve working UI and validated product flows whenever possible, focusing fixed-scope engineering effort on auth, RLS security, payment webhooks, database reliability, and clean deployment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I am a non-technical founder—how do I hand over access safely?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We guide you step-by-step on a short screen share to grant scoped read-only repository and cloud access under bilateral NDA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you also launch my AI-built mobile app to the App Store and Google Play?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We harden the codebase and remediate Apple Guidelines 2.1, 3.1.1 (IAP/RevenueCat), 4.2, and 5.1.1 alongside Google Play policy requirements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is hardening priced on a fixed scope?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. After our initial repository review, you receive a written fixed-fee milestone quote before implementation begins."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://trendmasterakademi.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI-Generated Code Takeover & Production Hardening (Cursor, Lovable, Bolt)",
+          "item": "https://trendmasterakademi.com/en/ai-code-takeover/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <!-- Theme Stamp: Prevent FOUC -->
+    <script>
+    (function() { try {
+      var t=localStorage.getItem('tma_theme');
+      if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
+    } catch(e) {} })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BnW8XjTk.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-CoN0oTOz.js">
+    <link rel="modulepreload" crossorigin href="/assets/count-Dn2pEimD.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-azCru3dY.css">
+    <link rel="modulepreload" crossorigin href="/assets/Tmai-DwhObNgL.js">
+  <link rel="modulepreload" crossorigin href="/assets/arrow-right-WGwCG7D-.js">
+  <link rel="modulepreload" crossorigin href="/assets/calendar-CSOTOIJ9.js">
+  <link rel="modulepreload" crossorigin href="/assets/chevron-down-CqZf2oQ-.js">
+  <link rel="modulepreload" crossorigin href="/assets/calendly-CoWuI7rt.js">
+  <link rel="modulepreload" crossorigin href="/assets/pageTitle-D8o4149J.js">
+  <link rel="modulepreload" crossorigin href="/assets/pageH1Data-DqLmbw0v.js">
+  <link rel="modulepreload" crossorigin href="/assets/employerMoneyPagesData-BRADmeGF.js">
+  <link rel="modulepreload" crossorigin href="/assets/tmaiData-DiAfNlal.js">
+  </head>
+  <body class="bg-[var(--paper)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
+    <div id="root">
+    <div class="ssr-pre-render p-6 sm:p-12 max-w-5xl mx-auto text-[var(--ink)] font-sans">
+      <header class="mb-8 border-b border-[var(--rule)] pb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-mono">
+          <span class="text-[var(--accent)] font-semibold">TREND MASTER AKADEMI · SENIOR SOFTWARE ENGINEERING STUDIO</span>
+          <a href="/yapay-zeka-kod-kurtarma/" hreflang="tr" class="text-[var(--accent)] hover:underline">TR Version →</a>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-semibold text-[var(--ink)] mb-3 tracking-tight">AI-Generated Code Takeover &amp; Production Hardening (Cursor, Lovable, Bolt)</h1>
+        <nav class="flex flex-wrap gap-3 text-xs sm:text-sm font-mono text-[var(--accent)]">
+          <a href="/en/" class="hover:underline">Home</a>
+          <a href="/en/abandoned-codebase-rescue/" class="hover:underline">Abandoned Codebase Rescue</a>
+          <a href="/en/ai-code-takeover/" class="hover:underline">AI Code Takeover</a>
+          <a href="/en/agency-white-label/" class="hover:underline">Agency White-Label</a>
+          <a href="/en/custom-web-development/" class="hover:underline">Custom Web Studio</a>
+          <a href="/en/b2b-dealer-portal-custom-web/" class="hover:underline">B2B Dealer Portals</a>
+          <a href="/en/fintech-algorithmic-systems/" class="hover:underline">FinTech &amp; Algo</a>
+          <a href="/en/mql5-expert-advisor-development/" class="hover:underline">MQL5 EA Development</a>
+          <a href="/en/mobile-app-studio/" class="hover:underline">Mobile App Studio</a>
+          <a href="/en/app-store-rejection-rescue/" class="hover:underline">Store Rejection Rescue</a>
+          <a href="/en/izmir-custom-software-studio/" class="hover:underline">Izmir Studio</a>
+          <a href="/en/overview/" class="hover:underline">Services &amp; Model</a>
+          <a href="/en/diagnostic/" class="hover:underline">Diagnostic Catalog</a>
+          <a href="/en/post-mortems/" class="hover:underline">Post-Mortems</a>
+          <a href="/en/agency-kit/" class="hover:underline">Agency Kit</a>
+          <a href="/en/crash-test/" class="hover:underline">Crash Test</a>
+          <a href="/en/handover-audit/" class="hover:underline">Handover Audit</a>
+          <a href="/en/salvageability/" class="hover:underline">Salvageability Index</a>
+          <a href="/en/codebase-health/" class="hover:underline">Codebase Health</a>
+          <a href="/en/rescue-roi/" class="hover:underline">Rescue vs Rebuild</a>
+          <a href="/en/downtime-calc/" class="hover:underline">Downtime Calculator</a>
+          <a href="/en/outage-simulator/" class="hover:underline">Outage Simulator</a>
+          <a href="/en/triage/" class="hover:underline">Triage Simulator</a>
+          <a href="/en/tech-matrix/" class="hover:underline">Tech Matrix</a>
+          <a href="/en/sla/" class="hover:underline">SLA</a>
+          <a href="/en/radar/" class="hover:underline">Status Radar</a>
+          <a href="/en/glossary/" class="hover:underline">Glossary</a>
+          <a href="/en/about/" class="hover:underline">About</a>
+          <a href="/en/story/" class="hover:underline">Our Story</a>
+          <a href="/en/nda/" class="hover:underline">NDA Agreement</a>
+          <a href="/en/mutual-nda/" class="hover:underline">Mutual NDA</a>
+          <a href="/en/privacy/" class="hover:underline">Privacy</a>
+          <a href="/en/sos/" class="hover:underline">Emergency Support</a>
+          <a href="/en/blockchain-investigation/" class="hover:underline">Web3 Lab</a>
+        </nav>
+      </header>
+      <main class="space-y-6">
+        
+        <p class="text-[var(--ink-3)] text-lg leading-relaxed">Built an MVP with Cursor, Lovable, Bolt, or Replit that works in demos—yet breaks on real authentication, payment webhooks (Stripe, iyzico, PayTR), database RLS/locks, or cloud and App Store deployment? We harden vibe-coded repositories on a fixed scope and ship them safely to production.</p>
+        
+    <div class="space-y-12">
+      <!-- 1. Rozet & Giris -->
+      <section class="space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[var(--r-control)] bg-[var(--accent-wash)] border border-[var(--accent)] text-[var(--accent)] text-xs font-mono font-semibold tracking-wider">
+          AI CODE TAKEOVER (TMAI) · CURSOR · LOVABLE · BOLT
+        </div>
+        <p class="text-base sm:text-lg text-[var(--ink-2)] leading-relaxed">
+          Built an MVP with Cursor, Lovable, Bolt, or Replit that works in demos—yet breaks on real authentication, payment webhooks (Stripe, iyzico, PayTR), database RLS/locks, or cloud and App Store deployment? We harden vibe-coded repositories on a fixed scope and ship them safely to production.
+        </p>
+      </section>
+
+      <!-- 2. Ne Zaman -->
+      <section class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-semibold font-serif text-[var(--ink)] tracking-tight">
+          Where AI-Generated MVPs Typically Break Before Launch
+        </h2>
+        <ul class="space-y-3">
+          
+            <li class="flex items-start gap-3 text-base text-[var(--ink-2)]">
+              <span class="text-[var(--accent)] font-mono font-bold mt-0.5">•</span>
+              <span>You built a promising MVP as a non-technical founder using Cursor, Lovable, or Bolt, and hit a wall at auth, billing, or deployment.</span>
+            </li>
+          
+            <li class="flex items-start gap-3 text-base text-[var(--ink-2)]">
+              <span class="text-[var(--accent)] font-mono font-bold mt-0.5">•</span>
+              <span>Every new prompt introduces regressions that break previously working features.</span>
+            </li>
+          
+            <li class="flex items-start gap-3 text-base text-[var(--ink-2)]">
+              <span class="text-[var(--accent)] font-mono font-bold mt-0.5">•</span>
+              <span>Supabase/Firebase Row Level Security (RLS), API keys, or role permissions are unsafe for real paying users.</span>
+            </li>
+          
+            <li class="flex items-start gap-3 text-base text-[var(--ink-2)]">
+              <span class="text-[var(--accent)] font-mono font-bold mt-0.5">•</span>
+              <span>You need senior engineers to harden the backend, wire reliable webhooks, and launch cleanly to cloud or App Store / Google Play.</span>
+            </li>
+          
+        </ul>
+      </section>
+
+      <!-- 3. Kontroller -->
+      <section class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-semibold font-serif text-[var(--ink)] tracking-tight">
+          6 Production-Hardening Checks Before Real Users Onboard
+        </h2>
+        <p class="text-base text-[var(--ink-2)] leading-relaxed">
+          Before opening an AI-generated repository to paying customers, we audit and harden six critical engineering layers:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          
+            <article class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-3">
+              <h3 class="text-lg font-semibold font-serif text-[var(--ink)]">
+                Secrets &amp; API Keys Exposed in Client Bundles
+              </h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">
+                OpenAI, Stripe, payment, or database service keys frequently leak into client-side code where anyone can extract them.
+              </p>
+              <div class="text-xs font-mono text-[var(--ink-3)] pt-2 border-t border-[var(--rule)]">
+                <strong class="text-[var(--accent)] font-semibold">What we check:</strong> Built bundle and Git history secret scanning, server-side proxy migration, and full key rotation.
+              </div>
+            </article>
+          
+            <article class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-3">
+              <h3 class="text-lg font-semibold font-serif text-[var(--ink)]">
+                Open Database Access Rules (RLS) &amp; Lock Contention
+              </h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">
+                Misconfigured Supabase or Firebase rules allow authenticated users to read or overwrite other customers’ records.
+              </p>
+              <div class="text-xs font-mono text-[var(--ink-3)] pt-2 border-t border-[var(--rule)]">
+                <strong class="text-[var(--accent)] font-semibold">What we check:</strong> Strict least-privilege RLS policies per table, missing indexes, and connection-pool lock guards.
+              </div>
+            </article>
+          
+            <article class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-3">
+              <h3 class="text-lg font-semibold font-serif text-[var(--ink)]">
+                Frontend-Only Authentication &amp; Role Checks
+              </h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">
+                Hiding buttons in React without server-side authorization lets anyone invoke privileged endpoints directly.
+              </p>
+              <div class="text-xs font-mono text-[var(--ink-3)] pt-2 border-t border-[var(--rule)]">
+                <strong class="text-[var(--accent)] font-semibold">What we check:</strong> Server-enforced session validation, RBAC checks, CORS hardening, and secure token handling.
+              </div>
+            </article>
+          
+            <article class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-3">
+              <h3 class="text-lg font-semibold font-serif text-[var(--ink)]">
+                Broken Payment Webhooks &amp; Duplicate Charges
+              </h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">
+                AI-generated checkout flows often omit cryptographic webhook verification and idempotency keys.
+              </p>
+              <div class="text-xs font-mono text-[var(--ink-3)] pt-2 border-t border-[var(--rule)]">
+                <strong class="text-[var(--accent)] font-semibold">What we check:</strong> Verified Stripe/iyzico/PayTR signature validation, duplicate-charge locks, and retry-safe fulfillment.
+              </div>
+            </article>
+          
+            <article class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-3">
+              <h3 class="text-lg font-semibold font-serif text-[var(--ink)]">
+                Duplicated Business Logic &amp; Prompt Regression Loops
+              </h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">
+                Iterative prompting duplicates pricing, permissions, and state rules across unrelated files.
+              </p>
+              <div class="text-xs font-mono text-[var(--ink-3)] pt-2 border-t border-[var(--rule)]">
+                <strong class="text-[var(--accent)] font-semibold">What we check:</strong> Consolidating core business logic into single-source modules backed by automated regression checks.
+              </div>
+            </article>
+          
+            <article class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-3">
+              <h3 class="text-lg font-semibold font-serif text-[var(--ink)]">
+                Hallucinated / Vulnerable Packages &amp; Deployment Blocks
+              </h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">
+                Incompatible dependencies stall Vercel, Docker, AWS, or mobile store builds right before launch.
+              </p>
+              <div class="text-xs font-mono text-[var(--ink-3)] pt-2 border-t border-[var(--rule)]">
+                <strong class="text-[var(--accent)] font-semibold">What we check:</strong> Dependency cleanup, deterministic CI/CD pipelines, and verified production deployment.
+              </div>
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- 4. Surec -->
+      <section class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-semibold font-serif text-[var(--ink)] tracking-tight">
+          Fixed-Scope Production Hardening Process
+        </h2>
+        <div class="space-y-4 pt-2">
+          
+            <div class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] flex flex-col sm:flex-row items-start gap-4">
+              <div class="w-8 h-8 rounded-[var(--r-control)] bg-[var(--accent-wash)] border border-[var(--accent)] text-[var(--accent)] font-mono font-bold text-sm flex items-center justify-center flex-shrink-0">
+                1
+              </div>
+              <div class="space-y-1.5 flex-1">
+                
+                  <a href="/en/handover-audit/?ai=1" class="text-base sm:text-lg font-semibold font-serif text-[var(--ink)] hover:text-[var(--accent)] hover:underline inline-flex items-center gap-1.5 transition-colors relative after:absolute after:inset-[-10px_0] after:content-['']">
+                    <span>Initial Triage &amp; Access Inventory</span> →
+                  </a>
+                
+                <p class="text-sm text-[var(--ink-2)] leading-relaxed">
+                  Run the Handover Audit with the AI-code option enabled or message us directly with where your build is stuck.
+                </p>
+              </div>
+            </div>
+          
+            <div class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] flex flex-col sm:flex-row items-start gap-4">
+              <div class="w-8 h-8 rounded-[var(--r-control)] bg-[var(--accent-wash)] border border-[var(--accent)] text-[var(--accent)] font-mono font-bold text-sm flex items-center justify-center flex-shrink-0">
+                2
+              </div>
+              <div class="space-y-1.5 flex-1">
+                
+                  <a href="/en/nda/" class="text-base sm:text-lg font-semibold font-serif text-[var(--ink)] hover:text-[var(--accent)] hover:underline inline-flex items-center gap-1.5 transition-colors relative after:absolute after:inset-[-10px_0] after:content-['']">
+                    <span>Bilateral NDA Signature</span> →
+                  </a>
+                
+                <p class="text-sm text-[var(--ink-2)] leading-relaxed">
+                  Your product idea and repository are protected under a signed mutual NDA before code review begins.
+                </p>
+              </div>
+            </div>
+          
+            <div class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] flex flex-col sm:flex-row items-start gap-4">
+              <div class="w-8 h-8 rounded-[var(--r-control)] bg-[var(--accent-wash)] border border-[var(--accent)] text-[var(--accent)] font-mono font-bold text-sm flex items-center justify-center flex-shrink-0">
+                3
+              </div>
+              <div class="space-y-1.5 flex-1">
+                
+                  <h3 class="text-base sm:text-lg font-semibold font-serif text-[var(--ink)]">
+                    Written Security &amp; Readiness Audit
+                  </h3>
+                
+                <p class="text-sm text-[var(--ink-2)] leading-relaxed">
+                  We audit all six production layers directly in your repo and deliver a fixed-scope hardening plan.
+                </p>
+              </div>
+            </div>
+          
+            <div class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] flex flex-col sm:flex-row items-start gap-4">
+              <div class="w-8 h-8 rounded-[var(--r-control)] bg-[var(--accent-wash)] border border-[var(--accent)] text-[var(--accent)] font-mono font-bold text-sm flex items-center justify-center flex-shrink-0">
+                4
+              </div>
+              <div class="space-y-1.5 flex-1">
+                
+                  <a href="/en/salvageability/?ai=1" class="text-base sm:text-lg font-semibold font-serif text-[var(--ink)] hover:text-[var(--accent)] hover:underline inline-flex items-center gap-1.5 transition-colors relative after:absolute after:inset-[-10px_0] after:content-['']">
+                    <span>Harden vs. Targeted Rebuild Decision</span> →
+                  </a>
+                
+                <p class="text-sm text-[var(--ink-2)] leading-relaxed">
+                  Using the Salvageability Index, we preserve working UI/domain assets and rebuild only broken core bottlenecks.
+                </p>
+              </div>
+            </div>
+          
+            <div class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] flex flex-col sm:flex-row items-start gap-4">
+              <div class="w-8 h-8 rounded-[var(--r-control)] bg-[var(--accent-wash)] border border-[var(--accent)] text-[var(--accent)] font-mono font-bold text-sm flex items-center justify-center flex-shrink-0">
+                5
+              </div>
+              <div class="space-y-1.5 flex-1">
+                
+                  <h3 class="text-base sm:text-lg font-semibold font-serif text-[var(--ink)]">
+                    Production Hardening &amp; Cloud / Store Launch
+                  </h3>
+                
+                <p class="text-sm text-[var(--ink-2)] leading-relaxed">
+                  Auth, webhooks, RLS rules, tests, and deployment go live with 100% repository ownership kept under your accounts.
+                </p>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+
+      <!-- 5. Sinir -->
+      <section class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+        <h2 class="text-xl font-semibold font-serif text-[var(--ink)]">
+          Ownership &amp; Tool Freedom
+        </h2>
+        <p class="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed">
+          Your AI platform, hosting, and database accounts stay strictly in your name. Once hardened and documented, you remain free to continue with your own engineers or retain our studio.
+        </p>
+      </section>
+
+      <!-- 6. Arac Notu -->
+      <p class="text-xs text-[var(--ink-3)] font-mono leading-relaxed">
+        Tool names (Cursor, Lovable, Bolt, Replit) are listed solely as examples; we have no commercial affiliation with them.
+      </p>
+
+      
+      <section class="space-y-4">
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">
+          Frequently Asked Questions
+        </h2>
+        <div class="space-y-3">
+          
+            <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <h3 class="text-sm font-serif font-semibold text-[var(--ink)]">Do you throw away my Cursor/Lovable/Bolt codebase and rewrite from scratch?</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Usually no. We preserve working UI and validated product flows whenever possible, focusing fixed-scope engineering effort on auth, RLS security, payment webhooks, database reliability, and clean deployment.</p>
+            </article>
+          
+            <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <h3 class="text-sm font-serif font-semibold text-[var(--ink)]">I am a non-technical founder—how do I hand over access safely?</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">We guide you step-by-step on a short screen share to grant scoped read-only repository and cloud access under bilateral NDA.</p>
+            </article>
+          
+            <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <h3 class="text-sm font-serif font-semibold text-[var(--ink)]">Can you also launch my AI-built mobile app to the App Store and Google Play?</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Yes. We harden the codebase and remediate Apple Guidelines 2.1, 3.1.1 (IAP/RevenueCat), 4.2, and 5.1.1 alongside Google Play policy requirements.</p>
+            </article>
+          
+            <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <h3 class="text-sm font-serif font-semibold text-[var(--ink)]">Is hardening priced on a fixed scope?</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Yes. After our initial repository review, you receive a written fixed-fee milestone quote before implementation begins.</p>
+            </article>
+          
+        </div>
+      </section>
+      
+
+      <!-- 7. CTA -->
+      <section class="p-6 sm:p-8 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-4 text-left">
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">
+          Ship Your AI MVP to Real Paying Users Safely
+        </h2>
+        <p class="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed">
+          Let senior engineers close the auth, webhook, database, and deployment gaps blocking your launch.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="/en/handover-audit/?ai=1" class="btn-primary">
+            <span>Start Handover Audit</span> →
+          </a>
+          <a href="/en/abandoned-codebase-rescue/" class="btn-secondary">
+            <span>Abandoned Codebase Rescue</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  
+        <section data-noindex="" class="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] space-y-2 mt-6">
+          <h3 class="text-base font-bold text-[var(--accent)]">Trend Master Akademi Studio &amp; Labs</h3>
+          <p class="text-sm text-[var(--ink-3)]">Senior Software Engineering & Code Rescue Studio | Tel: <a href="tel:+905343713573" class="text-[var(--ink)]">+90 534 371 35 73</a> | Email: <a href="mailto:info@trendmasterakademi.com" class="text-[var(--ink)]">info@trendmasterakademi.com</a></p>
+          <p class="text-xs text-[var(--ink-3)]">Akdeniz Mah. Sehit Fethibey Cad. Heris Tower No: 55 Suite 091 Konak / Izmir, Turkey</p>
+        </section>
+      </main>
+    </div>
+  </div>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-QTnfLwEv.js";var t=e({teshisSayisi:()=>26}),n=26;export{n,t};

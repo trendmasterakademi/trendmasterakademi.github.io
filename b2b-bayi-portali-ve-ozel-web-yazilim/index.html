@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com https://static.cloudflareinsights.com 'sha256-UFzTLJuDNG60Wh5g+vIEQiRyniQ7UkUVdlooHLAJ4/g=' 'sha256-5Oi72KUZ3LaSR2N9JWbDZVUqXP38QIpVD1g9wfJx/HA=' 'sha256-tX5hPSqAErTkjNHUtDCHI/qBVEbmghMihhwQsp3GpEg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.com.tr https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.com.tr https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; manifest-src 'self'; worker-src 'self' blob:">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#E9EBEE" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Pre-render Design Tokens -->
+    <style id="pre-render-tokens">
+      :root {
+        color-scheme: light;
+        --paper:        #E9EBEE;
+        --surface:      #F6F7F9;
+        --rule:         #CFD5DC;
+        --rule-strong:  #A9B2BD;
+        --rule-input:   #6E7784;
+
+        --ink:          #14181F;
+        --ink-2:        #49535F;
+        --ink-3:        #626B77;
+
+        --accent:       #B21F2B;
+        --accent-ink:   #8E1A23;
+        --accent-wash:  #F6E7E8;
+        --on-accent:    #FFFFFF;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #1D764B;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --paper:        #15181E;
+          --surface:      #1C2027;
+          --rule:         #2B313A;
+          --rule-strong:  #3D444F;
+          --rule-input:   #616B77;
+
+          --ink:          #E7EAEF;
+          --ink-2:        #AEB6C2;
+          --ink-3:        #8A93A1;
+
+          --accent:       #E4636C;
+          --accent-ink:   #F08D94;
+          --accent-wash:  #2A1619;
+          --on-accent:    #15181E;
+
+          --term-bg:      #0E1116;
+          --term-ink:     #C7CEDA;
+          --term-dim:     #6F7B8C;
+          --term-accent:  #E4636C;
+          --term-diff-add:#338E61;
+          --sev-ok:       #2E9E66;
+        }
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --paper:        #15181E;
+        --surface:      #1C2027;
+        --rule:         #2B313A;
+        --rule-strong:  #3D444F;
+        --rule-input:   #616B77;
+
+        --ink:          #E7EAEF;
+        --ink-2:        #AEB6C2;
+        --ink-3:        #8A93A1;
+
+        --accent:       #E4636C;
+        --accent-ink:   #F08D94;
+        --accent-wash:  #2A1619;
+        --on-accent:    #15181E;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #2E9E66;
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --paper:        #E9EBEE;
+        --surface:      #F6F7F9;
+        --rule:         #CFD5DC;
+        --rule-strong:  #A9B2BD;
+        --rule-input:   #6E7784;
+
+        --ink:          #14181F;
+        --ink-2:        #49535F;
+        --ink-3:        #626B77;
+
+        --accent:       #B21F2B;
+        --accent-ink:   #8E1A23;
+        --accent-wash:  #F6E7E8;
+        --on-accent:    #FFFFFF;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #1D764B;
+      }
+
+      .logo-light { display: block; }
+      .logo-dark { display: none; }
+      :root[data-theme="dark"] .logo-light { display: none; }
+      :root[data-theme="dark"] .logo-dark { display: block; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .logo-light { display: none; }
+        :root:not([data-theme="light"]) .logo-dark { display: block; }
+      }
+    </style>
+    
+    <!-- Google Consent Mode v2 & Google Ads / GA4 Initialization -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      // Strict Consent Mode v2 default denied globally (TR, EEA/UK/CH & RoW — KVKK/GDPR uyumlu)
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'url_passthrough': true
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-98446GTE0E', { send_page_view: true });
+      gtag('config', 'AW-18563572378');
+
+      // Custom Event Dispatcher & Google Ads "Kişi" Conversion Snippet (AW-18563572378/KZdACJ3MubQdEJrF5pNF)
+      window.__lastWaClickTs = 0;
+      window.trackEvent = function(name, params) {
+        if (typeof gtag === 'function') {
+          if (name === 'whatsapp_clicked') {
+            var now = Date.now();
+            if (now - window.__lastWaClickTs < 400) return;
+            window.__lastWaClickTs = now;
+          }
+          gtag('event', name, params || {});
+          if (name === 'generate_lead' || name === 'form_submit_success') {
+            gtag('event', 'conversion', {
+              'send_to': 'AW-18563572378/KZdACJ3MubQdEJrF5pNF',
+              'value': 1.0,
+              'currency': 'TRY'
+            });
+          }
+        }
+      };
+
+      // Helper to fire Lead + Contact conversion events
+      window.__fireLeadConversion = function(method) {
+        var payload = { method: method, page_path: location.pathname };
+        window.trackEvent('generate_lead', payload);
+        window.trackEvent('contact', payload);
+        if (method === 'whatsapp') {
+          window.trackEvent('whatsapp_clicked', { page_path: location.pathname });
+        } else if (method === 'phone') {
+          window.trackEvent('phone_clicked', { page_path: location.pathname });
+        }
+      };
+
+      // Global Lead Conversion Listener (<a> links: WhatsApp / Phone / Mailto)
+      document.addEventListener('click', function(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('wa.me/') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+          window.__fireLeadConversion('whatsapp');
+        } else if (href.indexOf('tel:') === 0) {
+          window.__fireLeadConversion('phone');
+        } else if (href.indexOf('mailto:') === 0) {
+          window.__fireLeadConversion('email');
+        }
+      }, { passive: true });
+
+      // Intercept window.open for <button> WhatsApp CTAs (AppMaster Simulator & Scope Builder)
+      (function() {
+        var origOpen = window.open;
+        if (typeof origOpen === 'function') {
+          window.open = function(url) {
+            try {
+              var u = String(url || '');
+              if (u.indexOf('wa.me/') !== -1 || u.indexOf('api.whatsapp.com') !== -1) {
+                window.__fireLeadConversion('whatsapp');
+              } else if (u.indexOf('tel:') === 0) {
+                window.__fireLeadConversion('phone');
+              }
+            } catch(err) {}
+            return origOpen.apply(this, arguments);
+          };
+        }
+      })();
+
+      // Consent Activation & Clarity Delayed Bootstrap
+      window.enableAnalyticsConsent = function() {
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            'analytics_storage': 'granted',
+            'ad_storage': 'granted',
+            'ad_user_data': 'granted',
+            'ad_personalization': 'granted'
+          });
+        }
+        if (!window.__clarity_initialized) {
+          window.__clarity_initialized = true;
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "qm7350711g");
+        }
+      };
+
+      // Consent Revocation (KVKK / GDPR Explicit Rejection)
+      window.revokeAnalyticsConsent = function() {
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            'analytics_storage': 'denied',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+          });
+        }
+      };
+
+      // Check existing consent on load
+      try {
+        var existingConsent = localStorage.getItem('tma_cookie_consent');
+        if (existingConsent === 'accepted') {
+          window.enableAnalyticsConsent();
+        } else if (existingConsent === 'rejected') {
+          window.revokeAnalyticsConsent();
+        }
+      } catch(e) {}
+
+      try {
+        if (!localStorage.getItem('tma_cookie_consent')) document.documentElement.setAttribute('data-cerez-bandi', 'acik');
+      } catch(e) {}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-98446GTE0E"></script>
+
+    <!-- Fonts: self-hosted WOFF2 bundled via @fontsource (zero 3rd-party font leak, zero CSP unsafe-hashes) -->
+    
+    <!-- GitHub Pages SPA Redirect Handling -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) { 
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    
+    <title>Özel Kodlu B2B Bayi Portalı &amp; ERP Sipariş Sistemi | Trend Master Akademi</title>
+    <meta name="description" content="Hazır şablonsuz B2B bayi portalı yazılımı, Logo/Mikro/SAP ERP entegreli toplu sipariş ve cari sistemi, Next.js kurumsal web yazılımı. Sabit kapsam ve %100 kod mülkiyeti." />
+    <meta name="author" content="Trend Master Akademi" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://trendmasterakademi.com/b2b-bayi-portali-ve-ozel-web-yazilim/" />
+
+    <!-- Multilingual Hreflang Tags -->
+    <link rel="alternate" hreflang="tr" href="https://trendmasterakademi.com/b2b-bayi-portali-ve-ozel-web-yazilim/" />
+    <link rel="alternate" hreflang="x-default" href="https://trendmasterakademi.com/b2b-bayi-portali-ve-ozel-web-yazilim/" />
+    <link rel="alternate" hreflang="en" href="https://trendmasterakademi.com/en/b2b-dealer-portal-custom-web/" />
+
+    <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://trendmasterakademi.com/b2b-bayi-portali-ve-ozel-web-yazilim/" />
+    <meta property="og:title" content="Özel Kodlu B2B Bayi Portalı &amp; ERP Sipariş Sistemi | Trend Master Akademi" />
+    <meta property="og:description" content="Hazır şablonsuz B2B bayi portalı yazılımı, Logo/Mikro/SAP ERP entegreli toplu sipariş ve cari sistemi, Next.js kurumsal web yazılımı. Sabit kapsam ve %100 kod mülkiyeti." />
+    <meta property="og:image" content="https://trendmasterakademi.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Trend Master Akademi — Özel Yazılım Geliştirme, Kod Kurtarma, B2B Web, Mobil Uygulama ve MQL5/FinTech Mühendislik Stüdyosu (İzmir)" />
+    <meta property="og:site_name" content="Trend Master Akademi" />
+    <meta property="og:locale" content="tr_TR" />
+
+    <meta name="keywords" content="Ajanslara Yazılım Desteği, White Label Yazılım, Yazılım Çözüm Ortağı, Ajans Yazılım İş Ortaklığı, Dış Kaynak Yazılım Geliştirme, White Label Web Geliştirme, Ajanslara Teknik Destek, Ajanslara Özel Yazılım Hizmeti, Dış Kaynak Yazılım Ekibi, White Label Yazılım Ajansı, Ajanslara Web Yazılım Desteği, Yazılım Proje Devralma, B2B Yazılım SWAT, Acil Kod Kurtarma, Yarım Kalan Proje Devralma, SaaS Mimarisi, Next.js React Geliştirici, FastAPI Backend, Stripe Webhook Entegrasyonu, Ajans Teknik Çözüm Ortağı, Trend Master Akademi" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://trendmasterakademi.com/b2b-bayi-portali-ve-ozel-web-yazilim/" />
+    <meta name="twitter:title" content="Özel Kodlu B2B Bayi Portalı &amp; ERP Sipariş Sistemi | Trend Master Akademi" />
+    <meta name="twitter:description" content="Hazır şablonsuz B2B bayi portalı yazılımı, Logo/Mikro/SAP ERP entegreli toplu sipariş ve cari sistemi, Next.js kurumsal web yazılımı. Sabit kapsam ve %100 kod mülkiyeti." />
+    <meta name="twitter:image" content="https://trendmasterakademi.com/og-image.jpg" />
+
+    <!-- Schema.org JSON-LD Structured Data (Per-page generated) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "ProfessionalService",
+        "Organization"
+      ],
+      "@id": "https://trendmasterakademi.com/#organization",
+      "name": "Trend Master Akademi Studio & Labs",
+      "alternateName": [
+        "Trend Master Akademi",
+        "TMA Studio & Labs"
+      ],
+      "legalName": "Mehmet Şahin — Trend Master Akademi",
+      "taxID": "7930336132",
+      "isicV4": "6201",
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "NACE",
+        "value": "621000"
+      },
+      "url": "https://trendmasterakademi.com",
+      "logo": "https://trendmasterakademi.com/logo-dark.png",
+      "description": "Eğitim kurumu değil; yarım kalan yazılım projelerini devralan, sıfırdan özel kodlu web, B2B bayi portalı, mobil uygulama (iOS/Android) ve MQL5/FinTech sistemleri inşa eden kıdemli yazılım mühendisliği stüdyosu.",
+      "founder": {
+        "@type": "Person",
+        "@id": "https://trendmasterakademi.com/#founder",
+        "name": "Mehmet Şahin",
+        "jobTitle": "Kurucu & Baş Yazılım Mimarı (Lead Systems Architect)",
+        "image": "https://trendmasterakademi.com/images/mehmet-sahin-480.jpg",
+        "url": "https://trendmasterakademi.com/hikayemiz/"
+      },
+      "telephone": "+905343713573",
+      "email": "info@trendmasterakademi.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Akdeniz Mah. Şehit Fethibey Cad. Heris Tower No: 55 İç Kapı No: 091",
+        "addressLocality": "Konak",
+        "addressRegion": "İzmir",
+        "postalCode": "35210",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.4237,
+        "longitude": 27.1428
+      },
+      "priceRange": "$$",
+      "openingHours": "Mo-Su 09:00-24:00",
+      "sameAs": [
+        "https://www.linkedin.com/in/trendmasterakademi/",
+        "https://github.com/trendmasterakademi"
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "İzmir"
+        },
+        {
+          "@type": "Country",
+          "name": "Türkiye"
+        },
+        {
+          "@type": "Place",
+          "name": "Europe & Global Remote"
+        }
+      ],
+      "knowsAbout": [
+        "Ajanslara Yazılım Desteği",
+        "White Label Yazılım",
+        "Yazılım Çözüm Ortağı",
+        "Ajans Yazılım İş Ortaklığı",
+        "Dış Kaynak Yazılım Geliştirme",
+        "White Label Web Geliştirme",
+        "Ajanslara Teknik Destek",
+        "Ajanslara Özel Yazılım Hizmeti",
+        "Dış Kaynak Yazılım Ekibi",
+        "White Label Yazılım Ajansı",
+        "Ajanslara Web Yazılım Desteği",
+        "Yazılım Proje Devralma"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "B2B SWAT & Mühendislik Hizmetleri",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Acil Kod Kurtarma & Canlı Sistem Hotfix (Incident SWAT)",
+              "description": "HTTP 500 hataları, veritabanı kilitlenmeleri ve ödeme API kopmalarında acil müdahale."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Yarım Kalan Proje Devralma (Abandoned Codebase Takeover)",
+              "description": "Önceki geliştiriciden kalan dokümantasyonsuz ve spagetti kod tabanlarının onarılması ve yayına alınması."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "B2B %100 White-Label Mühendislik & Kapasite Takviyesi",
+              "description": "Ajansların arka planında görünmez teknik ekip olarak resmi NDA altında proje teslimi."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "SaaS & Özel Web Uygulaması Mimarisi",
+              "description": "React, Next.js, Python/FastAPI ve Node.js ile sıfırdan ölçeklenebilir web ve bulut sistemleri."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Yapay Zeka, LLM & Akıllı Otomasyon Entegrasyonları",
+              "description": "OpenAI, LLM, RAG ve akıllı agent iş akışlarının şirket içi süreçlere entegrasyonu."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Blockchain Araştırma — Web3 Adli Analiz & Akıllı Kontrat Denetimi",
+              "description": "On-chain fon takibi, cüzdan kümeleme, borsa dondurma dosyası ve Solidity/Rust akıllı kontrat güvenlik denetimi."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "FinTech Algoritmik Sistemler, Borsa API & Ödeme Mimarisi",
+              "description": "MQL5/Python algoritmik işlem motorları, borsa WebSocket/FIX köprüleri, çift kayıtlı cüzdan (Double-Entry Ledger) ve ödeme orkestrasyonu."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "App Master — Mobil, AI-Native & Super-App Mühendislik Stüdyosu",
+              "description": "iOS (Swift), Android (Kotlin) ve Flutter ile 60 FPS mobil uygulamalar, AI ajanları, RevenueCat abonelik hunisi ve App Store red kurtarma masası."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ajanslara Yazılım Desteği & Dış Kaynak Teknik İş Ortaklığı",
+              "description": "Dijital ajanslara özel white-label web geliştirme, dış kaynak yazılım ekibi ve proje devralma desteği."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://trendmasterakademi.com/#website",
+      "url": "https://trendmasterakademi.com",
+      "name": "Trend Master Akademi",
+      "publisher": {
+        "@id": "https://trendmasterakademi.com/#organization"
+      },
+      "inLanguage": [
+        "tr-TR",
+        "en-US"
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Özel Kodlu B2B Bayi Portalı ve Kurumsal Web Yazılımı",
+      "serviceType": "Custom B2B Dealer Portal & Enterprise Web Software",
+      "description": "ERP entegreli B2B bayi sipariş portalları, hazır şablonsuz özel kurumsal web yazılımları ve Next.js/PostgreSQL iş uygulamaları; %100 kaynak kod mülkiyeti.",
+      "url": "https://trendmasterakademi.com/b2b-bayi-portali-ve-ozel-web-yazilim/",
+      "provider": {
+        "@id": "https://trendmasterakademi.com/#organization"
+      },
+      "areaServed": [
+        "İzmir",
+        "Türkiye",
+        "EU"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Mevcut ERP yazılımımızla (Logo, Mikro, Netsis, SAP) entegre çalışabilir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. ERP sisteminizin REST/SOAP API’si, veritabanı görünümü veya ara katman servisi üzerinden çift yönlü stok, fiyat listesi, cari bakiye ve sipariş senkronizasyonu kuruyoruz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hazır B2B e-ticaret paketleri yerine neden özel kodlu bayi portalı tercih etmeliyiz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hazır paketlerde bayiye özel karmaşık iskonto, risk limiti, plasiyer primi veya üretim/termin takibi gibi kurallar ya hiç yapılamaz ya da yüksek yıllık lisans maliyetleriyle kısıtlı kalır. Özel kodlu sistem tamamen sizin iş kurallarınıza göre çalışır ve mülkiyeti sizde kalır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bayilerimiz kredi kartı veya sanal POS ile cari ödeme yapabilecek mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. PayTR, iyzico veya doğrudan banka sanal POS entegrasyonlarıyla, çift çekim korumalı (idempotent) online tahsilat ve cari hesaba otomatik işleme katmanı kuruyoruz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Proje bittiğinde size bağımlı kalır mıyız?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Tüm kaynak kod, veritabanı şeması ve kurulum dokümantasyonu şirketinizin kendi Git reposuna teslim edilir; dilerseniz kendi iç ekibinizle de geliştirmeye devam edebilirsiniz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Özel kurumsal web sitesi ve B2B portalı aynı altyapıda birleştirilebilir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Dış dünyaya açık SEO-uyumlu kurumsal vitrin ve giriş yapmış bayilere özel B2B sipariş portalı tek bir temiz Next.js / API mimarisi üzerinde güvenli biçimde çalışabilir."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana Sayfa",
+          "item": "https://trendmasterakademi.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Özel Kodlu B2B Bayi Portalı, ERP Entegreli Sipariş Sistemi ve Kurumsal Web Yazılımı",
+          "item": "https://trendmasterakademi.com/b2b-bayi-portali-ve-ozel-web-yazilim/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <!-- Theme Stamp: Prevent FOUC -->
+    <script>
+    (function() { try {
+      var t=localStorage.getItem('tma_theme');
+      if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
+    } catch(e) {} })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BnW8XjTk.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-CoN0oTOz.js">
+    <link rel="modulepreload" crossorigin href="/assets/count-Dn2pEimD.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-azCru3dY.css">
+    <link rel="modulepreload" crossorigin href="/assets/EmployerMoneyPage-CrdzFvsn.js">
+  <link rel="modulepreload" crossorigin href="/assets/arrow-right-WGwCG7D-.js">
+  <link rel="modulepreload" crossorigin href="/assets/calendar-CSOTOIJ9.js">
+  <link rel="modulepreload" crossorigin href="/assets/chevron-down-CqZf2oQ-.js">
+  <link rel="modulepreload" crossorigin href="/assets/calendly-CoWuI7rt.js">
+  <link rel="modulepreload" crossorigin href="/assets/pageTitle-D8o4149J.js">
+  <link rel="modulepreload" crossorigin href="/assets/employerMoneyPagesData-BRADmeGF.js">
+  <link rel="modulepreload" crossorigin href="/assets/handoverItemsData-DY6yBCH3.js">
+  </head>
+  <body class="bg-[var(--paper)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
+    <div id="root">
+    <div class="ssr-pre-render p-6 sm:p-12 max-w-5xl mx-auto text-[var(--ink)] font-sans">
+      <header class="mb-8 border-b border-[var(--rule)] pb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-mono">
+          <span class="text-[var(--accent)] font-semibold">TREND MASTER AKADEMİ · KIDEMLİ YAZILIM MÜHENDİSLİĞİ STÜDYOSU</span>
+          <a href="/en/b2b-dealer-portal-custom-web/" hreflang="en" class="text-[var(--accent)] hover:underline">English Version →</a>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-semibold text-[var(--ink)] mb-3 tracking-tight">Özel Kodlu B2B Bayi Portalı, ERP Entegreli Sipariş Sistemi ve Kurumsal Web Yazılımı</h1>
+        <nav class="flex flex-wrap gap-3 text-xs sm:text-sm font-mono text-[var(--accent)]">
+          <a href="/" class="hover:underline">Ana Sayfa</a>
+          <a href="/yarim-kalan-yazilim-kurtarma/" class="hover:underline">Yarım Kalan Yazılım Kurtarma</a>
+          <a href="/yapay-zeka-kod-kurtarma/" class="hover:underline">Yapay Zekâ Kod Kurtarma</a>
+          <a href="/ajanslar-icin-white-label-yazilim/" class="hover:underline">Ajans White-Label</a>
+          <a href="/web-master/" class="hover:underline">Web Master</a>
+          <a href="/b2b-bayi-portali-ve-ozel-web-yazilim/" class="hover:underline">B2B Bayi Portalı</a>
+          <a href="/fintech/" class="hover:underline">FinTech</a>
+          <a href="/mql5-algoritmik-bot-gelistirme/" class="hover:underline">MQL5 Bot Geliştirme</a>
+          <a href="/app-master/" class="hover:underline">App Master</a>
+          <a href="/app-store-google-play-red-cozumu/" class="hover:underline">Mağaza Red Çözümü</a>
+          <a href="/izmir-ozel-yazilim-ve-mobil-uygulama/" class="hover:underline">İzmir Yazılım Stüdyosu</a>
+          <a href="/tanitim/" class="hover:underline">Hizmetler ve Model</a>
+          <a href="/teshis/" class="hover:underline">Teşhis Kataloğu</a>
+          <a href="/post-mortem/" class="hover:underline">Post-Mortem Arşivi</a>
+          <a href="/kit/" class="hover:underline">Ajans Kiti</a>
+          <a href="/crash-test/" class="hover:underline">Crash Test (60sn)</a>
+          <a href="/devir-kontrolu/" class="hover:underline">Devir Kontrolü</a>
+          <a href="/kurtarilabilirlik/" class="hover:underline">Kurtarılabilirlik</a>
+          <a href="/kod-sagligi/" class="hover:underline">Kod Sağlığı</a>
+          <a href="/kurtarma-maliyeti/" class="hover:underline">Kurtarma Maliyeti</a>
+          <a href="/kesinti-maliyeti/" class="hover:underline">Kesinti Maliyeti</a>
+          <a href="/hasar-tespiti/" class="hover:underline">Hasar Simülatörü</a>
+          <a href="/triyaj/" class="hover:underline">Triyaj Simülatörü</a>
+          <a href="/teknoloji-uyumluluk/" class="hover:underline">Teknoloji Matrisi</a>
+          <a href="/sla/" class="hover:underline">SLA</a>
+          <a href="/radar/" class="hover:underline">SWAT Radarı</a>
+          <a href="/sozluk/" class="hover:underline">Teknik Sözlük</a>
+          <a href="/hakkimizda/" class="hover:underline">Hakkımızda</a>
+          <a href="/hikayemiz/" class="hover:underline">Hikâyemiz</a>
+          <a href="/nda/" class="hover:underline">NDA Sözleşmesi</a>
+          <a href="/gizlilik-sozlesmesi/" class="hover:underline">Karşılıklı NDA</a>
+          <a href="/gizlilik/" class="hover:underline">KVKK &amp; Gizlilik</a>
+          <a href="/sos/" class="hover:underline">Acil Teknik Destek</a>
+          <a href="/blockchain-inceleme/" class="hover:underline">Web3 Laboratuvarı</a>
+        </nav>
+      </header>
+      <main class="space-y-6">
+        
+        <p class="text-[var(--ink-3)] text-lg leading-relaxed">Hazır şablonlar ve eklenti çöplüğüne dönmüş yavaş paket sistemler iş akışınızı kısıtlıyor mu? Bayiye özel iskonto matrisi, canlı ERP stok/cari senkronizasyonu, toplu sipariş ekranları ve Next.js / React tabanlı yüksek hızlı özel kurumsal web yazılımlarını %100 kaynak kod mülkiyetiyle sıfırdan inşa ediyoruz.</p>
+        
+    <div class="space-y-10 mt-6">
+      <section class="space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[var(--r-control)] bg-[var(--accent-wash)] border border-[var(--accent)] text-[var(--accent)] text-xs font-mono font-semibold tracking-wider">
+          B2B BAYİ PORTALI · ERP ENTEGRASYONU · ÖZEL WEB YAZILIMI
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] text-sm text-[var(--ink-2)] leading-relaxed">
+              Hazır Şablonsuz %100 Özel Mimari: İş modelinizi kalıplara sıkıştırmak yerine tam olarak operasyonunuzun kurallarına göre kodlanan yazılım.
+            </div>
+          
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] text-sm text-[var(--ink-2)] leading-relaxed">
+              Canlı ERP, Stok &amp; Cari Entegrasyonu: Logo, Mikro, Netsis, SAP veya özel muhasebe yazılımlarıyla çift yönlü stok, fiyat ve cari bakiye aktarımı.
+            </div>
+          
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] text-sm text-[var(--ink-2)] leading-relaxed">
+              Yüksek Hızlı Next.js / React &amp; PostgreSQL Altyapısı: Binlerce SKU ve yüzlerce eşzamanlı bayide milisaniyelik arama, filtreleme ve sepet deneyimi.
+            </div>
+          
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] text-sm text-[var(--ink-2)] leading-relaxed">
+              Tek Seferlik Yatırım, Sıfır Kiralama Kilidi: Yıllık lisans zorunluluğu olmadan tüm kaynak kod ve veritabanı mülkiyeti şirketinizde kalır.
+            </div>
+          
+        </div>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="https://wa.me/905343713573?text=Merhaba%20Mehmet%20Bey%2C%20B2B%20Bayi%20Portal%C4%B1%20ve%20%C3%96zel%20Kurumsal%20Web%20Yaz%C4%B1l%C4%B1m%C4%B1%20sayfas%C4%B1ndan%20ula%C5%9F%C4%B1yorum.%20%C3%9Ccretsiz%20ilk%20teknik%20te%C5%9Fhis%20i%C3%A7in%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn-primary">
+            WhatsApp ile Doğrudan Mimara Yazın →
+          </a>
+          <a href="tel:+905343713573" class="btn-secondary">
+            +90 534 371 35 73
+          </a>
+          <a href="/nda/" class="btn-secondary">
+            Çift Taraflı NDA İncele
+          </a>
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">B2B Şirketlerin Hazır Paketlerden Özel Koda Geçme Nedenleri</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">01 · KARMAŞIK FİYATLANDIRMA</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Bayiye Özel İskonto, Vade, Döviz ve Risk Limiti Kuralları</h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">Standart e-ticaret paketleri yalnızca tek fiyat listesi sunar. Biz her bayi grubuna özel kademeli iskonto, döviz kuru kuralı, açık hesap risk limiti ve onay akışını doğrudan çekirdeğe kodluyoruz.</p>
+            </article>
+          
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">02 · ERP &amp; STOK KOPMASI</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Excel ile Sipariş Toplama ve Çift Stok Satışı Sorunu</h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">WhatsApp ve Excel’den toplanan siparişler hata ve zaman kaybı üretir. ERP ile idempotent API köprüsü kurarak stok, sipariş, sevk ve e-Fatura/e-Arşiv süreçlerini otomatikleştiriyoruz.</p>
+            </article>
+          
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">03 · KURUMSAL HIZ &amp; SEO</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Yavaş WordPress Temaları Organik B2B Tekliflerini Öldürüyor</h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">Eklenti yüklü şablon siteler mobilde 5+ saniyede açılır ve Google’da geriler. Statik ön-render (SSG/SSR), temiz JSON-LD yapısal veri ve 95+ Core Web Vitals standardıyla teklif toplayan kurumsal web sistemleri kuruyoruz.</p>
+            </article>
+          
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">04 · ÖLÇEKLENEBİLİR MODÜLERLİK</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Şirket Büyüdükçe Yazılımın Tıkanmaması</h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">Rol bazlı yetkilendirme (bölge müdürü, plasiyer, bayi muhasebe, depo), kriptografik işlem kayıtları (audit log) ve çoklu şube/dil desteğiyle 5 yıl sonra da geliştirilebilir temiz mimari teslim ediyoruz.</p>
+            </article>
+          
+        </div>
+      </section>
+
+      
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">4 Aşamalı B2B Yazılım ve Portal Geliştirme Süreci</h2>
+        <div class="space-y-3">
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] flex items-start gap-4">
+              <span class="font-mono font-bold text-sm text-[var(--accent)]">01</span>
+              <div class="space-y-1">
+                <h3 class="text-base font-serif font-semibold text-[var(--ink)]">İş Akışı &amp; ERP Veri Haritalama</h3>
+                <p class="text-sm text-[var(--ink-2)] leading-relaxed">Bayi hiyerarşisi, fiyat/vade kuralları, ERP API uçları ve ödeme/tahsilat (sanal POS, havale/EFT) süreçleri mimari dokümana dönüştürülür.</p>
+              </div>
+            </article>
+          
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] flex items-start gap-4">
+              <span class="font-mono font-bold text-sm text-[var(--accent)]">02</span>
+              <div class="space-y-1">
+                <h3 class="text-base font-serif font-semibold text-[var(--ink)]">Özel UI/UX Tasarım &amp; Etkileşimli Prototip</h3>
+                <p class="text-sm text-[var(--ink-2)] leading-relaxed">Satın alma sorumlularının ve bayilerin 30 saniyede toplu sipariş geçebileceği sade, hızlı ve mobil uyumlu ekranlar tasarlanır.</p>
+              </div>
+            </article>
+          
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] flex items-start gap-4">
+              <span class="font-mono font-bold text-sm text-[var(--accent)]">03</span>
+              <div class="space-y-1">
+                <h3 class="text-base font-serif font-semibold text-[var(--ink)]">Full-Stack Geliştirme &amp; Güvenlik Sıkılaştırma</h3>
+                <p class="text-sm text-[var(--ink-2)] leading-relaxed">Next.js / React, Node.js / Python FastAPI ve PostgreSQL üzerinde ACID işlemli sipariş, cari ve entegrasyon motoru kodlanır.</p>
+              </div>
+            </article>
+          
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] flex items-start gap-4">
+              <span class="font-mono font-bold text-sm text-[var(--accent)]">04</span>
+              <div class="space-y-1">
+                <h3 class="text-base font-serif font-semibold text-[var(--ink)]">Yük Testi, Eğitim &amp; %100 Kaynak Kod Devri</h3>
+                <p class="text-sm text-[var(--ink-2)] leading-relaxed">Staging doğrulaması sonrası canlı geçiş yapılır; tüm kaynak kodlar, Docker/CI-CD betikleri ve teknik dokümantasyon şirketinize devredilir.</p>
+              </div>
+            </article>
+          
+        </div>
+      </section>
+
+      <section class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-3">
+        <h2 class="text-xl font-semibold font-serif text-[var(--ink)]">B2B Portal &amp; Özel Web Projesinde Neler Teslim Ediyoruz?</h2>
+        <ul class="space-y-2 text-sm text-[var(--ink-2)]">
+          <li>• Bayi ve plasiyer sipariş ekranları, hızlı SKU/barkod toplu sepet ve teklif PDF üretimi</li>
+          <li>• ERP (Logo, Mikro, Netsis, SAP vb.) çift yönlü stok, cari ekstre ve sipariş senkronizasyonu</li>
+          <li>• Sanal POS (PayTR, iyzico, banka POS) tahsilat ve çift çekim korumalı (idempotent) ödeme katmanı</li>
+          <li>• Yönetici onay paneli, rol bazlı erişim kontrolü (RBAC) ve işlem denetim kayıtları</li>
+          <li>• %100 açık kaynak kod, çift taraflı NDA ve şirket içi sunucu/bulut kurulumu</li>
+        </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">
+          Sıkça Sorulan Sorular
+        </h2>
+        <div class="space-y-3">
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <h3 class="text-base font-serif font-semibold text-[var(--ink)]">Mevcut ERP yazılımımızla (Logo, Mikro, Netsis, SAP) entegre çalışabilir mi?</h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">Evet. ERP sisteminizin REST/SOAP API’si, veritabanı görünümü veya ara katman servisi üzerinden çift yönlü stok, fiyat listesi, cari bakiye ve sipariş senkronizasyonu kuruyoruz.</p>
+            </article>
+          
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <h3 class="text-base font-serif font-semibold text-[var(--ink)]">Hazır B2B e-ticaret paketleri yerine neden özel kodlu bayi portalı tercih etmeliyiz?</h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">Hazır paketlerde bayiye özel karmaşık iskonto, risk limiti, plasiyer primi veya üretim/termin takibi gibi kurallar ya hiç yapılamaz ya da yüksek yıllık lisans maliyetleriyle kısıtlı kalır. Özel kodlu sistem tamamen sizin iş kurallarınıza göre çalışır ve mülkiyeti sizde kalır.</p>
+            </article>
+          
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <h3 class="text-base font-serif font-semibold text-[var(--ink)]">Bayilerimiz kredi kartı veya sanal POS ile cari ödeme yapabilecek mi?</h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">Evet. PayTR, iyzico veya doğrudan banka sanal POS entegrasyonlarıyla, çift çekim korumalı (idempotent) online tahsilat ve cari hesaba otomatik işleme katmanı kuruyoruz.</p>
+            </article>
+          
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <h3 class="text-base font-serif font-semibold text-[var(--ink)]">Proje bittiğinde size bağımlı kalır mıyız?</h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">Hayır. Tüm kaynak kod, veritabanı şeması ve kurulum dokümantasyonu şirketinizin kendi Git reposuna teslim edilir; dilerseniz kendi iç ekibinizle de geliştirmeye devam edebilirsiniz.</p>
+            </article>
+          
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <h3 class="text-base font-serif font-semibold text-[var(--ink)]">Özel kurumsal web sitesi ve B2B portalı aynı altyapıda birleştirilebilir mi?</h3>
+              <p class="text-sm text-[var(--ink-2)] leading-relaxed">Evet. Dış dünyaya açık SEO-uyumlu kurumsal vitrin ve giriş yapmış bayilere özel B2B sipariş portalı tek bir temiz Next.js / API mimarisi üzerinde güvenli biçimde çalışabilir.</p>
+            </article>
+          
+        </div>
+      </section>
+
+      
+      <section class="space-y-3 pt-2 border-t border-[var(--rule)]">
+        <h2 class="text-lg font-semibold font-serif text-[var(--ink)]">
+          İlgili Mühendislik Masaları ve Teşhis Araçları
+        </h2>
+        <ul class="flex flex-wrap gap-4 font-mono text-sm text-[var(--accent)]">
+          <li><a href="/web-master/" class="hover:underline">→ Web Master — Özel Kodlu Modern Web Stüdyosu</a></li>
+          <li><a href="/izmir-ozel-yazilim-ve-mobil-uygulama/" class="hover:underline">→ İzmir Özel Yazılım &amp; Mobil Uygulama</a></li>
+          <li><a href="/teknoloji-uyumluluk/" class="hover:underline">→ Teknoloji Uyumluluk Matrisi</a></li>
+          <li><a href="/yarim-kalan-yazilim-kurtarma/" class="hover:underline">→ Yarım Kalan Yazılım Kurtarma</a></li>
+        </ul>
+      </section>
+      
+    </div>
+  
+        <section data-noindex="" class="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] space-y-2 mt-6">
+          <h3 class="text-base font-bold text-[var(--accent)]">Trend Master Akademi Studio &amp; Labs</h3>
+          <p class="text-sm text-[var(--ink-3)]">Kıdemli Yazılım Mühendisliği & Kod Kurtarma Stüdyosu | Tel: <a href="tel:+905343713573" class="text-[var(--ink)]">+90 534 371 35 73</a> | E-posta: <a href="mailto:info@trendmasterakademi.com" class="text-[var(--ink)]">info@trendmasterakademi.com</a></p>
+          <p class="text-xs text-[var(--ink-3)]">Akdeniz Mah. Şehit Fethibey Cad. Heris Tower No: 55 İç Kapı No: 091 Konak / İzmir</p>
+        </section>
+      </main>
+    </div>
+  </div>
+  </body>
+</html>

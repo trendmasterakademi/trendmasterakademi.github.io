@@ -19,4 +19,6 @@ Allow: /
 
 # Sitemaps
 Sitemap: https://trendmasterakademi.com/sitemap.xml
+Sitemap: https://trendmasterakademi.com/sitemap-tr.xml
+Sitemap: https://trendmasterakademi.com/sitemap-en.xml
 Sitemap: https://trendmasterakademi.com/sitemap-images.xml

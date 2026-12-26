@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com https://static.cloudflareinsights.com 'sha256-UFzTLJuDNG60Wh5g+vIEQiRyniQ7UkUVdlooHLAJ4/g=' 'sha256-5Oi72KUZ3LaSR2N9JWbDZVUqXP38QIpVD1g9wfJx/HA=' 'sha256-tX5hPSqAErTkjNHUtDCHI/qBVEbmghMihhwQsp3GpEg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.com.tr https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.com.tr https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; manifest-src 'self'; worker-src 'self' blob:">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#E9EBEE" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Pre-render Design Tokens -->
+    <style id="pre-render-tokens">
+      :root {
+        color-scheme: light;
+        --paper:        #E9EBEE;
+        --surface:      #F6F7F9;
+        --rule:         #CFD5DC;
+        --rule-strong:  #A9B2BD;
+        --rule-input:   #6E7784;
+
+        --ink:          #14181F;
+        --ink-2:        #49535F;
+        --ink-3:        #626B77;
+
+        --accent:       #B21F2B;
+        --accent-ink:   #8E1A23;
+        --accent-wash:  #F6E7E8;
+        --on-accent:    #FFFFFF;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #1D764B;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --paper:        #15181E;
+          --surface:      #1C2027;
+          --rule:         #2B313A;
+          --rule-strong:  #3D444F;
+          --rule-input:   #616B77;
+
+          --ink:          #E7EAEF;
+          --ink-2:        #AEB6C2;
+          --ink-3:        #8A93A1;
+
+          --accent:       #E4636C;
+          --accent-ink:   #F08D94;
+          --accent-wash:  #2A1619;
+          --on-accent:    #15181E;
+
+          --term-bg:      #0E1116;
+          --term-ink:     #C7CEDA;
+          --term-dim:     #6F7B8C;
+          --term-accent:  #E4636C;
+          --term-diff-add:#338E61;
+          --sev-ok:       #2E9E66;
+        }
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --paper:        #15181E;
+        --surface:      #1C2027;
+        --rule:         #2B313A;
+        --rule-strong:  #3D444F;
+        --rule-input:   #616B77;
+
+        --ink:          #E7EAEF;
+        --ink-2:        #AEB6C2;
+        --ink-3:        #8A93A1;
+
+        --accent:       #E4636C;
+        --accent-ink:   #F08D94;
+        --accent-wash:  #2A1619;
+        --on-accent:    #15181E;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #2E9E66;
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --paper:        #E9EBEE;
+        --surface:      #F6F7F9;
+        --rule:         #CFD5DC;
+        --rule-strong:  #A9B2BD;
+        --rule-input:   #6E7784;
+
+        --ink:          #14181F;
+        --ink-2:        #49535F;
+        --ink-3:        #626B77;
+
+        --accent:       #B21F2B;
+        --accent-ink:   #8E1A23;
+        --accent-wash:  #F6E7E8;
+        --on-accent:    #FFFFFF;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #1D764B;
+      }
+
+      .logo-light { display: block; }
+      .logo-dark { display: none; }
+      :root[data-theme="dark"] .logo-light { display: none; }
+      :root[data-theme="dark"] .logo-dark { display: block; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .logo-light { display: none; }
+        :root:not([data-theme="light"]) .logo-dark { display: block; }
+      }
+    </style>
+    
+    <!-- Google Consent Mode v2 & Google Ads / GA4 Initialization -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      // Strict Consent Mode v2 default denied globally (TR, EEA/UK/CH & RoW — KVKK/GDPR uyumlu)
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'url_passthrough': true
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-98446GTE0E', { send_page_view: true });
+      gtag('config', 'AW-18563572378');
+
+      // Custom Event Dispatcher & Google Ads "Kişi" Conversion Snippet (AW-18563572378/KZdACJ3MubQdEJrF5pNF)
+      window.__lastWaClickTs = 0;
+      window.trackEvent = function(name, params) {
+        if (typeof gtag === 'function') {
+          if (name === 'whatsapp_clicked') {
+            var now = Date.now();
+            if (now - window.__lastWaClickTs < 400) return;
+            window.__lastWaClickTs = now;
+          }
+          gtag('event', name, params || {});
+          if (name === 'generate_lead' || name === 'form_submit_success') {
+            gtag('event', 'conversion', {
+              'send_to': 'AW-18563572378/KZdACJ3MubQdEJrF5pNF',
+              'value': 1.0,
+              'currency': 'TRY'
+            });
+          }
+        }
+      };
+
+      // Helper to fire Lead + Contact conversion events
+      window.__fireLeadConversion = function(method) {
+        var payload = { method: method, page_path: location.pathname };
+        window.trackEvent('generate_lead', payload);
+        window.trackEvent('contact', payload);
+        if (method === 'whatsapp') {
+          window.trackEvent('whatsapp_clicked', { page_path: location.pathname });
+        } else if (method === 'phone') {
+          window.trackEvent('phone_clicked', { page_path: location.pathname });
+        }
+      };
+
+      // Global Lead Conversion Listener (<a> links: WhatsApp / Phone / Mailto)
+      document.addEventListener('click', function(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('wa.me/') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+          window.__fireLeadConversion('whatsapp');
+        } else if (href.indexOf('tel:') === 0) {
+          window.__fireLeadConversion('phone');
+        } else if (href.indexOf('mailto:') === 0) {
+          window.__fireLeadConversion('email');
+        }
+      }, { passive: true });
+
+      // Intercept window.open for <button> WhatsApp CTAs (AppMaster Simulator & Scope Builder)
+      (function() {
+        var origOpen = window.open;
+        if (typeof origOpen === 'function') {
+          window.open = function(url) {
+            try {
+              var u = String(url || '');
+              if (u.indexOf('wa.me/') !== -1 || u.indexOf('api.whatsapp.com') !== -1) {
+                window.__fireLeadConversion('whatsapp');
+              } else if (u.indexOf('tel:') === 0) {
+                window.__fireLeadConversion('phone');
+              }
+            } catch(err) {}
+            return origOpen.apply(this, arguments);
+          };
+        }
+      })();
+
+      // Consent Activation & Clarity Delayed Bootstrap
+      window.enableAnalyticsConsent = function() {
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            'analytics_storage': 'granted',
+            'ad_storage': 'granted',
+            'ad_user_data': 'granted',
+            'ad_personalization': 'granted'
+          });
+        }
+        if (!window.__clarity_initialized) {
+          window.__clarity_initialized = true;
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "qm7350711g");
+        }
+      };
+
+      // Consent Revocation (KVKK / GDPR Explicit Rejection)
+      window.revokeAnalyticsConsent = function() {
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            'analytics_storage': 'denied',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+          });
+        }
+      };
+
+      // Check existing consent on load
+      try {
+        var existingConsent = localStorage.getItem('tma_cookie_consent');
+        if (existingConsent === 'accepted') {
+          window.enableAnalyticsConsent();
+        } else if (existingConsent === 'rejected') {
+          window.revokeAnalyticsConsent();
+        }
+      } catch(e) {}
+
+      try {
+        if (!localStorage.getItem('tma_cookie_consent')) document.documentElement.setAttribute('data-cerez-bandi', 'acik');
+      } catch(e) {}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-98446GTE0E"></script>
+
+    <!-- Fonts: self-hosted WOFF2 bundled via @fontsource (zero 3rd-party font leak, zero CSP unsafe-hashes) -->
+    
+    <!-- GitHub Pages SPA Redirect Handling -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) { 
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    
+    <title>Ajanslar İçin White-Label Yazılım Partneri | Trend Master Akademi</title>
+    <meta name="description" content="Dijital ajanslar için gizlilik sözleşmeli (NDA) dış kaynak ve fason yazılım geliştirme masası: %100 white-label teslim, proje devralma, canlı hotfix ve kıdemli teknik kapasite." />
+    <meta name="author" content="Trend Master Akademi" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://trendmasterakademi.com/ajanslar-icin-white-label-yazilim/" />
+
+    <!-- Multilingual Hreflang Tags -->
+    <link rel="alternate" hreflang="tr" href="https://trendmasterakademi.com/ajanslar-icin-white-label-yazilim/" />
+    <link rel="alternate" hreflang="x-default" href="https://trendmasterakademi.com/ajanslar-icin-white-label-yazilim/" />
+    <link rel="alternate" hreflang="en" href="https://trendmasterakademi.com/en/agency-white-label/" />
+
+    <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://trendmasterakademi.com/ajanslar-icin-white-label-yazilim/" />
+    <meta property="og:title" content="Ajanslar İçin White-Label Yazılım Partneri | Trend Master Akademi" />
+    <meta property="og:description" content="Dijital ajanslar için gizlilik sözleşmeli (NDA) dış kaynak ve fason yazılım geliştirme masası: %100 white-label teslim, proje devralma, canlı hotfix ve kıdemli teknik kapasite." />
+    <meta property="og:image" content="https://trendmasterakademi.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Trend Master Akademi — Özel Yazılım Geliştirme, Kod Kurtarma, B2B Web, Mobil Uygulama ve MQL5/FinTech Mühendislik Stüdyosu (İzmir)" />
+    <meta property="og:site_name" content="Trend Master Akademi" />
+    <meta property="og:locale" content="tr_TR" />
+
+    <meta name="keywords" content="Ajanslara Yazılım Desteği, White Label Yazılım, Yazılım Çözüm Ortağı, Ajans Yazılım İş Ortaklığı, Dış Kaynak Yazılım Geliştirme, White Label Web Geliştirme, Ajanslara Teknik Destek, Ajanslara Özel Yazılım Hizmeti, Dış Kaynak Yazılım Ekibi, White Label Yazılım Ajansı, Ajanslara Web Yazılım Desteği, Yazılım Proje Devralma, B2B Yazılım SWAT, Acil Kod Kurtarma, Yarım Kalan Proje Devralma, SaaS Mimarisi, Next.js React Geliştirici, FastAPI Backend, Stripe Webhook Entegrasyonu, Ajans Teknik Çözüm Ortağı, Trend Master Akademi" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://trendmasterakademi.com/ajanslar-icin-white-label-yazilim/" />
+    <meta name="twitter:title" content="Ajanslar İçin White-Label Yazılım Partneri | Trend Master Akademi" />
+    <meta name="twitter:description" content="Dijital ajanslar için gizlilik sözleşmeli (NDA) dış kaynak ve fason yazılım geliştirme masası: %100 white-label teslim, proje devralma, canlı hotfix ve kıdemli teknik kapasite." />
+    <meta name="twitter:image" content="https://trendmasterakademi.com/og-image.jpg" />
+
+    <!-- Schema.org JSON-LD Structured Data (Per-page generated) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "ProfessionalService",
+        "Organization"
+      ],
+      "@id": "https://trendmasterakademi.com/#organization",
+      "name": "Trend Master Akademi Studio & Labs",
+      "alternateName": [
+        "Trend Master Akademi",
+        "TMA Studio & Labs"
+      ],
+      "legalName": "Mehmet Şahin — Trend Master Akademi",
+      "taxID": "7930336132",
+      "isicV4": "6201",
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "NACE",
+        "value": "621000"
+      },
+      "url": "https://trendmasterakademi.com",
+      "logo": "https://trendmasterakademi.com/logo-dark.png",
+      "description": "Eğitim kurumu değil; yarım kalan yazılım projelerini devralan, sıfırdan özel kodlu web, B2B bayi portalı, mobil uygulama (iOS/Android) ve MQL5/FinTech sistemleri inşa eden kıdemli yazılım mühendisliği stüdyosu.",
+      "founder": {
+        "@type": "Person",
+        "@id": "https://trendmasterakademi.com/#founder",
+        "name": "Mehmet Şahin",
+        "jobTitle": "Kurucu & Baş Yazılım Mimarı (Lead Systems Architect)",
+        "image": "https://trendmasterakademi.com/images/mehmet-sahin-480.jpg",
+        "url": "https://trendmasterakademi.com/hikayemiz/"
+      },
+      "telephone": "+905343713573",
+      "email": "info@trendmasterakademi.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Akdeniz Mah. Şehit Fethibey Cad. Heris Tower No: 55 İç Kapı No: 091",
+        "addressLocality": "Konak",
+        "addressRegion": "İzmir",
+        "postalCode": "35210",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.4237,
+        "longitude": 27.1428
+      },
+      "priceRange": "$$",
+      "openingHours": "Mo-Su 09:00-24:00",
+      "sameAs": [
+        "https://www.linkedin.com/in/trendmasterakademi/",
+        "https://github.com/trendmasterakademi"
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "İzmir"
+        },
+        {
+          "@type": "Country",
+          "name": "Türkiye"
+        },
+        {
+          "@type": "Place",
+          "name": "Europe & Global Remote"
+        }
+      ],
+      "knowsAbout": [
+        "Ajanslara Yazılım Desteği",
+        "White Label Yazılım",
+        "Yazılım Çözüm Ortağı",
+        "Ajans Yazılım İş Ortaklığı",
+        "Dış Kaynak Yazılım Geliştirme",
+        "White Label Web Geliştirme",
+        "Ajanslara Teknik Destek",
+        "Ajanslara Özel Yazılım Hizmeti",
+        "Dış Kaynak Yazılım Ekibi",
+        "White Label Yazılım Ajansı",
+        "Ajanslara Web Yazılım Desteği",
+        "Yazılım Proje Devralma"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "B2B SWAT & Mühendislik Hizmetleri",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Acil Kod Kurtarma & Canlı Sistem Hotfix (Incident SWAT)",
+              "description": "HTTP 500 hataları, veritabanı kilitlenmeleri ve ödeme API kopmalarında acil müdahale."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Yarım Kalan Proje Devralma (Abandoned Codebase Takeover)",
+              "description": "Önceki geliştiriciden kalan dokümantasyonsuz ve spagetti kod tabanlarının onarılması ve yayına alınması."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "B2B %100 White-Label Mühendislik & Kapasite Takviyesi",
+              "description": "Ajansların arka planında görünmez teknik ekip olarak resmi NDA altında proje teslimi."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "SaaS & Özel Web Uygulaması Mimarisi",
+              "description": "React, Next.js, Python/FastAPI ve Node.js ile sıfırdan ölçeklenebilir web ve bulut sistemleri."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Yapay Zeka, LLM & Akıllı Otomasyon Entegrasyonları",
+              "description": "OpenAI, LLM, RAG ve akıllı agent iş akışlarının şirket içi süreçlere entegrasyonu."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Blockchain Araştırma — Web3 Adli Analiz & Akıllı Kontrat Denetimi",
+              "description": "On-chain fon takibi, cüzdan kümeleme, borsa dondurma dosyası ve Solidity/Rust akıllı kontrat güvenlik denetimi."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "FinTech Algoritmik Sistemler, Borsa API & Ödeme Mimarisi",
+              "description": "MQL5/Python algoritmik işlem motorları, borsa WebSocket/FIX köprüleri, çift kayıtlı cüzdan (Double-Entry Ledger) ve ödeme orkestrasyonu."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "App Master — Mobil, AI-Native & Super-App Mühendislik Stüdyosu",
+              "description": "iOS (Swift), Android (Kotlin) ve Flutter ile 60 FPS mobil uygulamalar, AI ajanları, RevenueCat abonelik hunisi ve App Store red kurtarma masası."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ajanslara Yazılım Desteği & Dış Kaynak Teknik İş Ortaklığı",
+              "description": "Dijital ajanslara özel white-label web geliştirme, dış kaynak yazılım ekibi ve proje devralma desteği."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://trendmasterakademi.com/#website",
+      "url": "https://trendmasterakademi.com",
+      "name": "Trend Master Akademi",
+      "publisher": {
+        "@id": "https://trendmasterakademi.com/#organization"
+      },
+      "inLanguage": [
+        "tr-TR",
+        "en-US"
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Ajanslar İçin White-Label Yazılım Desteği ve Kod Kurtarma",
+      "serviceType": "White-Label Software Engineering & Agency Delivery Partner",
+      "description": "Dijital ajanslar için gizlilik sözleşmeli (NDA) dış kaynak ve fason yazılım geliştirme masası: %100 white-label teslim, proje devralma, canlı hotfix ve kıdemli teknik kapasite.",
+      "provider": {
+        "@id": "https://trendmasterakademi.com/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Trend Master Akademi'nin White-Label çalışma modeli nasıl işler?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ajansınızla resmi Gizlilik Sözleşmesi (NDA) imzalayarak çalışıyoruz. Müşterileriniz ile asla doğrudan temas kurmuyoruz; dilerseniz ajansınızın kurumsal e-posta adresiyle veya tamamen görünmez bir arka plan mühendislik masası olarak projelerinizi teslim ediyoruz. Tüm kaynak kodlar ve fikri mülkiyet hakları %100 ajansınıza aittir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Projeyi yürüten kişi ulaşılamaz olursa ne oluyor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TMA bir şahıs işletmesidir, ancak kriz masası tek kişilik değildir: masada ikinci bir kıdemli mühendis bulunur ve başlayan bir işi o devralır. Kod hiçbir aşamada bizde tutulmaz — repo sizin kontrolünüzdedir, dokümantasyon iş ilerledikçe teslim edilir. Çalışma yarıda kesilse bile ajansınızın elinde çalışan sistem ve eksiksiz kaynak kod kalır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Acil kod kurtarmada süreç nasıl işliyor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Canlı sistem kesintilerinde (HTTP 500, veritabanı kilitlenmesi, ödeme API kopması) önce repoyu izole bir sandbox ortamına alır, teşhisi orada yaparız. Teşhis ve sabit bedel birlikte iletilir. Süre taahhüdü vermiyoruz — her arızanın kapsamı farklıdır ve tutulamayacak bir söz vermek işe yaramaz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Acil bir durumda ne kadar sürede dönüş alırım?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kriz hattı her gün 09:00 – 24:00 arasında açıktır. Canlı kesinti (SEV-0) bildirimlerinde ilk yanıt taahhüdümüz 15 dakikadır; diğer seviyelerin süreleri SLA sayfasında yazılıdır. Bu saatler dışında ulaşan bildirimler ertesi sabah 09:00'da ele alınır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Yarım kalan veya dokümantasyonsuz spagetti projeleri nasıl devralıyorsunuz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Önceki geliştiricinin devretmeden ayrıldığı projelerde; repoyu klonlayarak mimariyi, veri modellerini ve kilitlenen noktaları haritalandırıyoruz. Eksik kalan backend uçlarını tamamlayıp, spagetti kodu modern standartlara refactor ederek dokümante edilmiş şekilde teslim ediyoruz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Geliştirilen kodların ve sistemin fikri mülkiyeti (IP) kime ait olur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Geliştirilen tüm kaynak kodlar, veritabanı şemaları, API konfigürasyonları ve dokümantasyon %100 sizin ajansınıza ve müşterinize aittir. Herhangi bir telif, lisans veya bağımlılık hakkı talep edilmez."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hangi teknoloji yığınlarında (Tech Stack) uzman desteği veriyorsunuz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Modern web ve backend dünyasının lider teknolojileri: React, Next.js, Node.js, Python / FastAPI, PostgreSQL, Redis, Docker, Flutter, Stripe / iyzico ödeme webhookları ve OpenAI / LLM yapay zeka agent entegrasyonlarında kıdemli mühendislik desteği sağlıyoruz."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana Sayfa",
+          "item": "https://trendmasterakademi.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ajanslar İçin White-Label Yazılım Desteği",
+          "item": "https://trendmasterakademi.com/ajanslar-icin-white-label-yazilim/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <!-- Theme Stamp: Prevent FOUC -->
+    <script>
+    (function() { try {
+      var t=localStorage.getItem('tma_theme');
+      if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
+    } catch(e) {} })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BnW8XjTk.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-CoN0oTOz.js">
+    <link rel="modulepreload" crossorigin href="/assets/count-Dn2pEimD.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-azCru3dY.css">
+    <link rel="modulepreload" crossorigin href="/assets/Agency-0T78lvav.js">
+  <link rel="modulepreload" crossorigin href="/assets/arrow-right-WGwCG7D-.js">
+  <link rel="modulepreload" crossorigin href="/assets/calendar-CSOTOIJ9.js">
+  <link rel="modulepreload" crossorigin href="/assets/clock-Qiqup373.js">
+  <link rel="modulepreload" crossorigin href="/assets/copy-B5pV0E4h.js">
+  <link rel="modulepreload" crossorigin href="/assets/file-code-DrqppKjk.js">
+  <link rel="modulepreload" crossorigin href="/assets/link-2-Cl3-xFir.js">
+  <link rel="modulepreload" crossorigin href="/assets/calendly-CoWuI7rt.js">
+  <link rel="modulepreload" crossorigin href="/assets/pageTitle-D8o4149J.js">
+  <link rel="modulepreload" crossorigin href="/assets/pageH1Data-DqLmbw0v.js">
+  <link rel="modulepreload" crossorigin href="/assets/employerMoneyPagesData-BRADmeGF.js">
+  <link rel="modulepreload" crossorigin href="/assets/FAQ-BTkk_ySI.js">
+  <link rel="modulepreload" crossorigin href="/assets/chevron-down-CqZf2oQ-.js">
+  <link rel="modulepreload" crossorigin href="/assets/database-86PoQhab.js">
+  <link rel="modulepreload" crossorigin href="/assets/CategorySosBanner-CnEDusGP.js">
+  <link rel="modulepreload" crossorigin href="/assets/sosCategoryData-B4Fhsc57.js">
+  </head>
+  <body class="bg-[var(--paper)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
+    <div id="root">
+    <div class="ssr-pre-render p-6 sm:p-12 max-w-5xl mx-auto text-[var(--ink)] font-sans">
+      <header class="mb-8 border-b border-[var(--rule)] pb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-mono">
+          <span class="text-[var(--accent)] font-semibold">TREND MASTER AKADEMİ · KIDEMLİ YAZILIM MÜHENDİSLİĞİ STÜDYOSU</span>
+          <a href="/en/agency-white-label/" hreflang="en" class="text-[var(--accent)] hover:underline">English Version →</a>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-semibold text-[var(--ink)] mb-3 tracking-tight">Ajanslar İçin White-Label Yazılım Partneri: Ajansınızın yerine değil, yanında.</h1>
+        <nav class="flex flex-wrap gap-3 text-xs sm:text-sm font-mono text-[var(--accent)]">
+          <a href="/" class="hover:underline">Ana Sayfa</a>
+          <a href="/yarim-kalan-yazilim-kurtarma/" class="hover:underline">Yarım Kalan Yazılım Kurtarma</a>
+          <a href="/yapay-zeka-kod-kurtarma/" class="hover:underline">Yapay Zekâ Kod Kurtarma</a>
+          <a href="/ajanslar-icin-white-label-yazilim/" class="hover:underline">Ajans White-Label</a>
+          <a href="/web-master/" class="hover:underline">Web Master</a>
+          <a href="/b2b-bayi-portali-ve-ozel-web-yazilim/" class="hover:underline">B2B Bayi Portalı</a>
+          <a href="/fintech/" class="hover:underline">FinTech</a>
+          <a href="/mql5-algoritmik-bot-gelistirme/" class="hover:underline">MQL5 Bot Geliştirme</a>
+          <a href="/app-master/" class="hover:underline">App Master</a>
+          <a href="/app-store-google-play-red-cozumu/" class="hover:underline">Mağaza Red Çözümü</a>
+          <a href="/izmir-ozel-yazilim-ve-mobil-uygulama/" class="hover:underline">İzmir Yazılım Stüdyosu</a>
+          <a href="/tanitim/" class="hover:underline">Hizmetler ve Model</a>
+          <a href="/teshis/" class="hover:underline">Teşhis Kataloğu</a>
+          <a href="/post-mortem/" class="hover:underline">Post-Mortem Arşivi</a>
+          <a href="/kit/" class="hover:underline">Ajans Kiti</a>
+          <a href="/crash-test/" class="hover:underline">Crash Test (60sn)</a>
+          <a href="/devir-kontrolu/" class="hover:underline">Devir Kontrolü</a>
+          <a href="/kurtarilabilirlik/" class="hover:underline">Kurtarılabilirlik</a>
+          <a href="/kod-sagligi/" class="hover:underline">Kod Sağlığı</a>
+          <a href="/kurtarma-maliyeti/" class="hover:underline">Kurtarma Maliyeti</a>
+          <a href="/kesinti-maliyeti/" class="hover:underline">Kesinti Maliyeti</a>
+          <a href="/hasar-tespiti/" class="hover:underline">Hasar Simülatörü</a>
+          <a href="/triyaj/" class="hover:underline">Triyaj Simülatörü</a>
+          <a href="/teknoloji-uyumluluk/" class="hover:underline">Teknoloji Matrisi</a>
+          <a href="/sla/" class="hover:underline">SLA</a>
+          <a href="/radar/" class="hover:underline">SWAT Radarı</a>
+          <a href="/sozluk/" class="hover:underline">Teknik Sözlük</a>
+          <a href="/hakkimizda/" class="hover:underline">Hakkımızda</a>
+          <a href="/hikayemiz/" class="hover:underline">Hikâyemiz</a>
+          <a href="/nda/" class="hover:underline">NDA Sözleşmesi</a>
+          <a href="/gizlilik-sozlesmesi/" class="hover:underline">Karşılıklı NDA</a>
+          <a href="/gizlilik/" class="hover:underline">KVKK &amp; Gizlilik</a>
+          <a href="/sos/" class="hover:underline">Acil Teknik Destek</a>
+          <a href="/blockchain-inceleme/" class="hover:underline">Web3 Laboratuvarı</a>
+        </nav>
+      </header>
+      <main class="space-y-6">
+        <h2 class="text-2xl font-bold text-[var(--ink)]">Ajansınızın Yerine Değil, Ajansınızın Yanında Kıdemli Mühendislik Masası.</h2>
+        <p class="text-[var(--ink-3)] text-lg leading-relaxed">Bir projede tıkandığınızda, ekibinizin kapasitesi dolduğunda ya da müşterinizin talebi uzmanlığınızın dışına çıktığında, müşterinizin görmediği kıdemli bir teknik masa devreye girer. Sizin markanızla çalışır, koda bakmadan önce gizlilik sözleşmesi imzalar ve yanıt sürelerini yazılı olarak taahhüt eder.</p>
+        
+  <section class="space-y-8 mt-8 border-t border-[var(--rule)] pt-6">
+    <div class="space-y-4">
+      <h2 class="text-xl font-bold text-[var(--ink)]">Ajansların bize geldiği altı durum</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <article class="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+          <h3 class="text-base font-bold text-[var(--accent)] font-mono">Kod Kurtarma &amp; Devralma</h3>
+          <p class="text-[var(--ink-3)] text-sm leading-relaxed">“Önceki geliştirici projeden beklenmedik şekilde çekildi ve dokümantasyon yok. Müşteri teslimat bekliyor, bu kod tabanını devralıp toparlayabilir misiniz?”</p>
+        </article>
+        
+        <article class="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+          <h3 class="text-base font-bold text-[var(--accent)] font-mono">T-48H Lansman Darboğazı</h3>
+          <p class="text-[var(--ink-3)] text-sm leading-relaxed">“Teslim tarihine 48 saat kaldı, kritik ödeme API entegrasyonu patladı. Ekibimizin kapasitesi doldu.”</p>
+        </article>
+        
+        <article class="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+          <h3 class="text-base font-bold text-[var(--accent)] font-mono">Özel Mimari &amp; AI</h3>
+          <p class="text-[var(--ink-3)] text-sm leading-relaxed">“Müşterimiz özel bir SaaS paneli ve yapay zeka entegrasyonu istiyor, standart WordPress ile yapamıyoruz.”</p>
+        </article>
+        
+        <article class="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+          <h3 class="text-base font-bold text-[var(--accent)] font-mono">Canlı Hotfix &amp; SWAT</h3>
+          <p class="text-[var(--ink-3)] text-sm leading-relaxed">“Müşteri sitesi canlıda kilitlendi, veritabanı çöktü. Acil müdahale edecek kıdemli birine ihtiyacımız var.”</p>
+        </article>
+        
+        <article class="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+          <h3 class="text-base font-bold text-[var(--accent)] font-mono">Mobil Uygulama Genişlemesi</h3>
+          <p class="text-[var(--ink-3)] text-sm leading-relaxed">“Mobil uygulamasını da istiyorlar, Flutter tarafında güvenebileceğimiz bir white-label ortak arıyoruz.”</p>
+        </article>
+        
+        <article class="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+          <h3 class="text-base font-bold text-[var(--accent)] font-mono">Sürekli White-Label Ortaklık</h3>
+          <p class="text-[var(--ink-3)] text-sm leading-relaxed">“Biz tasarımı ve müşteri ilişkisini yönetelim; siz arkada teknik mühendisliği kusursuz yürütün.”</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      <h2 class="text-xl font-bold text-[var(--ink)]">Teknik yetkinlikler</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">Modern Kurumsal Web &amp; Landing Page · Frontend</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Yüksek dönüşümlü, ultra hızlı, responsive ve SEO optimize modern web siteleri.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">React / Next.js Tabanlı Frontend · Frontend</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Modern bileşen mimarisi, SSR, ISR ve yüksek performanslı interaktif paneller.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">SaaS &amp; Özel Web Uygulamaları · SaaS</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Sıfırdan ölçeklenebilir SaaS platformları, multi-tenant yapılar ve müşteri portalları.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">Node.js, Python &amp; FastAPI Backend · Backend</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Yüksek eşzamanlı, asenkron, mikroservis ve REST/GraphQL backend mimarileri.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">PostgreSQL, Redis &amp; DB Mimarisi · Database</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Veritabanı tasarımı, indeksleme, kilitlenen sorgu optimizasyonu ve caching katmanları.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">Admin &amp; Müşteri Dashboard Panelleri · Panel</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Gelişmiş yetkilendirme, gerçek zamanlı veri görselleştirme ve rol bazlı erişim.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">Stripe, iyzico, PayTR Entegrasyonu · Payment</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Abonelik, tek çekim, pazar yeri ödemeleri ve güvenli webhook akışları.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">REST API &amp; GraphQL Geliştirme · API</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Dokümante edilmiş, güvenli, hızlı ve versiyonlanmış API servisleri.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">CRM, ERP &amp; 3. Parti Entegrasyonları · Integration</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Farklı yazılımlar arasında çift yönlü otomatik veri senkronizasyonu ve webhooklar.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">OpenAI, LLM &amp; Yapay Zeka Sistemleri · AI</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Özel şirket içi yapay zeka araçları, RAG mimarisi ve akıllı otomasyon akışları.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">AI Chatbot &amp; Akıllı Asistanlar · AI</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Müşteri hizmetleri ve dahili operasyonlar için zeki bot sistemleri.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">Flutter Tabanlı Mobil Uygulamalar · Mobile</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Tek kod tabanıyla hem iOS hem Android için native hızında şık mobil deneyimler.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">Docker, CI/CD &amp; Sunucu Dağıtımı · DevOps</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Otomatik test ve canlıya alma CI/CD pipeline'ları, Nginx &amp; Linux sunucu yapılandırması.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">Hız &amp; Performans Optimizasyonu · Optimization</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Core Web Vitals iyileştirmeleri, frontend &amp; backend darboğaz giderme.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">SQL &amp; DB Darboğazlarının Onarımı · Database</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Kilitlenen yavaş sorguların tespiti, deadlock onarımı ve performans refactorü.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">Yarım Kalan Projelerin Devralınması · Rescue</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Önceki geliştiriciden kalan kod tabanının incelenmesi, onarımı ve tamamlanması.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">Kritik Canlı Hata &amp; Hotfix Müdahalesi · Rescue</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Canlı kesintilerinde (HTTP 500, crash, data bozulması) hızlı SWAT onarımı.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">Güvenlik &amp; Kod Kalitesi İncelemesi · Security</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Güvenlik açığı tespiti, refactoring ve eski kodların modern standartlara taşınması.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">Teknik Mimari &amp; Teknoloji Danışmanlığı · Consulting</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Doğru teknoloji seçimi, fizibilite ve ajans içi teknik danışmanlık.</p>
+        </article>
+        
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-bold text-[var(--accent)] font-mono">FinTech &amp; Algoritmik Bot Sistemleri · FinTech</h3>
+          <p class="text-[var(--ink-3)] text-xs leading-relaxed">Pine Script, TradingView indikatörleri ve otomatik borsa işlem motorları.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="space-y-4 mt-8 border-t border-[var(--rule)] pt-6">
+    <h2 class="text-xl font-bold text-[var(--ink)]">Ajans White-Label Hakkında Sıkça Sorulan Sorular</h2>
+    <div class="space-y-3">
+      
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-semibold text-[var(--ink)]">Trend Master Akademi'nin White-Label çalışma modeli nasıl işler?</h3>
+          <p class="text-xs text-[var(--ink-2)]">Ajansınızla resmi Gizlilik Sözleşmesi (NDA) imzalayarak çalışıyoruz. Müşterileriniz ile asla doğrudan temas kurmuyoruz; dilerseniz ajansınızın kurumsal e-posta adresiyle veya tamamen görünmez bir arka plan mühendislik masası olarak projelerinizi teslim ediyoruz. Tüm kaynak kodlar ve fikri mülkiyet hakları %100 ajansınıza aittir.</p>
+        </article>
+      
+
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-semibold text-[var(--ink)]">Projeyi yürüten kişi ulaşılamaz olursa ne oluyor?</h3>
+          <p class="text-xs text-[var(--ink-2)]">TMA bir şahıs işletmesidir, ancak kriz masası tek kişilik değildir: masada ikinci bir kıdemli mühendis bulunur ve başlayan bir işi o devralır. Kod hiçbir aşamada bizde tutulmaz — repo sizin kontrolünüzdedir, dokümantasyon iş ilerledikçe teslim edilir. Çalışma yarıda kesilse bile ajansınızın elinde çalışan sistem ve eksiksiz kaynak kod kalır.</p>
+        </article>
+      
+
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-semibold text-[var(--ink)]">Acil kod kurtarmada süreç nasıl işliyor?</h3>
+          <p class="text-xs text-[var(--ink-2)]">Canlı sistem kesintilerinde (HTTP 500, veritabanı kilitlenmesi, ödeme API kopması) önce repoyu izole bir sandbox ortamına alır, teşhisi orada yaparız. Teşhis ve sabit bedel birlikte iletilir. Süre taahhüdü vermiyoruz — her arızanın kapsamı farklıdır ve tutulamayacak bir söz vermek işe yaramaz.</p>
+        </article>
+      
+
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-semibold text-[var(--ink)]">Acil bir durumda ne kadar sürede dönüş alırım?</h3>
+          <p class="text-xs text-[var(--ink-2)]">Kriz hattı her gün 09:00 – 24:00 arasında açıktır. Canlı kesinti (SEV-0) bildirimlerinde ilk yanıt taahhüdümüz 15 dakikadır; diğer seviyelerin süreleri SLA sayfasında yazılıdır. Bu saatler dışında ulaşan bildirimler ertesi sabah 09:00'da ele alınır.</p>
+        </article>
+      
+
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-semibold text-[var(--ink)]">Yarım kalan veya dokümantasyonsuz spagetti projeleri nasıl devralıyorsunuz?</h3>
+          <p class="text-xs text-[var(--ink-2)]">Önceki geliştiricinin devretmeden ayrıldığı projelerde; repoyu klonlayarak mimariyi, veri modellerini ve kilitlenen noktaları haritalandırıyoruz. Eksik kalan backend uçlarını tamamlayıp, spagetti kodu modern standartlara refactor ederek dokümante edilmiş şekilde teslim ediyoruz.</p>
+        </article>
+      
+
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-semibold text-[var(--ink)]">Geliştirilen kodların ve sistemin fikri mülkiyeti (IP) kime ait olur?</h3>
+          <p class="text-xs text-[var(--ink-2)]">Geliştirilen tüm kaynak kodlar, veritabanı şemaları, API konfigürasyonları ve dokümantasyon %100 sizin ajansınıza ve müşterinize aittir. Herhangi bir telif, lisans veya bağımlılık hakkı talep edilmez.</p>
+        </article>
+      
+
+        <article class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+          <h3 class="text-sm font-semibold text-[var(--ink)]">Hangi teknoloji yığınlarında (Tech Stack) uzman desteği veriyorsunuz?</h3>
+          <p class="text-xs text-[var(--ink-2)]">Modern web ve backend dünyasının lider teknolojileri: React, Next.js, Node.js, Python / FastAPI, PostgreSQL, Redis, Docker, Flutter, Stripe / iyzico ödeme webhookları ve OpenAI / LLM yapay zeka agent entegrasyonlarında kıdemli mühendislik desteği sağlıyoruz.</p>
+        </article>
+      
+    </div>
+  </section>
+
+        <section data-noindex="" class="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] space-y-2 mt-6">
+          <h3 class="text-base font-bold text-[var(--accent)]">Trend Master Akademi Studio &amp; Labs</h3>
+          <p class="text-sm text-[var(--ink-3)]">Kıdemli Yazılım Mühendisliği & Kod Kurtarma Stüdyosu | Tel: <a href="tel:+905343713573" class="text-[var(--ink)]">+90 534 371 35 73</a> | E-posta: <a href="mailto:info@trendmasterakademi.com" class="text-[var(--ink)]">info@trendmasterakademi.com</a></p>
+          <p class="text-xs text-[var(--ink-3)]">Akdeniz Mah. Şehit Fethibey Cad. Heris Tower No: 55 İç Kapı No: 091 Konak / İzmir</p>
+        </section>
+      </main>
+    </div>
+  </div>
+  </body>
+</html>

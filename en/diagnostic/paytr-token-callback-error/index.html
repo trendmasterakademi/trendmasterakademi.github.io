@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com https://static.cloudflareinsights.com 'sha256-UFzTLJuDNG60Wh5g+vIEQiRyniQ7UkUVdlooHLAJ4/g=' 'sha256-5Oi72KUZ3LaSR2N9JWbDZVUqXP38QIpVD1g9wfJx/HA=' 'sha256-tX5hPSqAErTkjNHUtDCHI/qBVEbmghMihhwQsp3GpEg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.com.tr https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.com.tr https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; manifest-src 'self'; worker-src 'self' blob:">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#E9EBEE" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Pre-render Design Tokens -->
+    <style id="pre-render-tokens">
+      :root {
+        color-scheme: light;
+        --paper:        #E9EBEE;
+        --surface:      #F6F7F9;
+        --rule:         #CFD5DC;
+        --rule-strong:  #A9B2BD;
+        --rule-input:   #6E7784;
+
+        --ink:          #14181F;
+        --ink-2:        #49535F;
+        --ink-3:        #626B77;
+
+        --accent:       #B21F2B;
+        --accent-ink:   #8E1A23;
+        --accent-wash:  #F6E7E8;
+        --on-accent:    #FFFFFF;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #1D764B;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --paper:        #15181E;
+          --surface:      #1C2027;
+          --rule:         #2B313A;
+          --rule-strong:  #3D444F;
+          --rule-input:   #616B77;
+
+          --ink:          #E7EAEF;
+          --ink-2:        #AEB6C2;
+          --ink-3:        #8A93A1;
+
+          --accent:       #E4636C;
+          --accent-ink:   #F08D94;
+          --accent-wash:  #2A1619;
+          --on-accent:    #15181E;
+
+          --term-bg:      #0E1116;
+          --term-ink:     #C7CEDA;
+          --term-dim:     #6F7B8C;
+          --term-accent:  #E4636C;
+          --term-diff-add:#338E61;
+          --sev-ok:       #2E9E66;
+        }
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --paper:        #15181E;
+        --surface:      #1C2027;
+        --rule:         #2B313A;
+        --rule-strong:  #3D444F;
+        --rule-input:   #616B77;
+
+        --ink:          #E7EAEF;
+        --ink-2:        #AEB6C2;
+        --ink-3:        #8A93A1;
+
+        --accent:       #E4636C;
+        --accent-ink:   #F08D94;
+        --accent-wash:  #2A1619;
+        --on-accent:    #15181E;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #2E9E66;
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --paper:        #E9EBEE;
+        --surface:      #F6F7F9;
+        --rule:         #CFD5DC;
+        --rule-strong:  #A9B2BD;
+        --rule-input:   #6E7784;
+
+        --ink:          #14181F;
+        --ink-2:        #49535F;
+        --ink-3:        #626B77;
+
+        --accent:       #B21F2B;
+        --accent-ink:   #8E1A23;
+        --accent-wash:  #F6E7E8;
+        --on-accent:    #FFFFFF;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #1D764B;
+      }
+
+      .logo-light { display: block; }
+      .logo-dark { display: none; }
+      :root[data-theme="dark"] .logo-light { display: none; }
+      :root[data-theme="dark"] .logo-dark { display: block; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .logo-light { display: none; }
+        :root:not([data-theme="light"]) .logo-dark { display: block; }
+      }
+    </style>
+    
+    <!-- Google Consent Mode v2 & Google Ads / GA4 Initialization -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      // Strict Consent Mode v2 default denied globally (TR, EEA/UK/CH & RoW — KVKK/GDPR uyumlu)
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'url_passthrough': true
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-98446GTE0E', { send_page_view: true });
+      gtag('config', 'AW-18563572378');
+
+      // Custom Event Dispatcher & Google Ads "Kişi" Conversion Snippet (AW-18563572378/KZdACJ3MubQdEJrF5pNF)
+      window.__lastWaClickTs = 0;
+      window.trackEvent = function(name, params) {
+        if (typeof gtag === 'function') {
+          if (name === 'whatsapp_clicked') {
+            var now = Date.now();
+            if (now - window.__lastWaClickTs < 400) return;
+            window.__lastWaClickTs = now;
+          }
+          gtag('event', name, params || {});
+          if (name === 'generate_lead' || name === 'form_submit_success') {
+            gtag('event', 'conversion', {
+              'send_to': 'AW-18563572378/KZdACJ3MubQdEJrF5pNF',
+              'value': 1.0,
+              'currency': 'TRY'
+            });
+          }
+        }
+      };
+
+      // Helper to fire Lead + Contact conversion events
+      window.__fireLeadConversion = function(method) {
+        var payload = { method: method, page_path: location.pathname };
+        window.trackEvent('generate_lead', payload);
+        window.trackEvent('contact', payload);
+        if (method === 'whatsapp') {
+          window.trackEvent('whatsapp_clicked', { page_path: location.pathname });
+        } else if (method === 'phone') {
+          window.trackEvent('phone_clicked', { page_path: location.pathname });
+        }
+      };
+
+      // Global Lead Conversion Listener (<a> links: WhatsApp / Phone / Mailto)
+      document.addEventListener('click', function(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('wa.me/') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+          window.__fireLeadConversion('whatsapp');
+        } else if (href.indexOf('tel:') === 0) {
+          window.__fireLeadConversion('phone');
+        } else if (href.indexOf('mailto:') === 0) {
+          window.__fireLeadConversion('email');
+        }
+      }, { passive: true });
+
+      // Intercept window.open for <button> WhatsApp CTAs (AppMaster Simulator & Scope Builder)
+      (function() {
+        var origOpen = window.open;
+        if (typeof origOpen === 'function') {
+          window.open = function(url) {
+            try {
+              var u = String(url || '');
+              if (u.indexOf('wa.me/') !== -1 || u.indexOf('api.whatsapp.com') !== -1) {
+                window.__fireLeadConversion('whatsapp');
+              } else if (u.indexOf('tel:') === 0) {
+                window.__fireLeadConversion('phone');
+              }
+            } catch(err) {}
+            return origOpen.apply(this, arguments);
+          };
+        }
+      })();
+
+      // Consent Activation & Clarity Delayed Bootstrap
+      window.enableAnalyticsConsent = function() {
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            'analytics_storage': 'granted',
+            'ad_storage': 'granted',
+            'ad_user_data': 'granted',
+            'ad_personalization': 'granted'
+          });
+        }
+        if (!window.__clarity_initialized) {
+          window.__clarity_initialized = true;
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "qm7350711g");
+        }
+      };
+
+      // Consent Revocation (KVKK / GDPR Explicit Rejection)
+      window.revokeAnalyticsConsent = function() {
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            'analytics_storage': 'denied',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+          });
+        }
+      };
+
+      // Check existing consent on load
+      try {
+        var existingConsent = localStorage.getItem('tma_cookie_consent');
+        if (existingConsent === 'accepted') {
+          window.enableAnalyticsConsent();
+        } else if (existingConsent === 'rejected') {
+          window.revokeAnalyticsConsent();
+        }
+      } catch(e) {}
+
+      try {
+        if (!localStorage.getItem('tma_cookie_consent')) document.documentElement.setAttribute('data-cerez-bandi', 'acik');
+      } catch(e) {}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-98446GTE0E"></script>
+
+    <!-- Fonts: self-hosted WOFF2 bundled via @fontsource (zero 3rd-party font leak, zero CSP unsafe-hashes) -->
+    
+    <!-- GitHub Pages SPA Redirect Handling -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) { 
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    
+    <title>PayTR Token Error &amp; Payment Stuck In Progress | Trend Master Akademi</title>
+    <meta name="description" content="PayTR checkout iframe fails to load or payments stay stuck In Progress. Differential tests for HMAC token mismatches, missing OK callback replies, and retries." />
+    <meta name="author" content="Trend Master Akademi" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://trendmasterakademi.com/en/diagnostic/paytr-token-callback-error/" />
+
+    <!-- Multilingual Hreflang Tags -->
+    <link rel="alternate" hreflang="tr" href="https://trendmasterakademi.com/teshis/paytr-token-ve-bildirim-hatasi/" />
+    <link rel="alternate" hreflang="x-default" href="https://trendmasterakademi.com/teshis/paytr-token-ve-bildirim-hatasi/" />
+    <link rel="alternate" hreflang="en" href="https://trendmasterakademi.com/en/diagnostic/paytr-token-callback-error/" />
+
+    <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://trendmasterakademi.com/en/diagnostic/paytr-token-callback-error/" />
+    <meta property="og:title" content="PayTR Token Error &amp; Payment Stuck In Progress | Trend Master Akademi" />
+    <meta property="og:description" content="PayTR checkout iframe fails to load or payments stay stuck In Progress. Differential tests for HMAC token mismatches, missing OK callback replies, and retries." />
+    <meta property="og:image" content="https://trendmasterakademi.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Trend Master Akademi — Custom Software Engineering, Code Rescue, B2B Web, Mobile Apps &amp; MQL5/FinTech Studio (Izmir)" />
+    <meta property="og:site_name" content="Trend Master Akademi" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="keywords" content="Ajanslara Yazılım Desteği, White Label Yazılım, Yazılım Çözüm Ortağı, Ajans Yazılım İş Ortaklığı, Dış Kaynak Yazılım Geliştirme, White Label Web Geliştirme, Ajanslara Teknik Destek, Ajanslara Özel Yazılım Hizmeti, Dış Kaynak Yazılım Ekibi, White Label Yazılım Ajansı, Ajanslara Web Yazılım Desteği, Yazılım Proje Devralma, B2B Yazılım SWAT, Acil Kod Kurtarma, Yarım Kalan Proje Devralma, SaaS Mimarisi, Next.js React Geliştirici, FastAPI Backend, Stripe Webhook Entegrasyonu, Ajans Teknik Çözüm Ortağı, Trend Master Akademi" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://trendmasterakademi.com/en/diagnostic/paytr-token-callback-error/" />
+    <meta name="twitter:title" content="PayTR Token Error &amp; Payment Stuck In Progress | Trend Master Akademi" />
+    <meta name="twitter:description" content="PayTR checkout iframe fails to load or payments stay stuck In Progress. Differential tests for HMAC token mismatches, missing OK callback replies, and retries." />
+    <meta name="twitter:image" content="https://trendmasterakademi.com/og-image.jpg" />
+
+    <!-- Schema.org JSON-LD Structured Data (Per-page generated) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "PayTR Token Error and 'In Progress'",
+      "description": "The PayTR payment frame will not open, or the customer pays but the transaction stays 'In Progress' in the PayTR panel. There are two separate breaks: in the token request before payment, or at the notification URL after payment. PayTR's own response tells you which.",
+      "url": "https://trendmasterakademi.com/en/diagnostic/paytr-token-callback-error/",
+      "mainEntityOfPage": "https://trendmasterakademi.com/en/diagnostic/paytr-token-callback-error/",
+      "inLanguage": "en-US",
+      "about": "Orders & Payments",
+      "author": {
+        "@id": "https://trendmasterakademi.com/#founder"
+      },
+      "publisher": {
+        "@id": "https://trendmasterakademi.com/#organization"
+      },
+      "datePublished": "2026-09-23T22:57:29+03:00",
+      "dateModified": "2026-09-23T22:57:29+03:00",
+      "citation": [
+        "https://dev.paytr.com/en/iframe-api/iframe-api-1-adim",
+        "https://dev.paytr.com/en/iframe-api/iframe-api-2-adim"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "PayTR Token Error and 'In Progress' — Root Cause Triage & Fix Protocol",
+      "description": "The PayTR payment frame will not open, or the customer pays but the transaction stays 'In Progress' in the PayTR panel. There are two separate breaks: in the token request before payment, or at the notification URL after payment. PayTR's own response tells you which.",
+      "inLanguage": "en-US",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Diagnostic Check 1",
+          "text": "In the PayTR merchant panel, check the status of the affected payment on the Transactions page. 'In Progress' means the payment was taken and the notification was never completed."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Diagnostic Check 2",
+          "text": "If the payment frame does not open, repeat the token request in your integration environment with debug_on=1 and read the reason field of the response."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Diagnostic Check 3",
+          "text": "Check that the notification URL points to the right address and does not redirect."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Diagnostic Check 4",
+          "text": "In the server access logs, look at requests to the notification URL and the replies sent. If the same merchant_oid arrives every minute, the reply is not 'OK'."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Diagnostic Check 5",
+          "text": "Check orders for two records, two stock reductions or two confirmation emails with the same merchant_oid."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does get-token return a filled reason field?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Token request rejected — The get-token request made before payment fails. The most common cause is a paytr_token signature not built in the documented order: field order, the amount not multiplied by 100, the basket not base64-encoded, or test_mode left out of the signature. Evidence: reason field filled in the response → A Fix: Fix signature order and amount"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the same notification sent every minute?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No 'OK' to the notification — The payment was taken and PayTR sent the result to the notification URL, but the reply is not the plain text 'OK'. According to PayTR's documentation the notification then counts as failed, is retried a minute later, and the transaction stays 'In Progress' in the panel. An HTML page, an error page or a redirect also means PayTR did not get 'OK'. Evidence: Same notification arrives every minute → B Fix: Reply with plain text 'OK' only"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was the same merchant_oid processed twice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Notification processed twice — PayTR may send more than one notification for the same payment. The documentation says only the first should be acted on and repeats should simply get 'OK'. Without this check the same order is confirmed twice: stock drops twice and the customer gets two emails. Evidence: Same merchant_oid processed twice → C Fix: Act on the first, 'OK' the repeats"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What causes «get-token response: status is not success, reason field is filled»?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A · Token request rejected — The get-token request made before payment fails. The most common cause is a paytr_token signature not built in the documented order: field order, the amount not multiplied by 100, the basket not base64-encoded, or test_mode left out of the signature. Fix: Fix signature order and amount"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What causes «Transactions page: payment taken, status 'In Progress'»?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "B · No 'OK' to the notification — The payment was taken and PayTR sent the result to the notification URL, but the reply is not the plain text 'OK'. According to PayTR's documentation the notification then counts as failed, is retried a minute later, and the transaction stays 'In Progress' in the panel. An HTML page, an error page or a redirect also means PayTR did not get 'OK'. Fix: Reply with plain text 'OK' only"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What causes «Notification URL access log: the same merchant_oid arrives every minute»?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "B · No 'OK' to the notification — The payment was taken and PayTR sent the result to the notification URL, but the reply is not the plain text 'OK'. According to PayTR's documentation the notification then counts as failed, is retried a minute later, and the transaction stays 'In Progress' in the panel. An HTML page, an error page or a redirect also means PayTR did not get 'OK'. Fix: Reply with plain text 'OK' only"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What causes «Stock reduced twice and two confirmation emails for one merchant_oid»?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "C · Notification processed twice — PayTR may send more than one notification for the same payment. The documentation says only the first should be acted on and repeats should simply get 'OK'. Without this check the same order is confirmed twice: stock drops twice and the customer gets two emails. Fix: Act on the first, 'OK' the repeats"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://trendmasterakademi.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Diagnostic Catalog",
+          "item": "https://trendmasterakademi.com/en/diagnostic/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PayTR Token Error and 'In Progress'",
+          "item": "https://trendmasterakademi.com/en/diagnostic/paytr-token-callback-error/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <!-- Theme Stamp: Prevent FOUC -->
+    <script>
+    (function() { try {
+      var t=localStorage.getItem('tma_theme');
+      if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
+    } catch(e) {} })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BnW8XjTk.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-CoN0oTOz.js">
+    <link rel="modulepreload" crossorigin href="/assets/count-Dn2pEimD.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-azCru3dY.css">
+    <link rel="modulepreload" crossorigin href="/assets/TeshisDetay-DtEtWxG0.js">
+  <link rel="modulepreload" crossorigin href="/assets/arrow-left-C8U4TH1G.js">
+  <link rel="modulepreload" crossorigin href="/assets/indexSummary-BXjKJMmw.js">
+  <link rel="modulepreload" crossorigin href="/assets/pageTitle-D8o4149J.js">
+  <link rel="modulepreload" crossorigin href="/assets/paytr-token-ve-bildirim-hatasi-HmLBVgKA.js">
+  </head>
+  <body class="bg-[var(--paper)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
+    <div id="root">
+    <div class="ssr-pre-render p-6 sm:p-12 max-w-5xl mx-auto text-[var(--ink)] font-sans">
+      <header class="mb-8 border-b border-[var(--rule)] pb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-mono">
+          <span class="text-[var(--accent)] font-semibold">TREND MASTER AKADEMI · SENIOR SOFTWARE ENGINEERING STUDIO</span>
+          <a href="/teshis/paytr-token-ve-bildirim-hatasi/" hreflang="tr" class="text-[var(--accent)] hover:underline">TR Version →</a>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-semibold text-[var(--ink)] mb-3 tracking-tight">PayTR Token Error and 'In Progress'</h1>
+        <nav class="flex flex-wrap gap-3 text-xs sm:text-sm font-mono text-[var(--accent)]">
+          <a href="/en/" class="hover:underline">Home</a>
+          <a href="/en/abandoned-codebase-rescue/" class="hover:underline">Abandoned Codebase Rescue</a>
+          <a href="/en/ai-code-takeover/" class="hover:underline">AI Code Takeover</a>
+          <a href="/en/agency-white-label/" class="hover:underline">Agency White-Label</a>
+          <a href="/en/custom-web-development/" class="hover:underline">Custom Web Studio</a>
+          <a href="/en/b2b-dealer-portal-custom-web/" class="hover:underline">B2B Dealer Portals</a>
+          <a href="/en/fintech-algorithmic-systems/" class="hover:underline">FinTech &amp; Algo</a>
+          <a href="/en/mql5-expert-advisor-development/" class="hover:underline">MQL5 EA Development</a>
+          <a href="/en/mobile-app-studio/" class="hover:underline">Mobile App Studio</a>
+          <a href="/en/app-store-rejection-rescue/" class="hover:underline">Store Rejection Rescue</a>
+          <a href="/en/izmir-custom-software-studio/" class="hover:underline">Izmir Studio</a>
+          <a href="/en/overview/" class="hover:underline">Services &amp; Model</a>
+          <a href="/en/diagnostic/" class="hover:underline">Diagnostic Catalog</a>
+          <a href="/en/post-mortems/" class="hover:underline">Post-Mortems</a>
+          <a href="/en/agency-kit/" class="hover:underline">Agency Kit</a>
+          <a href="/en/crash-test/" class="hover:underline">Crash Test</a>
+          <a href="/en/handover-audit/" class="hover:underline">Handover Audit</a>
+          <a href="/en/salvageability/" class="hover:underline">Salvageability Index</a>
+          <a href="/en/codebase-health/" class="hover:underline">Codebase Health</a>
+          <a href="/en/rescue-roi/" class="hover:underline">Rescue vs Rebuild</a>
+          <a href="/en/downtime-calc/" class="hover:underline">Downtime Calculator</a>
+          <a href="/en/outage-simulator/" class="hover:underline">Outage Simulator</a>
+          <a href="/en/triage/" class="hover:underline">Triage Simulator</a>
+          <a href="/en/tech-matrix/" class="hover:underline">Tech Matrix</a>
+          <a href="/en/sla/" class="hover:underline">SLA</a>
+          <a href="/en/radar/" class="hover:underline">Status Radar</a>
+          <a href="/en/glossary/" class="hover:underline">Glossary</a>
+          <a href="/en/about/" class="hover:underline">About</a>
+          <a href="/en/story/" class="hover:underline">Our Story</a>
+          <a href="/en/nda/" class="hover:underline">NDA Agreement</a>
+          <a href="/en/mutual-nda/" class="hover:underline">Mutual NDA</a>
+          <a href="/en/privacy/" class="hover:underline">Privacy</a>
+          <a href="/en/sos/" class="hover:underline">Emergency Support</a>
+          <a href="/en/blockchain-investigation/" class="hover:underline">Web3 Lab</a>
+        </nav>
+      </header>
+      <main class="space-y-6">
+        
+        <p class="text-[var(--ink-3)] text-lg leading-relaxed">The PayTR payment frame will not open, or the customer pays but the transaction stays 'In Progress' in the PayTR panel. There are two separate breaks: in the token request before payment, or at the notification URL after payment. PayTR's own response tells you which.</p>
+        
+    <section class="space-y-6 mt-6 border-t border-[var(--rule)] pt-6">
+      <p class="text-sm font-mono text-[var(--accent)]">Urgency: Critical · checkout halted · Category: Orders &amp; Payments</p>
+      
+    <aside class="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border border-[var(--accent)] space-y-3 my-4">
+      <div class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">EMPLOYER DECISION BOX · DIRECT ARCHITECT ACCESS</div>
+      <p class="text-sm sm:text-base text-[var(--ink)] leading-relaxed">Feel free to forward this diagnostic guide to your developer at no cost. If your team cannot isolate and fix the root cause quickly—or your previous developer is unreachable—our senior studio can intervene on your live system under bilateral NDA and close it permanently.</p>
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a href="https://wa.me/905343713573?text=Hello%20Mehmet%2C%20reaching%20out%20from%20your%20%22PayTR%20Token%20Error%20and%20'In%20Progress'%22%20(%2321)%20diagnostic%20guide.%20We%20need%20senior%20intervention%20under%20NDA%20to%20resolve%20this%20production%20issue." target="_blank" rel="noopener noreferrer" class="btn-primary">WhatsApp: Request Direct Intervention →</a>
+        <a href="tel:+905343713573" class="btn-secondary">+90 534 371 35 73</a>
+        <a href="/en/abandoned-codebase-rescue/" class="text-xs font-mono text-[var(--accent)] hover:underline">Abandoned Codebase Rescue →</a>
+      </div>
+    </aside>
+  
+      <section class="space-y-2"><h2 class="text-xl font-bold text-[var(--ink)]">Field Observations</h2><p class="text-[var(--ink-3)] leading-relaxed">Instead of the payment frame, the checkout page shows an empty area or an error message. Or the payment goes through and the customer receives the bank's confirmation, but the order is never confirmed on the site. On the Transactions page of the PayTR merchant panel, the same payment waits as 'In Progress'.</p></section>
+      <section class="space-y-3"><h2 class="text-xl font-bold text-[var(--ink)]">What you see on screen</h2><div class="space-y-2"><div class="space-y-1"><div class="p-3 rounded-xl bg-[var(--surface)] border border-[var(--rule)] font-mono text-sm text-[var(--ink)] overflow-x-auto"><code>Transactions › In Progress</code></div><p class="text-xs text-[var(--ink-3)]">PayTR merchant panel — payment taken, no 'OK' reply to the notification</p></div><div class="space-y-1"><div class="p-3 rounded-xl bg-[var(--surface)] border border-[var(--rule)] font-mono text-sm text-[var(--ink)] overflow-x-auto"><code>get-token response: status ≠ success · reason: …</code></div><p class="text-xs text-[var(--ink-3)]">Token request response — the payment frame never opens</p></div></div></section>
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--ink)]">Observed System Error Signatures</h2>
+        
+      <ul class="space-y-2 font-mono text-sm bg-[var(--surface)] p-4 rounded-xl border border-[var(--rule)] my-3">
+        <li><code>get-token response: status is not success, reason field is filled</code> <span>→ A · Token request rejected</span></li>
+        <li><code>Transactions page: payment taken, status 'In Progress'</code> <span>→ B · No 'OK' to the notification</span></li>
+        <li><code>Notification URL access log: the same merchant_oid arrives every minute</code> <span>→ B · No 'OK' to the notification</span></li>
+        <li><code>Stock reduced twice and two confirmation emails for one merchant_oid</code> <span>→ C · Notification processed twice</span></li>
+      </ul>
+    
+        <p class="text-[var(--ink-3)] text-sm">With debug_on=1 added to the token request during integration, PayTR spells out the cause of the error. Either way, the cause is in the reason field of the response; look there first.</p>
+      </section>
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--ink)]">Three Potential Root Causes &amp; Differential Tests</h2>
+        
+      <div class="space-y-2 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] my-4">
+        <h3 class="text-lg font-bold text-[var(--accent)]">A · Token request rejected</h3>
+        <p class="text-[var(--ink-3)] leading-relaxed">The get-token request made before payment fails. The most common cause is a paytr_token signature not built in the documented order: field order, the amount not multiplied by 100, the basket not base64-encoded, or test_mode left out of the signature.</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Differential test:</strong> Does get-token return a filled reason field?</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Evidence:</strong> reason field filled in the response → A</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Resolution:</strong> Fix signature order and amount</p>
+            <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Common anti-pattern fix:</strong> debug_on is switched off so the error disappears from view; the payment frame still does not open, but now the cause is hidden too.</p>
+      </div>
+    
+
+      <div class="space-y-2 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] my-4">
+        <h3 class="text-lg font-bold text-[var(--accent)]">B · No 'OK' to the notification</h3>
+        <p class="text-[var(--ink-3)] leading-relaxed">The payment was taken and PayTR sent the result to the notification URL, but the reply is not the plain text 'OK'. According to PayTR's documentation the notification then counts as failed, is retried a minute later, and the transaction stays 'In Progress' in the panel. An HTML page, an error page or a redirect also means PayTR did not get 'OK'.</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Differential test:</strong> Is the same notification sent every minute?</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Evidence:</strong> Same notification arrives every minute → B</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Resolution:</strong> Reply with plain text 'OK' only</p>
+            <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Common anti-pattern fix:</strong> Orders are confirmed by hand from the PayTR panel; since the notification URL is never fixed, the same chore repeats with every payment and missed orders are never fulfilled.</p>
+      </div>
+    
+
+      <div class="space-y-2 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] my-4">
+        <h3 class="text-lg font-bold text-[var(--accent)]">C · Notification processed twice</h3>
+        <p class="text-[var(--ink-3)] leading-relaxed">PayTR may send more than one notification for the same payment. The documentation says only the first should be acted on and repeats should simply get 'OK'. Without this check the same order is confirmed twice: stock drops twice and the customer gets two emails.</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Differential test:</strong> Was the same merchant_oid processed twice?</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Evidence:</strong> Same merchant_oid processed twice → C</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Resolution:</strong> Act on the first, 'OK' the repeats</p>
+            <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Common anti-pattern fix:</strong> To block repeats, the notification URL returns an error to the second notification; PayTR counts that as a failed notification and keeps retrying.</p>
+      </div>
+    
+      </section>
+      <section class="space-y-3"><h2 class="text-xl font-bold text-[var(--ink)]">Check it yourself in the first 10 minutes</h2><ol class="list-decimal list-inside space-y-2 text-[var(--ink-3)] text-sm"><li>In the PayTR merchant panel, check the status of the affected payment on the Transactions page. 'In Progress' means the payment was taken and the notification was never completed.</li><li>If the payment frame does not open, repeat the token request in your integration environment with debug_on=1 and read the reason field of the response.</li><li>Check that the notification URL points to the right address and does not redirect.</li><li>In the server access logs, look at requests to the notification URL and the replies sent. If the same merchant_oid arrives every minute, the reply is not 'OK'.</li><li>Check orders for two records, two stock reductions or two confirmation emails with the same merchant_oid.</li></ol></section>
+      <section class="space-y-2"><h2 class="text-xl font-bold text-[var(--ink)]">When to hand it over</h2><p class="text-[var(--ink-3)] leading-relaxed">Hand it over if the signature calculation or the notification reply has to change in code, or if 'In Progress' payments must be matched to orders in bulk. Trial and error in live payment code creates new duplicate transactions.</p></section>
+      <section class="space-y-2">
+        <h2 class="text-xl font-bold text-[var(--ink)]">Who resolves it</h2>
+        <p class="text-[var(--ink-3)] leading-relaxed">A backend engineer who knows payment integrations. The lasting fix has three parts: building the signature in the documented order, a notification URL that verifies the incoming hash and replies with plain 'OK' only, and never processing the same merchant_oid twice.</p>
+      </section>
+      <section class="space-y-2">
+        <h2 class="text-xl font-bold text-[var(--ink)]">Impact If Left Unresolved</h2>
+        <p class="text-[var(--ink-3)] leading-relaxed">Every 'In Progress' transaction is a customer who has paid but whose order was never confirmed. If the break is on the token side, payment never starts; the cart is abandoned and the loss shows up in no panel at all.</p>
+      </section>
+      
+    <aside class="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border border-[var(--accent)] space-y-3 my-4">
+      <div class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">EMPLOYER DECISION BOX · DIRECT ARCHITECT ACCESS</div>
+      <p class="text-sm sm:text-base text-[var(--ink)] leading-relaxed">Feel free to forward this diagnostic guide to your developer at no cost. If your team cannot isolate and fix the root cause quickly—or your previous developer is unreachable—our senior studio can intervene on your live system under bilateral NDA and close it permanently.</p>
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a href="https://wa.me/905343713573?text=Hello%20Mehmet%2C%20reaching%20out%20from%20your%20%22PayTR%20Token%20Error%20and%20'In%20Progress'%22%20(%2321)%20diagnostic%20guide.%20We%20need%20senior%20intervention%20under%20NDA%20to%20resolve%20this%20production%20issue." target="_blank" rel="noopener noreferrer" class="btn-primary">WhatsApp: Request Direct Intervention →</a>
+        <a href="tel:+905343713573" class="btn-secondary">+90 534 371 35 73</a>
+        <a href="/en/abandoned-codebase-rescue/" class="text-xs font-mono text-[var(--accent)] hover:underline">Abandoned Codebase Rescue →</a>
+      </div>
+    </aside>
+  
+      <section class="space-y-2"><h2 class="text-xl font-bold text-[var(--ink)]">Official documentation</h2><ul class="font-mono text-sm text-[var(--accent)]"><li><a href="https://dev.paytr.com/en/iframe-api/iframe-api-1-adim" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center min-h-[44px] py-1">→ PayTR iFrame API Step 1 — token request</a></li><li><a href="https://dev.paytr.com/en/iframe-api/iframe-api-2-adim" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center min-h-[44px] py-1">→ PayTR iFrame API Step 2 — notification URL</a></li></ul></section>
+      <section class="space-y-2">
+        <h2 class="text-xl font-bold text-[var(--ink)]">Related Concepts &amp; Services</h2>
+        <ul class="space-y-1 font-mono text-sm text-[var(--accent)] my-3"><li><a href="/en/glossary/webhook/" class="hover:underline">→ Webhook</a></li>
+<li><a href="/en/glossary/idempotency/" class="hover:underline">→ Idempotency</a></li></ul>
+        <div class="pt-2"><h3 class="text-sm font-mono font-semibold uppercase tracking-wider text-[var(--accent)] mb-2">Related diagnostics</h3><ul class="space-y-1 font-mono text-sm text-[var(--accent)]"><li><a href="/en/diagnostic/payment-charged-order-not-created/" class="hover:underline">→ Payment Charged but Order Not Created</a></li><li><a href="/en/diagnostic/payment-charged-twice/" class="hover:underline">→ Payment Charged Twice for Single Order</a></li><li><a href="/en/diagnostic/woocommerce-paid-order-pending/" class="hover:underline">→ WooCommerce: Paid but Order Pending</a></li></ul></div>
+        <p class="pt-2"><a href="/en/crash-test/" class="text-[var(--accent)] hover:underline font-bold">→ Emergency Incident Triage &amp; Crash Test</a></p>
+      </section>
+    </section>
+  
+        <section data-noindex="" class="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] space-y-2 mt-6">
+          <h3 class="text-base font-bold text-[var(--accent)]">Trend Master Akademi Studio &amp; Labs</h3>
+          <p class="text-sm text-[var(--ink-3)]">Senior Software Engineering & Code Rescue Studio | Tel: <a href="tel:+905343713573" class="text-[var(--ink)]">+90 534 371 35 73</a> | Email: <a href="mailto:info@trendmasterakademi.com" class="text-[var(--ink)]">info@trendmasterakademi.com</a></p>
+          <p class="text-xs text-[var(--ink-3)]">Akdeniz Mah. Sehit Fethibey Cad. Heris Tower No: 55 Suite 091 Konak / Izmir, Turkey</p>
+        </section>
+      </main>
+    </div>
+  </div>
+  </body>
+</html>

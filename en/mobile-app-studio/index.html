@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com https://static.cloudflareinsights.com 'sha256-UFzTLJuDNG60Wh5g+vIEQiRyniQ7UkUVdlooHLAJ4/g=' 'sha256-5Oi72KUZ3LaSR2N9JWbDZVUqXP38QIpVD1g9wfJx/HA=' 'sha256-tX5hPSqAErTkjNHUtDCHI/qBVEbmghMihhwQsp3GpEg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.com.tr https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.com.tr https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; manifest-src 'self'; worker-src 'self' blob:">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#E9EBEE" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Pre-render Design Tokens -->
+    <style id="pre-render-tokens">
+      :root {
+        color-scheme: light;
+        --paper:        #E9EBEE;
+        --surface:      #F6F7F9;
+        --rule:         #CFD5DC;
+        --rule-strong:  #A9B2BD;
+        --rule-input:   #6E7784;
+
+        --ink:          #14181F;
+        --ink-2:        #49535F;
+        --ink-3:        #626B77;
+
+        --accent:       #B21F2B;
+        --accent-ink:   #8E1A23;
+        --accent-wash:  #F6E7E8;
+        --on-accent:    #FFFFFF;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #1D764B;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --paper:        #15181E;
+          --surface:      #1C2027;
+          --rule:         #2B313A;
+          --rule-strong:  #3D444F;
+          --rule-input:   #616B77;
+
+          --ink:          #E7EAEF;
+          --ink-2:        #AEB6C2;
+          --ink-3:        #8A93A1;
+
+          --accent:       #E4636C;
+          --accent-ink:   #F08D94;
+          --accent-wash:  #2A1619;
+          --on-accent:    #15181E;
+
+          --term-bg:      #0E1116;
+          --term-ink:     #C7CEDA;
+          --term-dim:     #6F7B8C;
+          --term-accent:  #E4636C;
+          --term-diff-add:#338E61;
+          --sev-ok:       #2E9E66;
+        }
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --paper:        #15181E;
+        --surface:      #1C2027;
+        --rule:         #2B313A;
+        --rule-strong:  #3D444F;
+        --rule-input:   #616B77;
+
+        --ink:          #E7EAEF;
+        --ink-2:        #AEB6C2;
+        --ink-3:        #8A93A1;
+
+        --accent:       #E4636C;
+        --accent-ink:   #F08D94;
+        --accent-wash:  #2A1619;
+        --on-accent:    #15181E;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #2E9E66;
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --paper:        #E9EBEE;
+        --surface:      #F6F7F9;
+        --rule:         #CFD5DC;
+        --rule-strong:  #A9B2BD;
+        --rule-input:   #6E7784;
+
+        --ink:          #14181F;
+        --ink-2:        #49535F;
+        --ink-3:        #626B77;
+
+        --accent:       #B21F2B;
+        --accent-ink:   #8E1A23;
+        --accent-wash:  #F6E7E8;
+        --on-accent:    #FFFFFF;
+
+        --term-bg:      #0E1116;
+        --term-ink:     #C7CEDA;
+        --term-dim:     #6F7B8C;
+        --term-accent:  #E4636C;
+        --term-diff-add:#338E61;
+        --sev-ok:       #1D764B;
+      }
+
+      .logo-light { display: block; }
+      .logo-dark { display: none; }
+      :root[data-theme="dark"] .logo-light { display: none; }
+      :root[data-theme="dark"] .logo-dark { display: block; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .logo-light { display: none; }
+        :root:not([data-theme="light"]) .logo-dark { display: block; }
+      }
+    </style>
+    
+    <!-- Google Consent Mode v2 & Google Ads / GA4 Initialization -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      // Strict Consent Mode v2 default denied globally (TR, EEA/UK/CH & RoW — KVKK/GDPR uyumlu)
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'url_passthrough': true
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-98446GTE0E', { send_page_view: true });
+      gtag('config', 'AW-18563572378');
+
+      // Custom Event Dispatcher & Google Ads "Kişi" Conversion Snippet (AW-18563572378/KZdACJ3MubQdEJrF5pNF)
+      window.__lastWaClickTs = 0;
+      window.trackEvent = function(name, params) {
+        if (typeof gtag === 'function') {
+          if (name === 'whatsapp_clicked') {
+            var now = Date.now();
+            if (now - window.__lastWaClickTs < 400) return;
+            window.__lastWaClickTs = now;
+          }
+          gtag('event', name, params || {});
+          if (name === 'generate_lead' || name === 'form_submit_success') {
+            gtag('event', 'conversion', {
+              'send_to': 'AW-18563572378/KZdACJ3MubQdEJrF5pNF',
+              'value': 1.0,
+              'currency': 'TRY'
+            });
+          }
+        }
+      };
+
+      // Helper to fire Lead + Contact conversion events
+      window.__fireLeadConversion = function(method) {
+        var payload = { method: method, page_path: location.pathname };
+        window.trackEvent('generate_lead', payload);
+        window.trackEvent('contact', payload);
+        if (method === 'whatsapp') {
+          window.trackEvent('whatsapp_clicked', { page_path: location.pathname });
+        } else if (method === 'phone') {
+          window.trackEvent('phone_clicked', { page_path: location.pathname });
+        }
+      };
+
+      // Global Lead Conversion Listener (<a> links: WhatsApp / Phone / Mailto)
+      document.addEventListener('click', function(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('wa.me/') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+          window.__fireLeadConversion('whatsapp');
+        } else if (href.indexOf('tel:') === 0) {
+          window.__fireLeadConversion('phone');
+        } else if (href.indexOf('mailto:') === 0) {
+          window.__fireLeadConversion('email');
+        }
+      }, { passive: true });
+
+      // Intercept window.open for <button> WhatsApp CTAs (AppMaster Simulator & Scope Builder)
+      (function() {
+        var origOpen = window.open;
+        if (typeof origOpen === 'function') {
+          window.open = function(url) {
+            try {
+              var u = String(url || '');
+              if (u.indexOf('wa.me/') !== -1 || u.indexOf('api.whatsapp.com') !== -1) {
+                window.__fireLeadConversion('whatsapp');
+              } else if (u.indexOf('tel:') === 0) {
+                window.__fireLeadConversion('phone');
+              }
+            } catch(err) {}
+            return origOpen.apply(this, arguments);
+          };
+        }
+      })();
+
+      // Consent Activation & Clarity Delayed Bootstrap
+      window.enableAnalyticsConsent = function() {
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            'analytics_storage': 'granted',
+            'ad_storage': 'granted',
+            'ad_user_data': 'granted',
+            'ad_personalization': 'granted'
+          });
+        }
+        if (!window.__clarity_initialized) {
+          window.__clarity_initialized = true;
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "qm7350711g");
+        }
+      };
+
+      // Consent Revocation (KVKK / GDPR Explicit Rejection)
+      window.revokeAnalyticsConsent = function() {
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            'analytics_storage': 'denied',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+          });
+        }
+      };
+
+      // Check existing consent on load
+      try {
+        var existingConsent = localStorage.getItem('tma_cookie_consent');
+        if (existingConsent === 'accepted') {
+          window.enableAnalyticsConsent();
+        } else if (existingConsent === 'rejected') {
+          window.revokeAnalyticsConsent();
+        }
+      } catch(e) {}
+
+      try {
+        if (!localStorage.getItem('tma_cookie_consent')) document.documentElement.setAttribute('data-cerez-bandi', 'acik');
+      } catch(e) {}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-98446GTE0E"></script>
+
+    <!-- Fonts: self-hosted WOFF2 bundled via @fontsource (zero 3rd-party font leak, zero CSP unsafe-hashes) -->
+    
+    <!-- GitHub Pages SPA Redirect Handling -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) { 
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    
+    <title>Custom Mobile App Studio (iOS, Android, Flutter) | Trend Master Akademi</title>
+    <meta name="description" content="Bespoke 60 FPS iOS (Swift), Android (Kotlin), and Flutter mobile app development, AI-native features, RevenueCat subscriptions, and App Store rejection rescue under bilateral NDA." />
+    <meta name="author" content="Trend Master Akademi" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://trendmasterakademi.com/en/mobile-app-studio/" />
+
+    <!-- Multilingual Hreflang Tags -->
+    <link rel="alternate" hreflang="tr" href="https://trendmasterakademi.com/app-master/" />
+    <link rel="alternate" hreflang="x-default" href="https://trendmasterakademi.com/app-master/" />
+    <link rel="alternate" hreflang="en" href="https://trendmasterakademi.com/en/mobile-app-studio/" />
+
+    <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://trendmasterakademi.com/en/mobile-app-studio/" />
+    <meta property="og:title" content="Custom Mobile App Studio (iOS, Android, Flutter) | Trend Master Akademi" />
+    <meta property="og:description" content="Bespoke 60 FPS iOS (Swift), Android (Kotlin), and Flutter mobile app development, AI-native features, RevenueCat subscriptions, and App Store rejection rescue under bilateral NDA." />
+    <meta property="og:image" content="https://trendmasterakademi.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Trend Master Akademi — Custom Software Engineering, Code Rescue, B2B Web, Mobile Apps &amp; MQL5/FinTech Studio (Izmir)" />
+    <meta property="og:site_name" content="Trend Master Akademi" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="keywords" content="Custom Mobile App Development Studio, iOS Android App Engineering, Flutter Studio, AI Mobile Apps, App Store Rejection Rescue, RevenueCat Integration, Trend Master Akademi" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://trendmasterakademi.com/en/mobile-app-studio/" />
+    <meta name="twitter:title" content="Custom Mobile App Studio (iOS, Android, Flutter) | Trend Master Akademi" />
+    <meta name="twitter:description" content="Bespoke 60 FPS iOS (Swift), Android (Kotlin), and Flutter mobile app development, AI-native features, RevenueCat subscriptions, and App Store rejection rescue under bilateral NDA." />
+    <meta name="twitter:image" content="https://trendmasterakademi.com/og-image.jpg" />
+
+    <!-- Schema.org JSON-LD Structured Data (Per-page generated) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "ProfessionalService",
+        "Organization"
+      ],
+      "@id": "https://trendmasterakademi.com/#organization",
+      "name": "Trend Master Akademi Studio & Labs",
+      "alternateName": [
+        "Trend Master Akademi",
+        "TMA Studio & Labs"
+      ],
+      "legalName": "Mehmet Şahin — Trend Master Akademi",
+      "taxID": "7930336132",
+      "isicV4": "6201",
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "NACE",
+        "value": "621000"
+      },
+      "url": "https://trendmasterakademi.com",
+      "logo": "https://trendmasterakademi.com/logo-dark.png",
+      "description": "Eğitim kurumu değil; yarım kalan yazılım projelerini devralan, sıfırdan özel kodlu web, B2B bayi portalı, mobil uygulama (iOS/Android) ve MQL5/FinTech sistemleri inşa eden kıdemli yazılım mühendisliği stüdyosu.",
+      "founder": {
+        "@type": "Person",
+        "@id": "https://trendmasterakademi.com/#founder",
+        "name": "Mehmet Şahin",
+        "jobTitle": "Kurucu & Baş Yazılım Mimarı (Lead Systems Architect)",
+        "image": "https://trendmasterakademi.com/images/mehmet-sahin-480.jpg",
+        "url": "https://trendmasterakademi.com/hikayemiz/"
+      },
+      "telephone": "+905343713573",
+      "email": "info@trendmasterakademi.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Akdeniz Mah. Şehit Fethibey Cad. Heris Tower No: 55 İç Kapı No: 091",
+        "addressLocality": "Konak",
+        "addressRegion": "İzmir",
+        "postalCode": "35210",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.4237,
+        "longitude": 27.1428
+      },
+      "priceRange": "$$",
+      "openingHours": "Mo-Su 09:00-24:00",
+      "sameAs": [
+        "https://www.linkedin.com/in/trendmasterakademi/",
+        "https://github.com/trendmasterakademi"
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "İzmir"
+        },
+        {
+          "@type": "Country",
+          "name": "Türkiye"
+        },
+        {
+          "@type": "Place",
+          "name": "Europe & Global Remote"
+        }
+      ],
+      "knowsAbout": [
+        "Ajanslara Yazılım Desteği",
+        "White Label Yazılım",
+        "Yazılım Çözüm Ortağı",
+        "Ajans Yazılım İş Ortaklığı",
+        "Dış Kaynak Yazılım Geliştirme",
+        "White Label Web Geliştirme",
+        "Ajanslara Teknik Destek",
+        "Ajanslara Özel Yazılım Hizmeti",
+        "Dış Kaynak Yazılım Ekibi",
+        "White Label Yazılım Ajansı",
+        "Ajanslara Web Yazılım Desteği",
+        "Yazılım Proje Devralma"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "B2B SWAT & Mühendislik Hizmetleri",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Acil Kod Kurtarma & Canlı Sistem Hotfix (Incident SWAT)",
+              "description": "HTTP 500 hataları, veritabanı kilitlenmeleri ve ödeme API kopmalarında acil müdahale."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Yarım Kalan Proje Devralma (Abandoned Codebase Takeover)",
+              "description": "Önceki geliştiriciden kalan dokümantasyonsuz ve spagetti kod tabanlarının onarılması ve yayına alınması."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "B2B %100 White-Label Mühendislik & Kapasite Takviyesi",
+              "description": "Ajansların arka planında görünmez teknik ekip olarak resmi NDA altında proje teslimi."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "SaaS & Özel Web Uygulaması Mimarisi",
+              "description": "React, Next.js, Python/FastAPI ve Node.js ile sıfırdan ölçeklenebilir web ve bulut sistemleri."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Yapay Zeka, LLM & Akıllı Otomasyon Entegrasyonları",
+              "description": "OpenAI, LLM, RAG ve akıllı agent iş akışlarının şirket içi süreçlere entegrasyonu."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Blockchain Araştırma — Web3 Adli Analiz & Akıllı Kontrat Denetimi",
+              "description": "On-chain fon takibi, cüzdan kümeleme, borsa dondurma dosyası ve Solidity/Rust akıllı kontrat güvenlik denetimi."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "FinTech Algoritmik Sistemler, Borsa API & Ödeme Mimarisi",
+              "description": "MQL5/Python algoritmik işlem motorları, borsa WebSocket/FIX köprüleri, çift kayıtlı cüzdan (Double-Entry Ledger) ve ödeme orkestrasyonu."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "App Master — Mobil, AI-Native & Super-App Mühendislik Stüdyosu",
+              "description": "iOS (Swift), Android (Kotlin) ve Flutter ile 60 FPS mobil uygulamalar, AI ajanları, RevenueCat abonelik hunisi ve App Store red kurtarma masası."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ajanslara Yazılım Desteği & Dış Kaynak Teknik İş Ortaklığı",
+              "description": "Dijital ajanslara özel white-label web geliştirme, dış kaynak yazılım ekibi ve proje devralma desteği."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://trendmasterakademi.com/#website",
+      "url": "https://trendmasterakademi.com",
+      "name": "Trend Master Akademi",
+      "publisher": {
+        "@id": "https://trendmasterakademi.com/#organization"
+      },
+      "inLanguage": [
+        "tr-TR",
+        "en-US"
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "App Master — Mobile, AI-Native & Super-App Studio",
+      "serviceType": "iOS (Swift), Android (Kotlin), Flutter/React Native engineering and store rejection rescue",
+      "areaServed": [
+        "US",
+        "GB",
+        "EU",
+        "AE",
+        "TR"
+      ],
+      "description": "Bespoke 60 FPS iOS (Swift), Android (Kotlin), and Flutter mobile app development, AI-native features, RevenueCat subscriptions, and App Store rejection rescue under bilateral NDA.",
+      "provider": {
+        "@id": "https://trendmasterakademi.com/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should we choose Native (Swift/Kotlin) or Cross-Platform (Flutter / React Native) for our app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For 90% of modern applications, Flutter or React Native (New Architecture) delivers locked 60 FPS native performance on both iOS and Android from a single codebase while cutting development and maintenance overhead by up to 40%. Whenever specific features require low-level hardware access, custom camera pipelines, or OS extensions, we write custom Swift and Kotlin native bridges (Platform Channels / JSI) so you get the best of both worlds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who owns the App Store and Google Play accounts and the source code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You own 100% of everything from day one. We set up Apple Developer and Google Play Console accounts directly under your corporate entity, and deliver all Git repositories, design systems, API keys, and signing certificates (Keystore / Provisioning Profiles) to your team with zero vendor lock-in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you take over unfinished mobile apps or rescue apps rejected by Apple App Review?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Crisis and code rescue is one of TMA's core engineering pillars. We audit your existing mobile codebase, resolve Apple Guideline (2.1, 3.1.1, 4.2, 5.1.1) or Google Play rejection causes at the root, repair broken native dependencies, and shepherd your build through store approval."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you only build the mobile frontend, or do you also engineer the backend, database, and admin panel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We deliver complete end-to-end systems. Alongside the iOS and Android applications, we architect and build the high-concurrency backend APIs (Node.js, Go, Python, PostgreSQL, Redis), real-time WebSocket layers, RevenueCat/payment webhooks, and the Web Operations Console (Admin CMS)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you provide post-launch SLA support and maintenance for new iOS and Android OS releases?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Following store launch, we provide written SLA coverage for live crash/ANR telemetry (Crashlytics/Sentry), proactive compatibility updates for major iOS and Android releases, and iterative feature sprints."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://trendmasterakademi.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "App Master Mobile & AI Studio",
+          "item": "https://trendmasterakademi.com/en/mobile-app-studio/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <!-- Theme Stamp: Prevent FOUC -->
+    <script>
+    (function() { try {
+      var t=localStorage.getItem('tma_theme');
+      if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
+    } catch(e) {} })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BnW8XjTk.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-CoN0oTOz.js">
+    <link rel="modulepreload" crossorigin href="/assets/count-Dn2pEimD.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-azCru3dY.css">
+    <link rel="modulepreload" crossorigin href="/assets/AppMaster-C-w6qhZV.js">
+  <link rel="modulepreload" crossorigin href="/assets/arrow-right-WGwCG7D-.js">
+  <link rel="modulepreload" crossorigin href="/assets/chevron-down-CqZf2oQ-.js">
+  <link rel="modulepreload" crossorigin href="/assets/copy-B5pV0E4h.js">
+  <link rel="modulepreload" crossorigin href="/assets/refresh-cw-BCxv1HBr.js">
+  <link rel="modulepreload" crossorigin href="/assets/pageTitle-D8o4149J.js">
+  <link rel="modulepreload" crossorigin href="/assets/pageH1Data-DqLmbw0v.js">
+  <link rel="modulepreload" crossorigin href="/assets/employerMoneyPagesData-BRADmeGF.js">
+  <link rel="modulepreload" crossorigin href="/assets/CategorySosBanner-CnEDusGP.js">
+  <link rel="modulepreload" crossorigin href="/assets/sosCategoryData-B4Fhsc57.js">
+  <link rel="modulepreload" crossorigin href="/assets/ExecutiveFastTrackStrip-MghGS_oO.js">
+  <link rel="modulepreload" crossorigin href="/assets/numberGuard-5ejzgqgX.js">
+  </head>
+  <body class="bg-[var(--paper)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
+    <div id="root">
+    <div class="ssr-pre-render p-6 sm:p-12 max-w-5xl mx-auto text-[var(--ink)] font-sans">
+      <header class="mb-8 border-b border-[var(--rule)] pb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-mono">
+          <span class="text-[var(--accent)] font-semibold">TREND MASTER AKADEMI · SENIOR SOFTWARE ENGINEERING STUDIO</span>
+          <a href="/app-master/" hreflang="tr" class="text-[var(--accent)] hover:underline">TR Version →</a>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-semibold text-[var(--ink)] mb-3 tracking-tight">App Master — iOS, Android, Flutter Mobile App &amp; AI Studio</h1>
+        <nav class="flex flex-wrap gap-3 text-xs sm:text-sm font-mono text-[var(--accent)]">
+          <a href="/en/" class="hover:underline">Home</a>
+          <a href="/en/abandoned-codebase-rescue/" class="hover:underline">Abandoned Codebase Rescue</a>
+          <a href="/en/ai-code-takeover/" class="hover:underline">AI Code Takeover</a>
+          <a href="/en/agency-white-label/" class="hover:underline">Agency White-Label</a>
+          <a href="/en/custom-web-development/" class="hover:underline">Custom Web Studio</a>
+          <a href="/en/b2b-dealer-portal-custom-web/" class="hover:underline">B2B Dealer Portals</a>
+          <a href="/en/fintech-algorithmic-systems/" class="hover:underline">FinTech &amp; Algo</a>
+          <a href="/en/mql5-expert-advisor-development/" class="hover:underline">MQL5 EA Development</a>
+          <a href="/en/mobile-app-studio/" class="hover:underline">Mobile App Studio</a>
+          <a href="/en/app-store-rejection-rescue/" class="hover:underline">Store Rejection Rescue</a>
+          <a href="/en/izmir-custom-software-studio/" class="hover:underline">Izmir Studio</a>
+          <a href="/en/overview/" class="hover:underline">Services &amp; Model</a>
+          <a href="/en/diagnostic/" class="hover:underline">Diagnostic Catalog</a>
+          <a href="/en/post-mortems/" class="hover:underline">Post-Mortems</a>
+          <a href="/en/agency-kit/" class="hover:underline">Agency Kit</a>
+          <a href="/en/crash-test/" class="hover:underline">Crash Test</a>
+          <a href="/en/handover-audit/" class="hover:underline">Handover Audit</a>
+          <a href="/en/salvageability/" class="hover:underline">Salvageability Index</a>
+          <a href="/en/codebase-health/" class="hover:underline">Codebase Health</a>
+          <a href="/en/rescue-roi/" class="hover:underline">Rescue vs Rebuild</a>
+          <a href="/en/downtime-calc/" class="hover:underline">Downtime Calculator</a>
+          <a href="/en/outage-simulator/" class="hover:underline">Outage Simulator</a>
+          <a href="/en/triage/" class="hover:underline">Triage Simulator</a>
+          <a href="/en/tech-matrix/" class="hover:underline">Tech Matrix</a>
+          <a href="/en/sla/" class="hover:underline">SLA</a>
+          <a href="/en/radar/" class="hover:underline">Status Radar</a>
+          <a href="/en/glossary/" class="hover:underline">Glossary</a>
+          <a href="/en/about/" class="hover:underline">About</a>
+          <a href="/en/story/" class="hover:underline">Our Story</a>
+          <a href="/en/nda/" class="hover:underline">NDA Agreement</a>
+          <a href="/en/mutual-nda/" class="hover:underline">Mutual NDA</a>
+          <a href="/en/privacy/" class="hover:underline">Privacy</a>
+          <a href="/en/sos/" class="hover:underline">Emergency Support</a>
+          <a href="/en/blockchain-investigation/" class="hover:underline">Web3 Lab</a>
+        </nav>
+      </header>
+      <main class="space-y-6">
+        <h2 class="text-2xl font-bold text-[var(--ink)]">Not Just Another Mobile App; A Flagship Product Studio Built to Scale, Monetize, and Win on the App Store and Google Play.</h2>
+        <p class="text-[var(--ink-3)] text-lg leading-relaxed">TMA App Master is our dedicated flagship product and mobile engineering studio answering 100% of modern application needs: from productized MVPs and high-concurrency iOS, Android, and Flutter/React Native apps to AI-native consumer assistants, double-entry FinTech wallets, multi-sided courier/marketplace Super-Apps, and emergency rescue for rejected or stranded mobile codebases.</p>
+        
+    <div class="space-y-12">
+      <section class="space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[var(--r-control)] bg-[var(--accent-wash)] border border-[var(--accent)] text-[var(--accent)] text-xs font-mono font-semibold tracking-wider">
+          STUDIO FLAGSHIP · APP MASTER // iOS · ANDROID · FLUTTER · AI-NATIVE &amp; SUPER-APP STUDIO
+        </div>
+        <p class="text-base sm:text-lg text-[var(--ink-2)] leading-relaxed">
+          TMA App Master is our dedicated flagship product and mobile engineering studio answering 100% of modern application needs: from productized MVPs and high-concurrency iOS, Android, and Flutter/React Native apps to AI-native consumer assistants, double-entry FinTech wallets, multi-sided courier/marketplace Super-Apps, and emergency rescue for rejected or stranded mobile codebases.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <strong class="text-xs sm:text-sm font-serif text-[var(--ink)] block">100% Source Code &amp; Store Account Ownership</strong>
+              <p class="text-xs text-[var(--ink-2)]">Git repositories, Apple Developer and Google Play Console accounts, signing certificates (Keystore / Provisioning), and cloud backends are registered 100% under your legal entity from day one.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <strong class="text-xs sm:text-sm font-serif text-[var(--ink)] block">App Store &amp; Google Play Approval Compliance</strong>
+              <p class="text-xs text-[var(--ink-2)]">Architecture engineered for full compliance with Apple App Review (Guidelines 2.1, 3.1.1, 4.2, 5.1.1) and Google Play policies, plus a dedicated rescue desk for rejected apps.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <strong class="text-xs sm:text-sm font-serif text-[var(--ink)] block">60 FPS Native &amp; Flutter Performance</strong>
+              <p class="text-xs text-[var(--ink-2)]">Engineered across Swift, Kotlin, Flutter, and React Native (New Architecture / JSI) with zero memory leaks, zero UI jank/ANR, and 99.8%+ crash-free session stability.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <strong class="text-xs sm:text-sm font-serif text-[var(--ink)] block">Monetization Engine &amp; Growth Stack</strong>
+              <p class="text-xs text-[var(--ink-2)]">Delivered with RevenueCat, StoreKit 2, Google Play Billing, dynamic paywall A/B testing, deferred deep linking, and real-time product analytics wired in.</p>
+            </div>
+          
+        </div>
+      </section>
+
+      <section class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-3">
+        <span class="text-xs font-mono text-[var(--accent)] uppercase tracking-wider font-semibold">WHY A 'FLAGSHIP STUDIO' INSTEAD OF A STANDARD CATEGORY?</span>
+        <h2 class="text-xl sm:text-2xl font-serif font-bold text-[var(--ink)]">A Mobile Application Is Not Just Screen Design; It Is the Convergence of Device Hardware, Cloud Orchestration, Monetization, and Store Approval Management.</h2>
+        <p class="text-sm text-[var(--ink-2)] leading-relaxed">On the web, a bug can be patched on the server in seconds; in mobile, a flawed architecture gets stuck in App Store review for weeks, crashes on user devices (ANR/OOM), and tanks your store rating to 1 star while burning your acquisition budget. That is why App Master is positioned not as a routine sub-service, but as TMA's Flagship Product and Mobile Engineering Studio.</p><p class="text-sm text-[var(--ink-2)] leading-relaxed">We combine the productization discipline of premier mobile studios (such as Neon Apps, STRV, and Tapptitude) with TMA's deep backend, cybersecurity, FinTech, and crisis-rescue engineering core. Whether we are launching an AI-native subscription app globally, building an offline-first B2B field Super-App, or taking over a stranded mobile project rejected by Apple Review, you work directly with senior mobile and systems architects.</p>
+      </section>
+
+      <section id="sample-app-designs" class="space-y-4">
+        <span class="text-xs font-mono text-[var(--accent)] uppercase tracking-wider font-semibold block">
+          TMA APP MASTER · 6 SECTOR MOBILE APP CONCEPT & UI/UX VITRINE
+        </span>
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">
+          Representative Mobile App Concepts Built by Our Studio: Inspect Dual-Screen User Flows Visually
+        </h2>
+        <p class="text-xs text-[var(--ink-2)] leading-relaxed">
+          Architectural Transparency & Concept Disclosure: Because client engagements are protected under bilateral NDAs, we present our own ecosystem brands (TMA, Aven Psychology, AlgoTeknik) alongside independent sector concept designs (MuhasebePortal, Hukukcum, and Dietitian Pro).
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+            <img src="/images/app-concepts/tma-proje-merkezi.webp" alt="TMA App Master Client Project Hub Mobile App Concept" width="1440" height="960" loading="eager" decoding="async" class="w-full h-auto rounded-lg" />
+            <h3 class="text-base font-serif font-bold text-[var(--ink)]">01 · TMA App Master — Client Project Hub, Live Sprint Tracker (72%) &amp; Release Preview App</h3>
+            <p class="text-xs text-[var(--ink-2)]">Left Screen: Project kick-off workspace and deliverable scope. Right Screen: Sprint 04 (72%) Design → Engineering → QA → Release tracker and live v1.4 build preview.</p>
+          </article>
+          <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+            <img src="/images/app-concepts/aven-psikoloji-klinik.webp" alt="Aven Psychology Clinic and Telehealth Booking Mobile App Concept" width="1440" height="960" loading="eager" decoding="async" class="w-full h-auto rounded-lg" />
+            <h3 class="text-base font-serif font-bold text-[var(--ink)]">02 · Aven Psychology — Clinic, Specialist Counseling, Mood Journal &amp; Telehealth Booking App</h3>
+            <p class="text-xs text-[var(--ink-2)]">Left Screen: Daily mood check-in and upcoming clinical session card. Right Screen: In-person / Online mode toggle, available time slots, and appointment booking flow.</p>
+          </article>
+          <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+            <img src="/images/app-concepts/algoteknik-quant-desk.webp" alt="AlgoTeknik Quant Desk Algorithmic Market Analytics and Risk Control Mobile App Concept" width="1440" height="960" loading="lazy" decoding="async" class="w-full h-auto rounded-lg" />
+            <h3 class="text-base font-serif font-bold text-[var(--ink)]">03 · AlgoTeknik Quant Desk — Algorithmic Market Analytics, Signal Layers &amp; Risk Control App</h3>
+            <p class="text-xs text-[var(--ink-2)]">Left Screen: Live XAUUSD/NAS100/EURUSD market telemetry and active systems. Right Screen: Three-layer 01 Signal · 02 Execution · 03 Risk (1.0% cap) control architecture.</p>
+          </article>
+          <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+            <img src="/images/app-concepts/muhasebeportal-finans.webp" alt="Accounting Portal Mobile Invoicing and Cashflow Mobile App Concept" width="1440" height="960" loading="lazy" decoding="async" class="w-full h-auto rounded-lg" />
+            <h3 class="text-base font-serif font-bold text-[var(--ink)]">04 · Accounting Portal — Modern Mobile Bookkeeping, E-Invoicing &amp; Receivables App</h3>
+            <p class="text-xs text-[var(--ink-2)]">Left Screen: Clear monthly collections overview, pending receivables, and quick invoice actions. Right Screen: Paid/Pending invoice filters and instant PDF document preview.</p>
+          </article>
+          <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+            <img src="/images/app-concepts/hukukcum-dosya-takip.webp" alt="Legal Case Tracking and Contract Review Mobile App Concept" width="1440" height="960" loading="lazy" decoding="async" class="w-full h-auto rounded-lg" />
+            <h3 class="text-base font-serif font-bold text-[var(--ink)]">05 · Legal Client Portal — Transparent Case Tracking, Contract Review &amp; Messaging App</h3>
+            <p class="text-xs text-[var(--ink-2)]">Left Screen: Transparent case stage progression (Received → In Review → Completed). Right Screen: Milestone timeline, encrypted contract PDF viewer, and direct counsel messaging.</p>
+          </article>
+          <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+            <img src="/images/app-concepts/diyetisyen-uzmanim-saglik.webp" alt="Dietitian Pro Personalized Nutrition Plan and Hydration Tracking Mobile App Concept" width="1440" height="960" loading="lazy" decoding="async" class="w-full h-auto rounded-lg" />
+            <h3 class="text-base font-serif font-bold text-[var(--ink)]">06 · Dietitian Pro — Personalized Nutrition Plan, Meal &amp; Hydration Tracking App</h3>
+            <p class="text-xs text-[var(--ink-2)]">Left Screen: Daily meal card and 4/8 glass hydration tracker. Right Screen: Scheduled meal plan, specialist chat, and automated grocery checklist.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <span class="text-xs font-mono text-[var(--accent)] uppercase tracking-wider font-semibold block">
+          APP MASTER · INTERACTIVE APP SCOPE, TECH STACK &amp; TIMELINE SIMULATOR
+        </span>
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">Configure Your App Architecture: View Live Tech Stack, Squad Composition &amp; Delivery Estimate</h2>
+        <p class="text-sm text-[var(--ink-2)]">Select your target platform strategy and toggle the core feature modules your application requires. The simulator dynamically calculates the optimal architecture stack, engineering squad, and estimated delivery timeline.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+            <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">SECURITY &amp; IDENTITY</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">Biometric Auth, Passkeys (FIDO2) &amp; OAuth2 (Apple/Google)</h3>
+              <p class="text-xs font-mono text-[var(--ink-3)]">Keychain / Keystore · Passkeys · JWT Refresh Rotation</p>
+              <p class="text-xs text-[var(--ink-2)]">Mandatory 'Sign in with Apple' compliance, FaceID/TouchID hardware lock, and theft-resilient token rotation architecture.</p>
+            </article>
+          
+            <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">MONETIZATION &amp; IAP</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">Monetization Engine: RevenueCat, StoreKit 2, IAP &amp; Dynamic Paywalls</h3>
+              <p class="text-xs font-mono text-[var(--ink-3)]">RevenueCat · StoreKit 2 · Google Play Billing v7</p>
+              <p class="text-xs text-[var(--ink-2)]">Free trials, promo offers, server-side receipt validation webhooks, and remotely configurable A/B tested paywall screens.</p>
+            </article>
+          
+            <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">ARTIFICIAL INTELLIGENCE &amp; RAG</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">AI-Native Layer: LLM Streaming, Voice Assistant &amp; Vision Analysis</h3>
+              <p class="text-xs font-mono text-[var(--ink-3)]">SSE Token Streaming · OpenAI/Claude/Gemini · Vector RAG</p>
+              <p class="text-xs text-[var(--ink-2)]">Sub-second token-by-token streaming responses, voice-to-text pipelines, camera image analysis, and per-user token budget guards.</p>
+            </article>
+          
+            <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">FINANCE &amp; PAYMENTS</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">FinTech Checkout, 3D Secure Gateway &amp; Double-Entry Wallet</h3>
+              <p class="text-xs font-mono text-[var(--ink-3)]">Stripe / Adyen / Local PSP · Double-Entry Ledger · Idempotency</p>
+              <p class="text-xs text-[var(--ink-2)]">Tokenized card vaulting, marketplace split payouts, idempotent payment execution preventing double charges, and an auditable ledger.</p>
+            </article>
+          
+            <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">LOCATION &amp; LOGISTICS</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">Live Maps, Background GPS Tracking &amp; Geospatial Matching</h3>
+              <p class="text-xs font-mono text-[var(--ink-3)]">Mapbox / Google Maps SDK · PostGIS / Redis Geo</p>
+              <p class="text-xs text-[var(--ink-2)]">Battery-optimized background location tracking, live courier/fleet map rendering, and proximity-based dispatch matching.</p>
+            </article>
+          
+            <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">REAL-TIME COMMS</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">Real-Time Chat (WebSocket), Voice/Video Rooms &amp; Smart Push</h3>
+              <p class="text-xs font-mono text-[var(--ink-3)]">WebSocket · WebRTC / LiveKit · APNs &amp; FCM Push</p>
+              <p class="text-xs text-[var(--ink-2)]">Instant messaging with read receipts, rich media sharing, live audio/video rooms, and behavior-triggered push notification queues.</p>
+            </article>
+          
+            <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">HARDWARE &amp; OFFLINE</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">Offline-First Local Database &amp; Hardware (BLE / NFC / Barcode)</h3>
+              <p class="text-xs font-mono text-[var(--ink-3)]">SQLite / Drift CRDT · CoreBluetooth · NFC / Camera</p>
+              <p class="text-xs text-[var(--ink-2)]">Uninterrupted offline operation via local SQLite/Drift storage, conflict-free delta sync upon reconnection, and IoT/BLE device pairing.</p>
+            </article>
+          
+            <article class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">OPERATIONS &amp; GROWTH</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">Web Operations Console (CMS/Dispatch) &amp; Growth Analytics</h3>
+              <p class="text-xs font-mono text-[var(--ink-3)]">React Admin Console · Mixpanel / Amplitude · Deep Linking</p>
+              <p class="text-xs text-[var(--ink-2)]">Full-featured web dashboard to manage users, orders, push campaigns, and in-app content alongside cohort retention analytics.</p>
+            </article>
+          
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <span class="text-xs font-mono text-[var(--tint-danger-ink)] uppercase tracking-wider font-semibold block">
+          APP MASTER · STORE APPROVAL & MOBILE CODE RESCUE DESK
+        </span>
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">
+          Rescue Playbooks for App Store Rejections and Stranded Mobile Codebases
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">STORE RESCUE #01 · GUIDELINE 2.1 &amp; 4.2</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Apple Guideline 2.1 (Performance / Crash) &amp; 4.2 (Minimum Functionality) Rejection</h3>
+              <p class="text-xs text-[var(--ink-2)]">Your app was rejected by Apple Review citing 'crash on launch / IPv6 network failure' or 'repackaged website / insufficient native functionality' (WebView wrapper), halting your launch.</p>
+              <p class="text-xs font-medium text-[var(--ink)]">We symbolicate device crash logs (dSYM / Crashlytics) to isolate root causes, replace sluggish WebView bottlenecks with true native UI components, biometric auth, offline caching, and native push layers, and submit with a formal engineering review brief.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">STORE RESCUE #02 · GUIDELINE 3.1.1 &amp; 5.1.1</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">In-App Purchase (IAP), Subscription Billing &amp; Data Privacy Rejection</h3>
+              <p class="text-xs text-[var(--ink-2)]">Rejected for routing digital purchases through external checkout links, broken 'Restore Purchases' flows, missing Account Deletion endpoints, or improper App Tracking Transparency (ATT) prompts.</p>
+              <p class="text-xs font-medium text-[var(--ink)]">We wire compliant StoreKit 2, Google Play Billing v7, and RevenueCat server webhooks, implement mandatory end-to-end Account &amp; Data Deletion APIs, and align ATT permission flows with Apple Review standards.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">STORE RESCUE #03 · CODE TAKEOVER</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Takeover of Abandoned, Freelancer-Stalled, or AI-Generated Mobile Codebases</h3>
+              <p class="text-xs text-[var(--ink-2)]">Your previous developer walked away or code generated via Cursor / FlutterFlow / React Native fails to compile, CocoaPods / Gradle dependencies are broken, and no signed IPA / AAB can be produced.</p>
+              <p class="text-xs font-medium text-[var(--ink)]">We run a 12-point architectural audit, repair broken native bridges, upgrade deprecated SDKs, refactor tangled state management, and establish automated Fastlane / Codemagic CI/CD pipelines deploying straight to TestFlight and Google Play.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">STORE RESCUE #04 · ANR &amp; CRASH REMEDIATION</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Live Production UI Freezes (ANR), Memory Leaks (OOM) &amp; Battery Drain</h3>
+              <p class="text-xs text-[var(--ink-2)]">Your live app slows down as user volume grows, lists stutter while scrolling, camera or map views overheat devices and crash (Out-Of-Memory), dragging down your store rating.</p>
+              <p class="text-xs font-medium text-[var(--ink)]">Using Xcode Instruments and Android Studio Profiler, we eliminate main-thread blocking calls, close leaking streams/listeners, optimize image memory buffers, and restore locked 60 FPS rendering.</p>
+            </article>
+          
+        </div>
+      </section>
+
+      
+      <section class="space-y-4">
+        <span class="text-xs font-mono text-[var(--tint-info-ink)] uppercase tracking-wider font-semibold block">MILESTONE 2 · 60-SECOND CTO TECH STACK DECISION ENGINE</span>
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">Native (Swift/Kotlin), Flutter, or React Native? Find Your Optimal Stack in 3 Questions</h2>
+        <p class="text-sm text-[var(--ink-2)]">Picking the wrong mobile stack often forces a costly ground-up rewrite six months after launch. Select your project parameters below to compute the optimal engineering stack and Total Cost of Ownership (TCO) advantage:</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--tint-ok-ink)] font-semibold">RECOMMENDED STACK · 96% ARCHITECTURAL FIT</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Flutter (Impeller 60/120 FPS) + Custom Swift/Kotlin Platform Channels</h3>
+              <p class="text-xs font-mono text-[var(--accent)]">38% – 42% Development &amp; Long-Term Maintenance Savings</p>
+              <p class="text-xs text-[var(--ink-2)]">Delivers pixel-perfect 60/120 FPS rendering on both iOS and Android from a single unified codebase, while leveraging custom Swift and Kotlin native bridges for Bluetooth LE, background GPS, FaceID, and StoreKit 2.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--tint-ok-ink)] font-semibold">RECOMMENDED STACK · 95% ARCHITECTURAL FIT</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">React Native (New Architecture / JSI &amp; Fabric) + TypeScript Ecosystem</h3>
+              <p class="text-xs font-mono text-[var(--accent)]">Up to 45% Shared Business Logic with Your Web/TypeScript Stack</p>
+              <p class="text-xs text-[var(--ink-2)]">Shares validation schemas, state models, and TypeScript logic with your web platform while rendering true native UI via React Native's synchronous JSI/Fabric architecture—plus instant Over-The-Air (OTA) updates.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--tint-ok-ink)] font-semibold">RECOMMENDED STACK · 99% HARDWARE &amp; SECURITY FIT</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">100% Pure Native Dual Stack: SwiftUI (iOS) + Kotlin Jetpack Compose (Android)</h3>
+              <p class="text-xs font-mono text-[var(--accent)]">Maximum Hardware Throughput, Lowest Memory Footprint &amp; Bank-Grade Hardening</p>
+              <p class="text-xs text-[var(--ink-2)]">Engineered directly in Apple and Google's native languages with zero abstraction layer—ideal for intensive camera/audio DSP, ARKit/Metal shaders, deep watchOS/Live Activities, or regulated institutional FinTech apps.</p>
+            </article>
+          
+        </div>
+      </section>
+      
+
+      
+      <section class="space-y-4">
+        <span class="text-xs font-mono text-[var(--accent)] uppercase tracking-wider font-semibold block">MILESTONE 2 · APP STORE &amp; GOOGLE PLAY PRE-FLIGHT APPROVAL RADAR</span>
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">Is Your App Ready to Pass Store Review on the First Submission? (8 Critical Checks)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">Guideline 4.8</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">Mandatory 'Sign in with Apple' Parity</h3>
+              <p class="text-xs text-[var(--ink-2)]">If your app offers Google or any third-party social login, Apple strictly requires 'Sign in with Apple' with equal visual prominence.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">Guideline 5.1.1(v)</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">In-App Account &amp; Data Deletion Endpoint</h3>
+              <p class="text-xs text-[var(--ink-2)]">Apps supporting account creation must allow users to permanently delete their account and associated data directly inside the app without emailing support.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">Guideline 3.1.1</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">Native In-App Purchase (IAP) &amp; 'Restore Purchases' Flow</h3>
+              <p class="text-xs text-[var(--ink-2)]">Digital subscriptions and features unlocked inside the app must use StoreKit / Play Billing and include a verified 'Restore Purchases' action.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">Guideline 5.1.2</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">App Tracking Transparency (ATT) &amp; PrivacyInfo.xcprivacy Manifest</h3>
+              <p class="text-xs text-[var(--ink-2)]">All third-party SDKs and Required Reason APIs must be declared in a signed PrivacyInfo.xcprivacy manifest for iOS submissions.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">Guideline 2.1</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">IPv6 Network Compatibility, Cold-Start Speed &amp; Zero Launch Crashes</h3>
+              <p class="text-xs text-[var(--ink-2)]">Apple tests builds on IPv6-only networks across iPhone and iPad; white-screen freezes or unhandled exceptions on launch trigger immediate rejection.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">Guideline 4.2</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">True Native Functionality (No Bare WebView Wrappers)</h3>
+              <p class="text-xs text-[var(--ink-2)]">Apps that merely wrap a mobile website inside a WebView are rejected; native navigation, offline resilience, and device integrations are required.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">Guideline 5.1.1</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">Explicit Camera, Location &amp; Microphone Purpose Strings</h3>
+              <p class="text-xs text-[var(--ink-2)]">Generic permission prompts are rejected; Info.plist strings must clearly explain the exact user-facing feature consuming the sensor data.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">App Review Note</span>
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">Active Reviewer Demo Account, OTP Bypass &amp; Hardware Walkthrough Video</h3>
+              <p class="text-xs text-[var(--ink-2)]">Apps gated by SMS OTP or physical Bluetooth hardware must provide dedicated reviewer credentials and a recorded hardware demonstration.</p>
+            </div>
+          
+        </div>
+      </section>
+      
+
+      
+      <section class="space-y-4">
+        <span class="text-xs font-mono text-[var(--tint-ok-ink)] uppercase tracking-wider font-semibold block">MILESTONE 3 · MONETIZATION ENGINE, REVENUECAT &amp; PAYWALL FUNNEL SIMULATOR</span>
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">Simulate Your App Revenue Engine: Subscriptions, Paywall Lift &amp; Store Commission Shield</h2>
+        <p class="text-sm text-[var(--ink-2)]">Building an app is only half the equation; engineering a high-converting monetization funnel determines long-term profitability. Select your target Monthly Active Users (MAU), monetization model, and commission tier to simulate how TMA's RevenueCat and Paywall architecture impacts net revenue:</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">RevenueCat + StoreKit 2 Subscriptions</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">AI &amp; SaaS Subscription Model (Weekly / Annual Plans + 3-Day Trial)</h3>
+              <p class="text-xs text-[var(--ink-2)]">Dynamic paywall A/B testing, automated trial-expiration push reminders, and involuntary churn recovery via Billing Grace Period webhooks.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">3D Secure + Sub-Merchant Take Rate</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Two-Sided Marketplace &amp; Service Take-Rate Model (Split Payouts)</h3>
+              <p class="text-xs text-[var(--ink-2)]">Direct payment processing via 3D Secure gateways and Apple/Google Pay for physical goods, courier delivery, and real-world bookings without 30% digital store tax.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">Consumable IAP + Web Checkout</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Freemium + Consumable Credits &amp; Web-to-App Hybrid Funnel</h3>
+              <p class="text-xs text-[var(--ink-2)]">Acquires users via web checkout at low payment gateway fees and seamlessly authenticates them inside the mobile app via Deferred Deep Linking.</p>
+            </article>
+          
+        </div>
+      </section>
+      
+
+      
+      <section class="space-y-4">
+        <span class="text-xs font-mono text-[var(--accent)] uppercase tracking-wider font-semibold block">MILESTONE 3 · LIVE PERFORMANCE, 60 FPS &amp; TELEMETRY BENCHMARK LAB</span>
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">Standard Mobile Build vs. TMA App Master Engineering Benchmarks</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--tint-ok-ink)] font-semibold">COLD START TIME · 4.4x Faster Cold Launch</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">&lt; 0.85 Seconds (Instant UI)</h3>
+              <p class="text-xs text-[var(--ink-2)]">We defer non-critical SDK initializations off the main thread and apply Android Baseline Profiles alongside iOS dylib/shader warm-up to render the first interactive frame in milliseconds.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--tint-ok-ink)] font-semibold">UI FRAME RATE &amp; SCROLL SMOOTHNESS · Zero UI Jank / Zero ANR</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Locked 60 / 120 FPS ProMotion</h3>
+              <p class="text-xs text-[var(--ink-2)]">Heavy JSON parsing, cryptography, and local database queries are offloaded to background Isolates, Coroutines, and GCD queues so the UI thread never drops a frame.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--tint-ok-ink)] font-semibold">CRASH-FREE SESSION STABILITY · Above Store Vitals Threshold</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">99.94%+ Institutional Stability</h3>
+              <p class="text-xs text-[var(--ink-2)]">We enforce strict image buffer downsampling, eliminate unclosed stream/listener memory leaks, and wire automated dSYM/Proguard symbolication into Sentry and Crashlytics.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--tint-ok-ink)] font-semibold">BATTERY &amp; NETWORK EFFICIENCY · Smart Background Delta Sync</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">38% Lower Battery Footprint</h3>
+              <p class="text-xs text-[var(--ink-2)]">Replaces naive continuous polling with motion-triggered location coalescing, compact binary payloads (Protobuf/WebSocket), and local SQLite delta caching.</p>
+            </article>
+          
+        </div>
+      </section>
+      
+
+      <section class="space-y-4">
+        <span class="text-xs font-mono text-[var(--accent)] uppercase tracking-wider font-semibold block">APP MASTER · WHY CHOOSE TMA'S FLAGSHIP APPLICATION STUDIO?</span>
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">Standard Mobile Agency / Template App vs. TMA App Master Flagship Studio</h2>
+        <p class="text-sm text-[var(--ink-2)]">The most expensive mistake in mobile development is hiring teams that only draw screens without mastering backend concurrency, store review policies, and subscription monetization:</p>
+        <div class="space-y-2">
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">Architectural Core &amp; Frame Rate</h3>
+              <p class="text-xs text-[var(--ink-2)]"><strong>Standard Mobile Agency / No-Code Template:</strong> Generic templates, sluggish WebView wrappers, stuttering scroll views, and high memory consumption.</p>
+              <p class="text-xs text-[var(--tint-ok-ink)] font-medium"><strong>TMA App Master Flagship Studio:</strong> Bespoke Swift, Kotlin, Flutter, and React Native (New Architecture) delivering locked 60 FPS and 99.8%+ crash-free stability.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">Monetization Engine &amp; Subscriptions</h3>
+              <p class="text-xs text-[var(--ink-2)]"><strong>Standard Mobile Agency / No-Code Template:</strong> Fragile checkout forms lacking server-side receipt webhooks, renewal handling, or grace-period recovery.</p>
+              <p class="text-xs text-[var(--tint-ok-ink)] font-medium"><strong>TMA App Master Flagship Studio:</strong> RevenueCat, StoreKit 2, dynamic Paywall A/B testing, and institutional double-entry wallet/payment ledgers.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">App Store &amp; Google Play Approval</h3>
+              <p class="text-xs text-[var(--ink-2)]"><strong>Standard Mobile Agency / No-Code Template:</strong> Trial-and-error submissions resulting in weeks of delay over Guideline 2.1, 3.1.1, or 4.2 rejections.</p>
+              <p class="text-xs text-[var(--tint-ok-ink)] font-medium"><strong>TMA App Master Flagship Studio:</strong> Built for Apple and Google compliance from day one, backed by senior engineers who handle review appeals directly.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">Backend Concurrency &amp; Real-Time Scale</h3>
+              <p class="text-xs text-[var(--ink-2)]"><strong>Standard Mobile Agency / No-Code Template:</strong> Under-engineered APIs that buckle under the first 500 concurrent users with weak authentication.</p>
+              <p class="text-xs text-[var(--tint-ok-ink)] font-medium"><strong>TMA App Master Flagship Studio:</strong> High-throughput Node.js/Go/Python microservices, WebSocket streaming, Redis caching, and hardened API security.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">CI/CD, Release Automation &amp; Ownership</h3>
+              <p class="text-xs text-[var(--ink-2)]"><strong>Standard Mobile Agency / No-Code Template:</strong> Manual builds on a freelancer's laptop; project becomes unbuildable when the developer leaves.</p>
+              <p class="text-xs text-[var(--tint-ok-ink)] font-medium"><strong>TMA App Master Flagship Studio:</strong> Automated Fastlane / GitHub Actions pipelines to TestFlight &amp; Play Console, 100% client-owned accounts, and full handover docs.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1">
+              <h3 class="text-sm font-serif font-bold text-[var(--ink)]">Post-Launch Evolution &amp; Rescue Power</h3>
+              <p class="text-xs text-[var(--ink-2)]"><strong>Standard Mobile Agency / No-Code Template:</strong> Radio silence after handover; app breaks on the next major iOS or Android OS update.</p>
+              <p class="text-xs text-[var(--tint-ok-ink)] font-medium"><strong>TMA App Master Flagship Studio:</strong> Written SLA commitments, live crash/ANR telemetry monitoring, and proactive OS upgrade maintenance.</p>
+            </div>
+          
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-semibold font-serif text-[var(--ink)] tracking-tight">
+          12 End-to-End Mobile Engineering Disciplines in App Master
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">#01 · PRODUCT ARCHITECTURE &amp; UX</span>
+              <h3 class="text-base font-semibold font-serif text-[var(--ink)]">Productized MVP, Conversion UX Flows &amp; Interactive Prototyping</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Pre-code architectural blueprints covering acquisition funnels, onboarding flows, paywall triggers, and complete state matrices (loading, empty, offline, error).</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">#02 · NATIVE iOS ENGINEERING</span>
+              <h3 class="text-base font-semibold font-serif text-[var(--ink)]">Swift, SwiftUI &amp; Deep Apple Ecosystem Integration</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Pure native performance across iOS, iPadOS, and watchOS utilizing Swift/SwiftUI, WidgetKit, Live Activities (Dynamic Island), Apple Pay, StoreKit 2, and CoreBluetooth.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">#03 · NATIVE ANDROID ENGINEERING</span>
+              <h3 class="text-base font-semibold font-serif text-[var(--ink)]">Kotlin, Jetpack Compose &amp; Hardware Optimization</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Crash-free Android engineering across diverse OEM skins and form factors, engineered for strict background battery limits and Google Play compliance.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">#04 · CROSS-PLATFORM CORE</span>
+              <h3 class="text-base font-semibold font-serif text-[var(--ink)]">Flutter &amp; React Native (New Architecture) Unified Codebase</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">60/120 FPS rendering on both iOS and Android from a single codebase, seamlessly bridged to custom Swift and Kotlin native modules (Platform Channels / JSI).</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">#05 · AI-NATIVE MOBILE STACK</span>
+              <h3 class="text-base font-semibold font-serif text-[var(--ink)]">Real-Time LLM Streaming, Voice/Vision AI &amp; On-Device Models</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Low-latency token streaming with OpenAI, Anthropic, and Gemini, real-time WebRTC voice conversations, camera vision pipelines, and vector RAG memory.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">#06 · MONETIZATION &amp; GROWTH</span>
+              <h3 class="text-base font-semibold font-serif text-[var(--ink)]">RevenueCat, Subscription Funnels, Paywall A/B &amp; Attribution</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">In-app purchases (IAP), subscription lifecycle webhooks, trial conversion optimization, AppsFlyer/Adjust attribution, and deferred deep linking.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">#07 · FINTECH &amp; MOBILE SECURITY</span>
+              <h3 class="text-base font-semibold font-serif text-[var(--ink)]">Passkeys, Biometric Auth, SSL Pinning &amp; Keystore Hardening</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Secure Enclave/Keystore key storage, SSL certificate pinning against MITM attacks, Jailbreak/Root detection, and binary obfuscation for financial-grade apps.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">#08 · LOCATION, MAPS &amp; REAL-TIME</span>
+              <h3 class="text-base font-semibold font-serif text-[var(--ink)]">Background GPS, Live Fleet/Courier Tracking &amp; WebSockets</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Battery-conscious background location services, smooth real-time vehicle/courier rendering on custom maps, geofencing, and sub-second WebSocket sync.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">#09 · OFFLINE-FIRST &amp; IOT/HARDWARE</span>
+              <h3 class="text-base font-semibold font-serif text-[var(--ink)]">Local-First Offline Sync &amp; Bluetooth LE / NFC Bridges</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Uninterrupted field operation over local SQLite/Drift databases, conflict-free delta synchronization upon reconnect, and custom BLE/NFC hardware protocols.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">#10 · HIGH-CONCURRENCY MOBILE BACKEND</span>
+              <h3 class="text-base font-semibold font-serif text-[var(--ink)]">Microservice APIs, Push Orchestration &amp; Media Pipelines</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Resilient REST/gRPC/GraphQL gateways tailored for mobile clients, high-throughput APNs/FCM notification queues, and CDN-backed video/image processing.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">#11 · DEVOPS, CI/CD &amp; RELEASE PIPELINES</span>
+              <h3 class="text-base font-semibold font-serif text-[var(--ink)]">Fastlane, TestFlight, Play Console &amp; OTA Config Pipelines</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Automated build, code-signing, and deployment pipelines to TestFlight and Google Play Internal Testing on every Git push, paired with remote feature flags.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">#12 · STORE APPROVAL &amp; CODE RESCUE</span>
+              <h3 class="text-base font-semibold font-serif text-[var(--ink)]">App Store / Play Store Rejection Remediation &amp; Code Takeover</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Forensic remediation of rejected submissions under Apple and Google guidelines, plus stabilization and release of stranded or broken mobile codebases.</p>
+            </article>
+          
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-semibold font-serif text-[var(--ink)] tracking-tight">
+          How the App Master Studio Operates (4-Phase Transparent Delivery)
+        </h2>
+        <div class="space-y-4 pt-2">
+          
+            <div class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] flex flex-col sm:flex-row items-start gap-4">
+              <div class="w-8 h-8 rounded-[var(--r-control)] bg-[var(--accent-wash)] border border-[var(--accent)] text-[var(--accent)] font-mono font-bold text-sm flex items-center justify-center flex-shrink-0">
+                01
+              </div>
+              <div class="space-y-1.5 flex-1">
+                <h3 class="text-base sm:text-lg font-semibold font-serif text-[var(--ink)]">Mutual NDA, Product Discovery, Screen Architecture &amp; Store Strategy</h3>
+                <p class="text-sm text-[var(--ink-2)] leading-relaxed">Under a signed bilateral NDA, we lock down your target user funnel, monetization model (subscriptions, marketplace split, B2B licensing), and Apple/Google store compliance requirements into a written technical specification.</p>
+              </div>
+            </div>
+          
+            <div class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] flex flex-col sm:flex-row items-start gap-4">
+              <div class="w-8 h-8 rounded-[var(--r-control)] bg-[var(--accent-wash)] border border-[var(--accent)] text-[var(--accent)] font-mono font-bold text-sm flex items-center justify-center flex-shrink-0">
+                02
+              </div>
+              <div class="space-y-1.5 flex-1">
+                <h3 class="text-base sm:text-lg font-semibold font-serif text-[var(--ink)]">Agile Mobile + Backend Sprints &amp; Weekly TestFlight / APK Builds</h3>
+                <p class="text-sm text-[var(--ink-2)] leading-relaxed">Zero months of dark waiting. From the earliest milestones, you install signed builds directly onto your own iPhone and Android devices via TestFlight and Google Play Internal Testing.</p>
+              </div>
+            </div>
+          
+            <div class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] flex flex-col sm:flex-row items-start gap-4">
+              <div class="w-8 h-8 rounded-[var(--r-control)] bg-[var(--accent-wash)] border border-[var(--accent)] text-[var(--accent)] font-mono font-bold text-sm flex items-center justify-center flex-shrink-0">
+                03
+              </div>
+              <div class="space-y-1.5 flex-1">
+                <h3 class="text-base sm:text-lg font-semibold font-serif text-[var(--ink)]">Performance Hardening, Security Audit &amp; Monetization Verification</h3>
+                <p class="text-sm text-[var(--ink-2)] leading-relaxed">We verify 60 FPS UI smoothness, run memory-leak profiling, simulate degraded network (3G/Offline) transitions, validate Sandbox subscription edge cases, and harden API endpoints.</p>
+              </div>
+            </div>
+          
+            <div class="p-6 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] flex flex-col sm:flex-row items-start gap-4">
+              <div class="w-8 h-8 rounded-[var(--r-control)] bg-[var(--accent-wash)] border border-[var(--accent)] text-[var(--accent)] font-mono font-bold text-sm flex items-center justify-center flex-shrink-0">
+                04
+              </div>
+              <div class="space-y-1.5 flex-1">
+                <h3 class="text-base sm:text-lg font-semibold font-serif text-[var(--ink)]">App Store &amp; Google Play Launch, 100% IP Handover &amp; Growth Telemetry</h3>
+                <p class="text-sm text-[var(--ink-2)] leading-relaxed">We manage the full App Store and Google Play submission through approval, hand over 100% of repositories, signing keys, and store accounts to your organization, and transition into live telemetry monitoring.</p>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+
+      
+      <section class="space-y-4">
+        <span class="text-xs font-mono text-[var(--accent)] uppercase tracking-wider font-semibold block">MILESTONE 4 · INTERACTIVE SPRINT, CI/CD &amp; 100% HANDOVER PROTOCOL</span>
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">From Concept to App Store Approval and 100% IP Ownership: Our 4-Phase Engineering Pipeline</h2>
+        <p class="text-sm text-[var(--ink-2)]">We eliminate months of black-box waiting. Click through the phases below to inspect the concrete engineering deliverables, TestFlight / Play Console release gates, and ownership guarantees you receive at every stage:</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">PHASE 01 · DISCOVERY &amp; SPEC · Sprint 1 · Zero-Surprise Architectural Lock</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Mutual NDA, Product Architecture, Interactive Figma &amp; Store Compliance Spec</h3>
+              <p class="text-xs text-[var(--ink-2)]">Before writing a single line of code, we lock down every screen state (empty, loading, offline, error), database schema, RevenueCat/checkout funnel, and Apple/Google review requirement into a written technical specification.</p>
+              <p class="text-xs font-mono text-[var(--tint-ok-ink)]">Git Organization, Apple Developer &amp; Google Play Console Provisioned Under Client Legal Entity</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">PHASE 02 · AGILE SPRINTS &amp; TESTFLIGHT · Weekly Live Builds · TestFlight &amp; Play Internal</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Agile Mobile + Backend Sprints &amp; Weekly Signed Device Builds</h3>
+              <p class="text-xs text-[var(--ink-2)]">Zero dark development. At the end of every sprint, our Fastlane / GitHub Actions pipeline delivers a signed build straight to your iPhone and Android device so you test real progress first-hand.</p>
+              <p class="text-xs font-mono text-[var(--tint-ok-ink)]">Automated Unit/Integration Tests + Static Analysis + Fastlane Auto-Signing</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">PHASE 03 · 60 FPS QA &amp; MONETIZATION AUDIT · Zero Memory Leaks · Zero Launch Crashes</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Performance Profiling, Security Hardening &amp; Sandbox Monetization QA</h3>
+              <p class="text-xs text-[var(--ink-2)]">Prior to store submission, we subject the build to harsh field conditions: degraded 3G/offline transitions, 10,000+ item scroll stress tests, StoreKit 2 / Play Billing renewal edge cases, and API penetration checks.</p>
+              <p class="text-xs font-mono text-[var(--tint-ok-ink)]">Crash-Free &gt; 99.9% Gate + IPv6 Simulation Pass + Signed PrivacyInfo.xcprivacy</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">PHASE 04 · STORE LAUNCH &amp; 100% HANDOVER · Store Approval · 100% Code &amp; Key Handover</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">App Store &amp; Google Play Launch, ASO Setup &amp; Full IP Handover</h3>
+              <p class="text-xs text-[var(--ink-2)]">We manage the entire App Store and Google Play review submission, reviewer notes, and demo walkthrough videos until your app is 'Ready for Sale'—then hand over 100% of repositories and signing keys.</p>
+              <p class="text-xs font-mono text-[var(--tint-ok-ink)]">Staged Store Rollout (1% -&gt; 10% -&gt; 100%) + Live Vitals Telemetry Alerting</p>
+            </article>
+          
+        </div>
+      </section>
+      
+
+      
+      <section class="space-y-4">
+        <span class="text-xs font-mono text-[var(--tint-ok-ink)] uppercase tracking-wider font-semibold block">MILESTONE 4 &amp; 5 · ASO GROWTH, CI/CD AUTOMATION &amp; SPIN-OFF HANDOVER ARCHITECTURE</span>
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">Post-Launch Store Dominance: ASO, Staged Rollouts &amp; 99.94% Crash-Free SLA</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">01 · ASO &amp; STORE CONVERSION VITRINE</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">App Store Optimization (ASO) &amp; Smart Rating (4.8+ Stars) Engine</h3>
+              <p class="text-xs text-[var(--ink-2)]">Native SKStoreReviewController / In-App Review prompts triggered at peak user satisfaction moments, localized store metadata across 15+ languages, and high-converting screenshot sets.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">02 · FASTLANE CI/CD &amp; OTA RELEASES</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">One-Click Store Deployment &amp; Remote Feature Flags</h3>
+              <p class="text-xs text-[var(--ink-2)]">Cloud-based Fastlane / GitHub Actions build pipelines independent of developer laptops, paired with Remote Config feature flags and staged rollouts (1% -&gt; 10% -&gt; 100%).</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">03 · 24/7 CRASH-FREE &amp; OS UPGRADE SLA</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Live Telemetry Radar &amp; Proactive iOS / Android OS Upgrade Shield</h3>
+              <p class="text-xs text-[var(--ink-2)]">Ahead of every annual iOS and Android major release, we update deprecated SDKs and APIs proactively while monitoring Sentry and Crashlytics symbolicated stack traces in real time.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">04 · 100% IP &amp; IN-HOUSE TEAM HANDOVER</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Zero Vendor Lock-In &amp; Internal Engineering Onboarding Protocol</h3>
+              <p class="text-xs text-[var(--ink-2)]">Delivered with Clean Architecture and complete Architecture Decision Records (ADRs). Whenever you build an internal mobile team, our architects onboard your engineers via pair programming.</p>
+            </article>
+          
+        </div>
+      </section>
+      
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">
+          NDA-Redacted Mobile Architecture Case Studies
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">AI-NATIVE CONSUMER APP · iOS &amp; ANDROID · Greenfield Global Launch · RevenueCat &amp; LLM</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">End-to-End Engineering and Store Approval of a Multilingual Voice &amp; Vision AI Assistant</h3>
+              <p class="text-xs font-mono text-[var(--ink-3)]">Flutter · Swift/Kotlin Native Bridge · OpenAI Realtime/SSE · RevenueCat · StoreKit 2</p>
+              <p class="text-xs text-[var(--ink-2)]"><strong>Bottleneck:</strong> The venture's earlier outsourced prototype suffered from 4+ second voice latency, lost user entitlements on subscription renewals, and faced repeated Apple Guideline 2.1 and 3.1.1 rejections.</p>
+              <p class="text-xs text-[var(--ink-2)]"><strong>App Master Architecture:</strong> We re-architected the client around low-latency WebSocket/SSE streaming, hardened the subscription engine with RevenueCat and StoreKit 2 server webhooks, and built dynamic paywalls with one-tap purchase restoration.</p>
+              <p class="text-xs font-medium text-[var(--ink)]"><strong>Outcome:</strong> Approved on the first submission to both App Store and Google Play, achieving a 99.94% crash-free rate, a 4.8 store rating, and 14%+ trial-to-paid conversion.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">TWO-SIDED MARKETPLACE &amp; FLEET LOGISTICS · Customer App + Courier App + Web Console</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Rapid Delivery Ecosystem with Live Map Tracking, Background GPS &amp; Split Payments</h3>
+              <p class="text-xs font-mono text-[var(--ink-3)]">React Native (New Arch) · Go Geo-Engine · Mapbox SDK · Redis Geo · Split Payment API</p>
+              <p class="text-xs text-[var(--ink-2)]"><strong>Bottleneck:</strong> The existing courier app stopped transmitting coordinates whenever the screen locked, freezing couriers on customer maps and delaying push notifications by up to 10 minutes during peak hours.</p>
+              <p class="text-xs text-[var(--ink-2)]"><strong>App Master Architecture:</strong> We engineered battery-safe native background location bridges for iOS and Android, streamed coordinate deltas via Redis Geo and WebSockets, and integrated 3D Secure split sub-merchant payouts.</p>
+              <p class="text-xs font-medium text-[var(--ink)]"><strong>Outcome:</strong> Location accuracy tightened to under 4 meters, courier battery drain dropped by 38%, and peak-hour order bursts ran with zero downtime.</p>
+            </article>
+          
+            <article class="p-5 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-2">
+              <span class="text-xs font-mono text-[var(--accent)] font-semibold">ENTERPRISE B2B SUPER-APP · OFFLINE-FIRST · iPadOS &amp; Android Field Terminal · ERP Bridge</span>
+              <h3 class="text-base font-serif font-bold text-[var(--ink)]">Offline-Synchronized Mobile Warehouse &amp; Field Operations Terminal</h3>
+              <p class="text-xs font-mono text-[var(--ink-3)]">Flutter · SQLite/Drift CRDT · Bluetooth LE Barcode · Enterprise ERP gRPC/REST</p>
+              <p class="text-xs text-[var(--ink-2)]"><strong>Bottleneck:</strong> Whenever Wi-Fi or cellular coverage dropped inside warehouses, field staff could not scan barcodes, partial inventory counts were lost, and ERP stock records drifted.</p>
+              <p class="text-xs text-[var(--ink-2)]"><strong>App Master Architecture:</strong> We built a local SQLite/Drift database querying 120,000+ SKUs in milliseconds alongside a native Bluetooth LE scanner bridge and an idempotent delta-sync queue that reconciles automatically once connectivity returns.</p>
+              <p class="text-xs font-medium text-[var(--ink)]"><strong>Outcome:</strong> Connectivity-related data loss dropped to zero and barcode-to-invoice processing speed increased 6x across field teams.</p>
+            </article>
+          
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">
+          Frequently Asked Questions
+        </h2>
+        <div class="space-y-3">
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <h3 class="text-sm font-serif font-semibold text-[var(--ink)]">Should we choose Native (Swift/Kotlin) or Cross-Platform (Flutter / React Native) for our app?</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">For 90% of modern applications, Flutter or React Native (New Architecture) delivers locked 60 FPS native performance on both iOS and Android from a single codebase while cutting development and maintenance overhead by up to 40%. Whenever specific features require low-level hardware access, custom camera pipelines, or OS extensions, we write custom Swift and Kotlin native bridges (Platform Channels / JSI) so you get the best of both worlds.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <h3 class="text-sm font-serif font-semibold text-[var(--ink)]">Who owns the App Store and Google Play accounts and the source code?</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">You own 100% of everything from day one. We set up Apple Developer and Google Play Console accounts directly under your corporate entity, and deliver all Git repositories, design systems, API keys, and signing certificates (Keystore / Provisioning Profiles) to your team with zero vendor lock-in.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <h3 class="text-sm font-serif font-semibold text-[var(--ink)]">Do you take over unfinished mobile apps or rescue apps rejected by Apple App Review?</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Yes. Crisis and code rescue is one of TMA's core engineering pillars. We audit your existing mobile codebase, resolve Apple Guideline (2.1, 3.1.1, 4.2, 5.1.1) or Google Play rejection causes at the root, repair broken native dependencies, and shepherd your build through store approval.</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <h3 class="text-sm font-serif font-semibold text-[var(--ink)]">Do you only build the mobile frontend, or do you also engineer the backend, database, and admin panel?</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">We deliver complete end-to-end systems. Alongside the iOS and Android applications, we architect and build the high-concurrency backend APIs (Node.js, Go, Python, PostgreSQL, Redis), real-time WebSocket layers, RevenueCat/payment webhooks, and the Web Operations Console (Admin CMS).</p>
+            </div>
+          
+            <div class="p-4 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-1.5">
+              <h3 class="text-sm font-serif font-semibold text-[var(--ink)]">Do you provide post-launch SLA support and maintenance for new iOS and Android OS releases?</h3>
+              <p class="text-xs text-[var(--ink-2)] leading-relaxed">Yes. Following store launch, we provide written SLA coverage for live crash/ANR telemetry (Crashlytics/Sentry), proactive compatibility updates for major iOS and Android releases, and iterative feature sprints.</p>
+            </div>
+          
+        </div>
+      </section>
+
+      <section class="p-6 sm:p-8 rounded-[var(--r-panel)] bg-[var(--surface)] border border-[var(--rule)] space-y-4 text-left">
+        <h2 class="text-2xl font-semibold font-serif text-[var(--ink)]">
+          Bring Your App Vision, MVP Scope, or Store Rejection Case to Our Lead Architects
+        </h2>
+        <p class="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed">
+          Speak directly with our senior mobile and systems architects for greenfield iOS/Android/Flutter apps, AI-native product engineering, or rescuing an existing mobile codebase. All consultations are protected under bilateral NDA.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="/en/overview/#contact" class="btn-primary">
+            <span>Start Mobile Architecture &amp; Scope Consultation</span> →
+          </a>
+          <a href="/en/nda/" class="btn-secondary">
+            <span>Review Our Bilateral NDA Standard</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  
+        <section data-noindex="" class="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] space-y-2 mt-6">
+          <h3 class="text-base font-bold text-[var(--accent)]">Trend Master Akademi Studio &amp; Labs</h3>
+          <p class="text-sm text-[var(--ink-3)]">Senior Software Engineering & Code Rescue Studio | Tel: <a href="tel:+905343713573" class="text-[var(--ink)]">+90 534 371 35 73</a> | Email: <a href="mailto:info@trendmasterakademi.com" class="text-[var(--ink)]">info@trendmasterakademi.com</a></p>
+          <p class="text-xs text-[var(--ink-3)]">Akdeniz Mah. Sehit Fethibey Cad. Heris Tower No: 55 Suite 091 Konak / Izmir, Turkey</p>
+        </section>
+      </main>
+    </div>
+  </div>
+  </body>
+</html>

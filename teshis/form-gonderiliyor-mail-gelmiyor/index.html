@@ -272,8 +272,8 @@
       }(window.location))
     </script>
     
-    <title>Form gönderiliyor ama mail gelmiyor | Trend Master Akademi</title>
-    <meta name="description" content="İletişim veya teklif formu 'gönderildi' diyor ama kimseye mail ulaşmıyor. Bu belirtinin en tehlikeli yanı sessiz olmasıdır: kaç talebin kaybolduğu bilinmez." />
+    <title>İletişim Formu Gönderiliyor Ama Mail Gelmiyor | Trend Master Akademi</title>
+    <meta name="description" content="Web sitenizdeki teklif formu «gönderildi» diyor ama e-posta düşmüyor mu? SPF/DKIM/DMARC, SMTP kimlik reddi ve sessiz kuyruk hatalarını ayıran teşhis." />
     <meta name="author" content="Trend Master Akademi" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://trendmasterakademi.com/teshis/form-gonderiliyor-mail-gelmiyor/" />
@@ -281,17 +281,17 @@
     <!-- Multilingual Hreflang Tags -->
     <link rel="alternate" hreflang="tr" href="https://trendmasterakademi.com/teshis/form-gonderiliyor-mail-gelmiyor/" />
     <link rel="alternate" hreflang="x-default" href="https://trendmasterakademi.com/teshis/form-gonderiliyor-mail-gelmiyor/" />
-    <link rel="alternate" hreflang="en" href="https://trendmasterakademi.com/diagnostic/form-gonderiliyor-mail-gelmiyor/" />
+    <link rel="alternate" hreflang="en" href="https://trendmasterakademi.com/en/diagnostic/form-submits-no-email-delivered/" />
 
     <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://trendmasterakademi.com/teshis/form-gonderiliyor-mail-gelmiyor/" />
-    <meta property="og:title" content="Form gönderiliyor ama mail gelmiyor | Trend Master Akademi" />
-    <meta property="og:description" content="İletişim veya teklif formu 'gönderildi' diyor ama kimseye mail ulaşmıyor. Bu belirtinin en tehlikeli yanı sessiz olmasıdır: kaç talebin kaybolduğu bilinmez." />
+    <meta property="og:title" content="İletişim Formu Gönderiliyor Ama Mail Gelmiyor | Trend Master Akademi" />
+    <meta property="og:description" content="Web sitenizdeki teklif formu «gönderildi» diyor ama e-posta düşmüyor mu? SPF/DKIM/DMARC, SMTP kimlik reddi ve sessiz kuyruk hatalarını ayıran teşhis." />
     <meta property="og:image" content="https://trendmasterakademi.com/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Trend Master Akademi — Ajans, Web3, Web Master, FinTech ve App Master için kıdemli mühendislik ve kategoriye özgü acil imdat butonu" />
+    <meta property="og:image:alt" content="Trend Master Akademi — Özel Yazılım Geliştirme, Kod Kurtarma, B2B Web, Mobil Uygulama ve MQL5/FinTech Mühendislik Stüdyosu (İzmir)" />
     <meta property="og:site_name" content="Trend Master Akademi" />
     <meta property="og:locale" content="tr_TR" />
 
@@ -300,8 +300,8 @@
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://trendmasterakademi.com/teshis/form-gonderiliyor-mail-gelmiyor/" />
-    <meta name="twitter:title" content="Form gönderiliyor ama mail gelmiyor | Trend Master Akademi" />
-    <meta name="twitter:description" content="İletişim veya teklif formu 'gönderildi' diyor ama kimseye mail ulaşmıyor. Bu belirtinin en tehlikeli yanı sessiz olmasıdır: kaç talebin kaybolduğu bilinmez." />
+    <meta name="twitter:title" content="İletişim Formu Gönderiliyor Ama Mail Gelmiyor | Trend Master Akademi" />
+    <meta name="twitter:description" content="Web sitenizdeki teklif formu «gönderildi» diyor ama e-posta düşmüyor mu? SPF/DKIM/DMARC, SMTP kimlik reddi ve sessiz kuyruk hatalarını ayıran teşhis." />
     <meta name="twitter:image" content="https://trendmasterakademi.com/og-image.jpg" />
 
     <!-- Schema.org JSON-LD Structured Data (Per-page generated) -->
@@ -317,13 +317,40 @@
       "mainEntityOfPage": "https://trendmasterakademi.com/teshis/form-gonderiliyor-mail-gelmiyor/",
       "inLanguage": "tr-TR",
       "about": "İletişim & Entegrasyon",
+      "author": {
+        "@id": "https://trendmasterakademi.com/#founder"
+      },
       "publisher": {
-        "@type": "Organization",
-        "name": "Trend Master Akademi",
-        "url": "https://trendmasterakademi.com"
+        "@id": "https://trendmasterakademi.com/#organization"
       },
       "datePublished": "2026-08-29T17:06:29+03:00",
       "dateModified": "2026-09-06T13:00:03+03:00"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Form gönderiliyor ama mail gelmiyor — Kök Neden Teşhis ve Çözüm Adımları",
+      "description": "İletişim veya teklif formu 'gönderildi' diyor ama kimseye mail ulaşmıyor. Bu belirtinin en tehlikeli yanı sessiz olmasıdır: kaç talebin kaybolduğu bilinmez.",
+      "inLanguage": "tr-TR",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "A · SMTP kimliği",
+          "text": "Log'da 535 auth hatası var mı?"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "B · SPF / DKIM eksik",
+          "text": "DNS'te SPF ve DKIM kaydı var mı?"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "C · Form arkada hatalı",
+          "text": "Ağ sekmesinde gönderim isteği başarılı mı?"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -412,51 +439,61 @@
       if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
     } catch(e) {} })();
     </script>
-    <script type="module" crossorigin src="/assets/index-Ddbx8LeG.js"></script>
+    <script type="module" crossorigin src="/assets/index-BnW8XjTk.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-react-Bvrarr1v.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-70Ujx36b.css">
-    <link rel="modulepreload" crossorigin href="/assets/TeshisDetay-sk6yb2HV.js">
-  <link rel="modulepreload" crossorigin href="/assets/arrow-left-DKjPZlOQ.js">
-  <link rel="modulepreload" crossorigin href="/assets/message-square-erGtxm0l.js">
-  <link rel="modulepreload" crossorigin href="/assets/pageTitle-BkIqaWx5.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-CoN0oTOz.js">
+    <link rel="modulepreload" crossorigin href="/assets/count-Dn2pEimD.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-azCru3dY.css">
+    <link rel="modulepreload" crossorigin href="/assets/TeshisDetay-DtEtWxG0.js">
+  <link rel="modulepreload" crossorigin href="/assets/arrow-left-C8U4TH1G.js">
   <link rel="modulepreload" crossorigin href="/assets/indexSummary-BXjKJMmw.js">
-  <link rel="modulepreload" crossorigin href="/assets/form-gonderiliyor-mail-gelmiyor-FPTzDk8H.js">
+  <link rel="modulepreload" crossorigin href="/assets/pageTitle-D8o4149J.js">
+  <link rel="modulepreload" crossorigin href="/assets/form-gonderiliyor-mail-gelmiyor-DaevEvQb.js">
   </head>
   <body class="bg-[var(--paper)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
     <div id="root">
     <div class="ssr-pre-render p-6 sm:p-12 max-w-5xl mx-auto text-[var(--ink)] font-sans">
       <header class="mb-8 border-b border-[var(--rule)] pb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-mono">
+          <span class="text-[var(--accent)] font-semibold">TREND MASTER AKADEMİ · KIDEMLİ YAZILIM MÜHENDİSLİĞİ STÜDYOSU</span>
+          <a href="/en/diagnostic/form-submits-no-email-delivered/" hreflang="en" class="text-[var(--accent)] hover:underline">English Version →</a>
+        </div>
         <h1 class="text-3xl sm:text-4xl font-semibold text-[var(--ink)] mb-3 tracking-tight">Form gönderiliyor ama mail gelmiyor</h1>
-        
-        <nav class="flex flex-wrap gap-4 text-sm font-mono text-[var(--accent)]">
+        <nav class="flex flex-wrap gap-3 text-xs sm:text-sm font-mono text-[var(--accent)]">
           <a href="/" class="hover:underline">Ana Sayfa</a>
-          <a href="/tanitim/" class="hover:underline">Hizmetler ve Çalışma Modeli</a>
-          <a href="/agency/" class="hover:underline">Kapasite & Altyapı</a>
+          <a href="/yarim-kalan-yazilim-kurtarma/" class="hover:underline">Yarım Kalan Yazılım Kurtarma</a>
+          <a href="/yapay-zeka-kod-kurtarma/" class="hover:underline">Yapay Zekâ Kod Kurtarma</a>
+          <a href="/ajanslar-icin-white-label-yazilim/" class="hover:underline">Ajans White-Label</a>
+          <a href="/web-master/" class="hover:underline">Web Master</a>
+          <a href="/b2b-bayi-portali-ve-ozel-web-yazilim/" class="hover:underline">B2B Bayi Portalı</a>
           <a href="/fintech/" class="hover:underline">FinTech</a>
+          <a href="/mql5-algoritmik-bot-gelistirme/" class="hover:underline">MQL5 Bot Geliştirme</a>
           <a href="/app-master/" class="hover:underline">App Master</a>
+          <a href="/app-store-google-play-red-cozumu/" class="hover:underline">Mağaza Red Çözümü</a>
+          <a href="/izmir-ozel-yazilim-ve-mobil-uygulama/" class="hover:underline">İzmir Yazılım Stüdyosu</a>
+          <a href="/tanitim/" class="hover:underline">Hizmetler ve Model</a>
+          <a href="/teshis/" class="hover:underline">Teşhis Kataloğu</a>
+          <a href="/post-mortem/" class="hover:underline">Post-Mortem Arşivi</a>
           <a href="/kit/" class="hover:underline">Ajans Kiti</a>
           <a href="/crash-test/" class="hover:underline">Crash Test (60sn)</a>
           <a href="/devir-kontrolu/" class="hover:underline">Devir Kontrolü</a>
-          <a href="/tmai/" class="hover:underline">tmai</a>
-          <a href="/teshis/" class="hover:underline">Teşhis Kataloğu</a>
-          <a href="/kurtarilabilirlik/" class="hover:underline">Kurtarılabilirlik İndeksi</a>
-          <a href="/post-mortem/" class="hover:underline">Post-Mortem ve Kök Neden Arşivi</a>
-          <a href="/triyaj/" class="hover:underline">Triyaj Simülatörü</a>
-          <a href="/sla/" class="hover:underline">SLA & Taahhütler</a>
-          <a href="/teknoloji-uyumluluk/" class="hover:underline">Teknoloji Matrisi</a>
-          <a href="/gizlilik-sozlesmesi/" class="hover:underline">Gizlilik Sözleşmesi</a>
-          <a href="/nda/" class="hover:underline">Gizlilik ve Çalışma Sözleşmesi</a>
-          <a href="/hasar-tespiti/" class="hover:underline">Hasar Simülatörü</a>
-          <a href="/radar/" class="hover:underline">SWAT Radarı</a>
+          <a href="/kurtarilabilirlik/" class="hover:underline">Kurtarılabilirlik</a>
           <a href="/kod-sagligi/" class="hover:underline">Kod Sağlığı</a>
-          <a href="/kurtarma-maliyeti/" class="hover:underline">Kurtarma mı, Sıfırdan Yazım mı?</a>
+          <a href="/kurtarma-maliyeti/" class="hover:underline">Kurtarma Maliyeti</a>
           <a href="/kesinti-maliyeti/" class="hover:underline">Kesinti Maliyeti</a>
+          <a href="/hasar-tespiti/" class="hover:underline">Hasar Simülatörü</a>
+          <a href="/triyaj/" class="hover:underline">Triyaj Simülatörü</a>
+          <a href="/teknoloji-uyumluluk/" class="hover:underline">Teknoloji Matrisi</a>
+          <a href="/sla/" class="hover:underline">SLA</a>
+          <a href="/radar/" class="hover:underline">SWAT Radarı</a>
           <a href="/sozluk/" class="hover:underline">Teknik Sözlük</a>
-          <a href="/hikayemiz/" class="hover:underline">Hikayemiz</a>
+          <a href="/hakkimizda/" class="hover:underline">Hakkımızda</a>
+          <a href="/hikayemiz/" class="hover:underline">Hikâyemiz</a>
+          <a href="/nda/" class="hover:underline">NDA Sözleşmesi</a>
+          <a href="/gizlilik-sozlesmesi/" class="hover:underline">Karşılıklı NDA</a>
+          <a href="/gizlilik/" class="hover:underline">KVKK &amp; Gizlilik</a>
           <a href="/sos/" class="hover:underline">Acil Teknik Destek</a>
-          <a href="/about/" class="hover:underline">Hakkımızda</a>
-          <a href="/privacy/" class="hover:underline">KVKK & Gizlilik</a>
+          <a href="/blockchain-inceleme/" class="hover:underline">Web3 Laboratuvarı</a>
         </nav>
       </header>
       <main class="space-y-6">
@@ -465,13 +502,19 @@
         
     <section class="space-y-6 mt-6 border-t border-[var(--rule)] pt-6">
       <p class="text-sm font-mono text-[var(--accent)]">Aciliyet: Yüksek · kayıp talep · Kategori: İletişim &amp; Entegrasyon</p>
-
-      <section class="space-y-2">
-        <h2 class="text-xl font-bold text-[var(--ink)]">Sahada nasıl görünür</h2>
-        <p class="text-[var(--ink-3)] leading-relaxed">Ziyaretçi web sitesindeki teklif formunu doldurup gönderir; ekranda yeşil 'Mesajınız başarıyla iletildi' bildirimi çıkar. Ancak firmanın gelen kutusuna hiçbir e-posta düşmez. Arıza sessizce sürer; kaç müşterinin kaybedildiği ancak haftalar sonra anlaşılır.</p>
-      </section>
-    
-
+      
+    <aside class="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border border-[var(--accent)] space-y-3 my-4">
+      <div class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">İŞVEREN KARAR KUTUSU · DOĞRUDAN MİMARA ERİŞİM</div>
+      <p class="text-sm sm:text-base text-[var(--ink)] leading-relaxed">Bu teşhis rehberini kendi yazılımcınıza ücretsiz iletebilirsiniz. Eğer ekibiniz sorunu 2 saat içinde çözemiyorsa veya yazılımcınıza ulaşamıyorsanız, canlı sisteminize NDA güvencesiyle müdahale edip sorunu kökten kapatalım.</p>
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a href="https://wa.me/905343713573?text=Merhaba%20Mehmet%20Bey%2C%20%22Form%20g%C3%B6nderiliyor%20ama%20mail%20gelmiyor%22%20(%2318)%20te%C5%9Fhis%20rehberinizden%20ula%C5%9F%C4%B1yorum.%20Canl%C4%B1%20sistemimizde%20bu%20ar%C4%B1za%20i%C3%A7in%20NDA%20g%C3%BCvencesiyle%20k%C4%B1demli%20m%C3%BCdahale%20deste%C4%9Fi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn-primary">WhatsApp: Bu Arıza İçin Müdahale İste →</a>
+        <a href="tel:+905343713573" class="btn-secondary">+90 534 371 35 73</a>
+        <a href="/yarim-kalan-yazilim-kurtarma/" class="text-xs font-mono text-[var(--accent)] hover:underline">Kod Kurtarma &amp; Devralma →</a>
+      </div>
+    </aside>
+  
+      <section class="space-y-2"><h2 class="text-xl font-bold text-[var(--ink)]">Sahada nasıl görünür</h2><p class="text-[var(--ink-3)] leading-relaxed">Ziyaretçi web sitesindeki teklif formunu doldurup gönderir; ekranda yeşil 'Mesajınız başarıyla iletildi' bildirimi çıkar. Ancak firmanın gelen kutusuna hiçbir e-posta düşmez. Arıza sessizce sürer; kaç müşterinin kaybedildiği ancak haftalar sonra anlaşılır.</p></section>
+      
       <section class="space-y-3">
         <h2 class="text-xl font-bold text-[var(--ink)]">Sisteminizde bu satırları görüyorsanız</h2>
         
@@ -484,70 +527,75 @@
     
         <p class="text-[var(--ink-3)] text-sm">'Gönderildi' mesajı çoğu zaman uygulamanın kendi iddiasıdır, teslim kanıtı değildir. Gerçek cevap sunucunun mail kuyruğunda veya sağlayıcı panelindedir.</p>
       </section>
-
       <section class="space-y-3">
         <h2 class="text-xl font-bold text-[var(--ink)]">Üç olası neden ve ayırt edici testleri</h2>
         
-          <div class="space-y-2 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] my-4">
-            <h3 class="text-lg font-bold text-[var(--accent)]">A · SMTP kimliği</h3>
-            <p class="text-[var(--ink-3)] leading-relaxed">Parola değişti ya da sağlayıcı uygulama şifresi zorunlu kıldı. Mail hiç çıkmıyor.</p>
-            <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Ayırt edici test:</strong> Log'da 535 auth hatası var mı?</p>
-            <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Kanıt:</strong> SMTP 535 hatası → A</p>
-            <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Çözüm:</strong> Uygulama şifresi + ayar güncelleme</p>
+      <div class="space-y-2 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] my-4">
+        <h3 class="text-lg font-bold text-[var(--accent)]">A · SMTP kimliği</h3>
+        <p class="text-[var(--ink-3)] leading-relaxed">Parola değişti ya da sağlayıcı uygulama şifresi zorunlu kıldı. Mail hiç çıkmıyor.</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Ayırt edici test:</strong> Log'da 535 auth hatası var mı?</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Kanıt:</strong> SMTP 535 hatası → A</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Çözüm:</strong> Uygulama şifresi + ayar güncelleme</p>
             <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Sık yapılan yanlış düzeltme:</strong> PHP yerel mail() fonksiyonuna dönülür; kimlik doğrulamasız gönderilen e-postalar alıcı sunucuların güvenlik duvarları tarafından sessizce karantinaya atılır.</p>
-          </div>
-        
+      </div>
+    
 
-          <div class="space-y-2 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] my-4">
-            <h3 class="text-lg font-bold text-[var(--accent)]">B · SPF / DKIM eksik</h3>
-            <p class="text-[var(--ink-3)] leading-relaxed">Mail çıkıyor ama alıcı sunucu reddediyor veya spam'e atıyor. Alan adı doğrulama kayıtları yok.</p>
-            <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Ayırt edici test:</strong> DNS'te SPF ve DKIM kaydı var mı?</p>
-            <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Kanıt:</strong> 550 SPF/DKIM reddi → B</p>
-            <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Çözüm:</strong> DNS kayıtlarını ekle · teslimat düzelir</p>
+      <div class="space-y-2 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] my-4">
+        <h3 class="text-lg font-bold text-[var(--accent)]">B · SPF / DKIM eksik</h3>
+        <p class="text-[var(--ink-3)] leading-relaxed">Mail çıkıyor ama alıcı sunucu reddediyor veya spam'e atıyor. Alan adı doğrulama kayıtları yok.</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Ayırt edici test:</strong> DNS'te SPF ve DKIM kaydı var mı?</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Kanıt:</strong> 550 SPF/DKIM reddi → B</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Çözüm:</strong> DNS kayıtlarını ekle · teslimat düzelir</p>
             <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Sık yapılan yanlış düzeltme:</strong> Formdaki gönderici alanına müşterinin e-posta adresi yazılır; alan adı SPF kaydı uyuşmadığı için alıcı sunucunun DMARC kuralı postayı tamamen reddeder.</p>
-          </div>
-        
+      </div>
+    
 
-          <div class="space-y-2 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] my-4">
-            <h3 class="text-lg font-bold text-[var(--accent)]">C · Form arkada hatalı</h3>
-            <p class="text-[var(--ink-3)] leading-relaxed">Gönderim isteği başarısız oluyor ama arayüz yine de başarı mesajı gösteriyor.</p>
-            <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Ayırt edici test:</strong> Ağ sekmesinde gönderim isteği başarılı mı?</p>
-            <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Kanıt:</strong> Ağ sekmesinde 4xx/5xx → C</p>
-            <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Çözüm:</strong> Gerçek yanıtı kontrol et · hata göster</p>
+      <div class="space-y-2 p-5 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] my-4">
+        <h3 class="text-lg font-bold text-[var(--accent)]">C · Form arkada hatalı</h3>
+        <p class="text-[var(--ink-3)] leading-relaxed">Gönderim isteği başarısız oluyor ama arayüz yine de başarı mesajı gösteriyor.</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Ayırt edici test:</strong> Ağ sekmesinde gönderim isteği başarılı mı?</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Kanıt:</strong> Ağ sekmesinde 4xx/5xx → C</p>
+        <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Çözüm:</strong> Gerçek yanıtı kontrol et · hata göster</p>
             <p class="text-[var(--ink-3)] text-sm"><strong class="text-[var(--ink)]">Sık yapılan yanlış düzeltme:</strong> Sunucu loglarına bakılmadan frontend tarafındaki JavaScript kodu düzenlenir; API arka planda 500 dönmeye devam ettiği halde ekranda yeşil bildirim gösterilir.</p>
-          </div>
-        
+      </div>
+    
       </section>
-
-
+      
+      
       <section class="space-y-2">
         <h2 class="text-xl font-bold text-[var(--ink)]">Kim çözer</h2>
         <p class="text-[var(--ink-3)] leading-relaxed">A ve B sistem ve DNS tarafıdır. C bir yazılım hatasıdır ve önce o düzeltilmelidir: kullanıcıya yalan söyleyen bir başarı mesajı, sorunun aylarca fark edilmemesinin sebebidir.</p>
       </section>
-
       <section class="space-y-2">
         <h2 class="text-xl font-bold text-[var(--ink)]">Çözülmezse ne olur</h2>
         <p class="text-[var(--ink-3)] leading-relaxed">Gelmeyen her form bir kayıp müşteridir ve kimse kaybettiğini bilmez. Bu arıza kendini göstermez; aranmadıkça bulunmaz.</p>
       </section>
-
+      
+    <aside class="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border border-[var(--accent)] space-y-3 my-4">
+      <div class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">İŞVEREN KARAR KUTUSU · DOĞRUDAN MİMARA ERİŞİM</div>
+      <p class="text-sm sm:text-base text-[var(--ink)] leading-relaxed">Bu teşhis rehberini kendi yazılımcınıza ücretsiz iletebilirsiniz. Eğer ekibiniz sorunu 2 saat içinde çözemiyorsa veya yazılımcınıza ulaşamıyorsanız, canlı sisteminize NDA güvencesiyle müdahale edip sorunu kökten kapatalım.</p>
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a href="https://wa.me/905343713573?text=Merhaba%20Mehmet%20Bey%2C%20%22Form%20g%C3%B6nderiliyor%20ama%20mail%20gelmiyor%22%20(%2318)%20te%C5%9Fhis%20rehberinizden%20ula%C5%9F%C4%B1yorum.%20Canl%C4%B1%20sistemimizde%20bu%20ar%C4%B1za%20i%C3%A7in%20NDA%20g%C3%BCvencesiyle%20k%C4%B1demli%20m%C3%BCdahale%20deste%C4%9Fi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn-primary">WhatsApp: Bu Arıza İçin Müdahale İste →</a>
+        <a href="tel:+905343713573" class="btn-secondary">+90 534 371 35 73</a>
+        <a href="/yarim-kalan-yazilim-kurtarma/" class="text-xs font-mono text-[var(--accent)] hover:underline">Kod Kurtarma &amp; Devralma →</a>
+      </div>
+    </aside>
+  
+      
       <section class="space-y-2">
         <h2 class="text-xl font-bold text-[var(--ink)]">İlgili terimler ve hizmet</h2>
+        <ul class="space-y-1 font-mono text-sm text-[var(--accent)] my-3"><li><a href="/sozluk/webhook/" class="hover:underline">→ Webhook (Sistemler Arası Anlık Bildirim)</a></li>
+<li><a href="/sozluk/rate-limit/" class="hover:underline">→ Rate Limiting (Trafik &amp; İstek Sınırlandırma)</a></li>
+<li><a href="/sozluk/idempotency/" class="hover:underline">→ Idempotency (Çift İşlem Koruması)</a></li></ul>
         
-      <ul class="space-y-1 font-mono text-sm text-[var(--accent)] my-3">
-        <li><a href="/sozluk/webhook/" class="hover:underline">→ Webhook (Sistemler Arası Anlık Bildirim)</a></li>
-        <li><a href="/sozluk/rate-limit/" class="hover:underline">→ Rate Limiting (Trafik &amp; İstek Sınırlandırma)</a></li>
-        <li><a href="/sozluk/idempotency/" class="hover:underline">→ Idempotency (Çift İşlem Koruması)</a></li>
-      </ul>
-    
-        
-        <p class="pt-2"><a href="/agency/" class="text-[var(--accent)] hover:underline font-bold">→ B2B White-Label Mühendislik Masası</a></p>
+        <p class="pt-2"><a href="/ajanslar-icin-white-label-yazilim/" class="text-[var(--accent)] hover:underline font-bold">→ B2B White-Label Mühendislik Masası</a></p>
       </section>
     </section>
   
         <section data-noindex="" class="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] space-y-2 mt-6">
-          <h3 class="text-base font-bold text-[var(--accent)]">Trend Master Akademi Studio & Labs</h3>
-          <p class="text-sm text-[var(--ink-3)]">B2B White-Label Mühendislik Masası | Tel: <a href="tel:+905343713573" class="text-[var(--ink)]">+90 534 371 35 73</a> | E-posta: <a href="mailto:info@trendmasterakademi.com" class="text-[var(--ink)]">info@trendmasterakademi.com</a></p>
-          <p class="text-xs text-[var(--ink-3)]">Adres: Akdeniz Mah. Şehit Fethibey Cad. Heris Tower No: 55 İç Kapı No: 091 Konak / İzmir</p>
+          <h3 class="text-base font-bold text-[var(--accent)]">Trend Master Akademi Studio &amp; Labs</h3>
+          <p class="text-sm text-[var(--ink-3)]">Kıdemli Yazılım Mühendisliği & Kod Kurtarma Stüdyosu | Tel: <a href="tel:+905343713573" class="text-[var(--ink)]">+90 534 371 35 73</a> | E-posta: <a href="mailto:info@trendmasterakademi.com" class="text-[var(--ink)]">info@trendmasterakademi.com</a></p>
+          <p class="text-xs text-[var(--ink-3)]">Akdeniz Mah. Şehit Fethibey Cad. Heris Tower No: 55 İç Kapı No: 091 Konak / İzmir</p>
         </section>
       </main>
     </div>
