@@ -308,6 +308,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://trendmasterakademi.com/iletisim/</loc>
+    <image:image>
+      <image:loc>https://trendmasterakademi.com/logo-dark.png</image:loc>
+      <image:title>Trend Master Akademi | Mühendislik Stüdyosu &amp; İmdat Butonu</image:title>
+      <image:caption>Dijital ajanslar, Web3, Web Master, FinTech ve App Master için acil imdat butonu ve kıdemli mühendislik masası.</image:caption>
+      <image:geo_location>İzmir, Türkiye</image:geo_location>
+    </image:image>
+  </url>
+  <url>
     <loc>https://trendmasterakademi.com/sozluk/deadlock/</loc>
     <image:image>
       <image:loc>https://trendmasterakademi.com/logo-dark.png</image:loc>
@@ -984,6 +993,15 @@
   </url>
   <url>
     <loc>https://trendmasterakademi.com/en/privacy/</loc>
+    <image:image>
+      <image:loc>https://trendmasterakademi.com/logo-dark.png</image:loc>
+      <image:title>Trend Master Akademi | Mühendislik Stüdyosu &amp; İmdat Butonu</image:title>
+      <image:caption>Dijital ajanslar, Web3, Web Master, FinTech ve App Master için acil imdat butonu ve kıdemli mühendislik masası.</image:caption>
+      <image:geo_location>İzmir, Türkiye</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://trendmasterakademi.com/en/contact/</loc>
     <image:image>
       <image:loc>https://trendmasterakademi.com/logo-dark.png</image:loc>
       <image:title>Trend Master Akademi | Mühendislik Stüdyosu &amp; İmdat Butonu</image:title>

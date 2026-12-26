@@ -1,7 +1,7 @@
 {
-  "name": "Trend Master Akademi — Kriz Masası",
-  "short_name": "TMA Kriz",
-  "start_url": "/sos/",
+  "name": "TMA Studio — Özel Yazılım & Kod Kurtarma",
+  "short_name": "TMA Studio",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#080b11",

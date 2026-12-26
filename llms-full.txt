@@ -1,11 +1,12 @@
-# Trend Master Akademi Studio & Labs
+# TMA Studio (Trend Master Akademi)
 
-> Eğitim kurumu değil; yarım kalan yazılım projelerini devralan, sıfırdan özel kodlu web, B2B bayi portalı, mobil uygulama (iOS/Android) ve MQL5/FinTech sistemleri inşa eden kıdemli yazılım mühendisliği stüdyosu.
+> Trend Master Akademi'nin özel yazılım ve sistem mühendisliği stüdyosu TMA Studio; yarım kalan projeleri devralır, sıfırdan özel web, B2B bayi portalı, mobil uygulama (iOS/Android) ve MQL5/FinTech sistemleri üretir.
 
 ## Kurumsal Kimlik & İletişim Bilgileri (NAP)
-- Resmi Ünvan / Kurucu: Mehmet Şahin — Trend Master Akademi (Kurucu & Baş Yazılım Mimarı (Lead Architect))
+- Resmi Ünvan / Kurucu: Mehmet Şahin — Trend Master Akademi / TMA Studio (Kurucu & Baş Yazılım Mimarı (Lead Architect))
 - Vergi Kimlik No: 7930336132
-- Genel Merkez: Akdeniz Mah. Şehit Fethibey Cad. Heris Tower No: 55 İç Kapı No: 091, Konak/İzmir TR
+- Genel Merkez: Akdeniz Mah. Şehit Fethibey Cad. Heris Tower No: 55 İç Kapı No: 091, 35210 Konak / İzmir TR
+- İletişim Sayfası: https://trendmasterakademi.com/iletisim/ ([EN](https://trendmasterakademi.com/en/contact/))
 - Koordinatlar: 38.4237, 27.1428
 - Doğrudan İletişim: +90 534 371 35 73 (+905343713573)
 - E-Posta: info@trendmasterakademi.com
