@@ -1,0 +1,1 @@
+function e(e,{min:t=0,max:n=2**53-1,fallback:r=0}={}){let i=typeof e==`number`?e:Number(e);return Number.isFinite(i)?i<t?t:i>n?n:i:r}function t(t,n){let r=e(t,{min:0,fallback:0}),i=e(n,{min:0,fallback:0});return r<=0?0:Math.round((i-r)/r*100)}export{t as n,e as t};

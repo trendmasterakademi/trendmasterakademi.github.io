@@ -63,7 +63,7 @@ Hazır WordPress temaları, hantal eklentiler ve güvenlik açıkları yerine mo
 
 ## 4. FinTech — Algoritmik Sistemler & Borsa API Detayları
 Finansal piyasalarda ve ödeme sistemlerinde 21 yıllık tecrübenin getirdiği kurumsal çözümler:
-- **MQL5 EA Geliştirme:** MetaTrader 5 için sıfır kayma, dinamik spread korumalı, çok zaman dilimli Expert Advisor üretimi.
+- **MQL5 EA Geliştirme:** MetaTrader 5 için slippage korumalı, dinamik spread filtreli, çok zaman dilimli Expert Advisor üretimi.
 - **Kripto & Borsa API:** Binance, Bybit, OKX WebSocket ve REST API emir motorları, arbitraj ve grid botları.
 - **Çift Kayıtlı Defter (Double-Entry Ledger):** FinTech ve cüzdan sistemlerinde tutarsız bakiye oluşumunu imkansız kılan muhasebe mimarisi.
 - **Ödeme Ağ Geçidi:** İyzico, PayTR, Stripe entegrasyonlarında 3D Secure ve idempotent webhook yönetimi.
