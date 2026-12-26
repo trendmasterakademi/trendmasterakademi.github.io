@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com https://static.cloudflareinsights.com 'sha256-8029XZQ4JHzmZammBBTnc2JUcub4JvlraT4AeVgU6eE=' 'sha256-5Oi72KUZ3LaSR2N9JWbDZVUqXP38QIpVD1g9wfJx/HA=' 'sha256-tX5hPSqAErTkjNHUtDCHI/qBVEbmghMihhwQsp3GpEg=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.com.tr https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com; connect-src 'self' https://api.web3forms.com https://api.country.is https://get.geojs.io https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.com.tr https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; manifest-src 'self'; worker-src 'self' blob:">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com https://static.cloudflareinsights.com 'sha256-UFzTLJuDNG60Wh5g+vIEQiRyniQ7UkUVdlooHLAJ4/g=' 'sha256-5Oi72KUZ3LaSR2N9JWbDZVUqXP38QIpVD1g9wfJx/HA=' 'sha256-tX5hPSqAErTkjNHUtDCHI/qBVEbmghMihhwQsp3GpEg=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.com.tr https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.com.tr https://*.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; manifest-src 'self'; worker-src 'self' blob:">
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -132,19 +132,12 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      // Strict default denied only for EEA/UK/CH; granted by default for TR & rest of world
+      // Strict Consent Mode v2 default denied globally (TR, EEA/UK/CH & RoW — KVKK/GDPR uyumlu)
       gtag('consent', 'default', {
         'analytics_storage': 'denied',
         'ad_storage': 'denied',
         'ad_user_data': 'denied',
         'ad_personalization': 'denied',
-        'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
-      });
-      gtag('consent', 'default', {
-        'analytics_storage': 'granted',
-        'ad_storage': 'granted',
-        'ad_user_data': 'granted',
-        'ad_personalization': 'granted',
         'url_passthrough': true
       });
       gtag('js', new Date());
@@ -152,8 +145,14 @@
       gtag('config', 'AW-18563572378');
 
       // Custom Event Dispatcher & Google Ads "Kişi" Conversion Snippet (AW-18563572378/KZdACJ3MubQdEJrF5pNF)
+      window.__lastWaClickTs = 0;
       window.trackEvent = function(name, params) {
         if (typeof gtag === 'function') {
+          if (name === 'whatsapp_clicked') {
+            var now = Date.now();
+            if (now - window.__lastWaClickTs < 400) return;
+            window.__lastWaClickTs = now;
+          }
           gtag('event', name, params || {});
           if (name === 'generate_lead' || name === 'form_submit_success') {
             gtag('event', 'conversion', {
@@ -229,10 +228,25 @@
         }
       };
 
+      // Consent Revocation (KVKK / GDPR Explicit Rejection)
+      window.revokeAnalyticsConsent = function() {
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            'analytics_storage': 'denied',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+          });
+        }
+      };
+
       // Check existing consent on load
       try {
-        if (localStorage.getItem('tma_cookie_consent') === 'accepted') {
+        var existingConsent = localStorage.getItem('tma_cookie_consent');
+        if (existingConsent === 'accepted') {
           window.enableAnalyticsConsent();
+        } else if (existingConsent === 'rejected') {
+          window.revokeAnalyticsConsent();
         }
       } catch(e) {}
 
@@ -418,15 +432,15 @@
       if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
     } catch(e) {} })();
     </script>
-    <script type="module" crossorigin src="/assets/index-i67rTwWc.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Bh1tDfsg.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DPtAL6Wg.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-misc-BumxflOU.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-react-Ci8s_2yF.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-lZhfGLOx.css">
-    <link rel="modulepreload" crossorigin href="/assets/TeshisDetay-L7McUC7_.js">
-  <link rel="modulepreload" crossorigin href="/assets/pageTitle-CnX9SrB7.js">
-  <link rel="modulepreload" crossorigin href="/assets/indexSummary-C8rJM-G_.js">
+    <script type="module" crossorigin src="/assets/index-biy6dUoH.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-UkfbywPH.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-misc-Bu0qG5IK.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-CKHJF1iq.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiL2SE0q.css">
+    <link rel="modulepreload" crossorigin href="/assets/TeshisDetay-lfioUxcM.js">
+  <link rel="modulepreload" crossorigin href="/assets/pageTitle-BXKDWnPj.js">
+  <link rel="modulepreload" crossorigin href="/assets/indexSummary-BXjKJMmw.js">
   <link rel="modulepreload" crossorigin href="/assets/pazaryeri-api-429-401-hatasi-Dl0ReM8s.js">
   </head>
   <body class="bg-[var(--paper)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">

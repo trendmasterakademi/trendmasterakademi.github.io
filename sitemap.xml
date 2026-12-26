@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://trendmasterakademi.com/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trendmasterakademi.com/" />
@@ -301,7 +301,7 @@
   </url>
   <url>
     <loc>https://trendmasterakademi.com/radar/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trendmasterakademi.com/radar/" />
@@ -363,12 +363,12 @@
   </url>
   <url>
     <loc>https://trendmasterakademi.com/blockchain-investigation/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://trendmasterakademi.com/blockchain-investigation/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trendmasterakademi.com/blockchain-inceleme/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://trendmasterakademi.com/blockchain-investigation/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://trendmasterakademi.com/blockchain-investigation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trendmasterakademi.com/blockchain-inceleme/" />
   </url>
   <url>
     <loc>https://trendmasterakademi.com/blockchain-inceleme/</loc>
@@ -394,7 +394,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trendmasterakademi.com/fintech/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://trendmasterakademi.com/fintech/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trendmasterakademi.com/fintech/" />
   </url>
   <url>
@@ -403,7 +402,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trendmasterakademi.com/app-master/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://trendmasterakademi.com/app-master/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trendmasterakademi.com/app-master/" />
   </url>
   <url>

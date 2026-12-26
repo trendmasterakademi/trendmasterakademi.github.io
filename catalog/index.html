@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/DsUaz3zayKkws40HMXK2PnCSENcFnp5CqqawdulgCk=' 'unsafe-hashes' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-78/rSJaSOKysGdkkbeo1qRL7ZoPwx2RjMcJFezdtGHw=' 'sha256-yCD3XWBswJIiqv5jnuUiVGE9JRyhLgZaCvCLKJNnFb8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title id="meta-title">Trend Master Akademi | White-Label Engineering, Web3, Web Master, FinTech & App Master</title>
     <meta id="meta-desc" name="description" content="Executive one-pager: Agency White-Label & Code Rescue, Blockchain Web3 Forensics, Custom Web Master, FinTech Algorithms & App Master Mobile/AI Studio." />
@@ -1040,6 +1041,15 @@
         }
       };
 
+      function setSafeText(el, str) {
+        const parts = String(str).split(/<br\s*\/?>/i);
+        el.textContent = '';
+        parts.forEach((part, idx) => {
+          if (idx > 0) el.appendChild(document.createElement('br'));
+          el.appendChild(document.createTextNode(part));
+        });
+      }
+
       function setLanguage(lang) {
         if (!i18n[lang]) lang = 'en';
         
@@ -1068,7 +1078,7 @@
           document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
             if (dict[key]) {
-              el.innerHTML = dict[key];
+              setSafeText(el, dict[key]);
             }
           });
 

@@ -2,6 +2,7 @@
 <html lang="tr">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1g6rQUzQSF7eAZhfv/mO8I3hhgENw+ber331qRCk0zE=' 'unsafe-hashes' 'sha256-MguIPR6qNR8D3B+eAlK+bIRTZe8t3wkOY4B/56Me9FU=' 'sha256-SzYDKmwb24uOpwtJb7wplybyqS+b6eeSTH9w7yMVbL8=' 'sha256-tQ7AJlDDZqMCHb1qhGAkrv57jT+SrZKow7CLztcgh9g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title id="meta-title">Mehmet Şahin | Trend Master Akademi — Resmi B2B White-Label & Mühendislik Kartviziti</title>
     <meta id="meta-desc" name="description" content="Mehmet Şahin — Kurucu & Baş Sistem Mimarı, Trend Master Akademi. Ajans White-Label & Kod Kurtarma, Web3 Adli Analiz, Web Master, FinTech ve App Master Mobil Stüdyo." />
@@ -768,6 +769,15 @@
         }
       };
 
+      function setSafeText(el, str) {
+        const parts = String(str).split(/<br\s*\/?>/i);
+        el.textContent = '';
+        parts.forEach((part, idx) => {
+          if (idx > 0) el.appendChild(document.createElement('br'));
+          el.appendChild(document.createTextNode(part));
+        });
+      }
+
       function setLang(lang) {
         if (!cardTexts[lang]) lang = 'tr';
         document.documentElement.lang = lang;
@@ -781,7 +791,7 @@
         const dict = cardTexts[lang];
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const k = el.getAttribute('data-i18n');
-          if (dict[k]) el.innerHTML = dict[k];
+          if (dict[k]) setSafeText(el, dict[k]);
         });
 
         if (dict.meta_title) document.title = dict.meta_title;
